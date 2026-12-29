@@ -1,0 +1,336 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Signature builder · Midwest Capuchins</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:#472012;color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
+button,select{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
+button:hover,button:focus-visible{background:#69341f;border-color:#69341f;color:white;box-shadow:0 3px 8px #54281626}
+#copy:hover,#copy:focus-visible{background:#914722;border-color:#914722;box-shadow:0 3px 9px #54281638}
+button:active{transform:translateY(1px)}
+select{appearance:none;padding-right:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+select:hover{border-color:#884628}
+:focus-visible{outline:2px solid #9c5435;outline-offset:3px}
+.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #d8d3c9;padding-top:18px;margin-top:20px}
+.options label{display:flex;align-items:center;gap:10px;margin:0;font-size:13px;cursor:pointer}
+.options select{width:auto;margin:0}
+@media(max-width:550px){#paper{padding:10px 6px}#sig td{word-break:normal}#sig span{overflow-wrap:anywhere}}
+details h3{color:#40291d;font:bold 14px Arial;margin:20px 0 7px}details ol{margin:8px 0 12px;padding-left:19px}details li{margin:7px 0;padding-left:3px}details li::marker{font-weight:bold;color:#733b24}details h3{margin-bottom:12px}details ol{margin-top:12px}details button{font-weight:bold;color:#582716;border-color:#bfa897}details section+section{border-top:1px solid #dedad1;margin-top:18px}#feedback{position:sticky;bottom:10px;background:#472012;color:white;border-radius:6px;padding:10px 14px}#feedback:empty{display:none}#feedback a{color:white}summary{font-size:14px}summary:hover{text-decoration:underline}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 14px;margin:18px 0 20px}
+#choices button{grid-column:span 2;min-height:68px;padding:12px 8px;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
+#choices button:last-child{grid-column:2/span 2}
+#choices span{font-size:12px;font-weight:400}
+#guide{scroll-margin-top:78px}
+#launch{display:inline-block;background:#472012;color:white;padding:12px 16px;font-weight:bold;text-decoration:none;border-radius:6px;margin:4px 0}
+#launch[hidden]{display:none}
+#launch:hover,#launch:focus-visible{background:#914722}
+#setup #feedback{scroll-margin-top:22px}
+@media(max-width:480px){#choices{gap:10px}#choices button{font-size:13px}}#choices button[aria-expanded=true]{color:white;background:#62321f}#feedback{position:static;margin-top:12px}#guide section{border:0;margin:0}#guide h3{margin-top:12px}#shortcut{margin-bottom:8px}
+#setup{border-top:1px solid #d8d3c9;margin-top:25px;padding-top:20px;font-size:14px}
+#setup>p{max-width:52ch;line-height:1.55;text-wrap:balance;margin:8px 0 16px}
+#choices button{border-color:#bdab9e;font-weight:bold}
+#guide ol{padding-left:21px}#guide li{margin:8px 0}#guide h3{font-size:16px}
+input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-height:42px}
+.tick{display:flex;gap:8px;align-items:center;cursor:pointer}.tick input{width:17px;height:17px;margin:0;accent-color:#582716}
+#saveNote,#note,#advice,#msg{font-size:13px;margin:8px 0 0}#advice{color:#833710}
+#msg:empty,#advice:empty{display:none}
+#extra{background:#efece4;padding:14px;border-radius:8px;border:0}
+#extra label{color:#40291d}
+#tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:15px}
+#tools .tick{margin:0}
+#paper{container-type:inline-size;grid-template-columns:minmax(0,1fr);transition:background .15s}
+#paper.phone{max-width:375px;margin-inline:auto;padding:14px;min-height:250px}
+#paper.dark{background:#272421;color:#f9f5ef;border-color:#45413b}
+#paper.dark #sig :is(td,a,b){color:#f7eade!important}
+#paper.dark #sig img{background:white}
+#sig td,#sig a{overflow-wrap:anywhere}
+@container (max-width:435px){
+#sig :is(table,tbody,tr,td){display:block;width:100%;box-sizing:border-box}
+#sig td:first-child:not(:only-child){padding:0 0 13px!important;border:0!important;border-bottom:1px solid #c7b7ae!important}
+#sig td+td{padding:12px 0 0!important}
+}
+#jump{display:none}
+#copy{padding:12px 16px}
+footer{justify-content:flex-start}
+@media(max-width:900px){
+article{display:flex;flex-direction:column;gap:28px}article>section{width:100%}
+header{margin-bottom:18px}h1{margin-bottom:5px;width:100%}
+#jump{display:inline-block;font-size:14px;padding:10px}
+input:not([type=checkbox]),select{font-size:16px;min-height:44px}
+button{min-height:44px}
+#preview{scroll-margin-top:12px}
+#paper{padding:14px}#mode{max-width:100%}
+}
+@media(max-width:480px){
+#tools{justify-content:space-between;gap:10px}
+#copy{flex:1;padding:10px 5px}#paper{padding:12px}
+#setup>p{max-width:38ch}
+.options label{font-size:12px}.options{gap:10px}
+#choices button{min-height:70px}
+}
+.mobileTip{display:none}@media(max-width:768px){.mobileTip{display:block}}
+#exampleNote,#saveNote{font-style:italic;text-wrap:balance;line-height:1.5}
+#exampleNote{max-width:40ch}
+#fields .pair select{padding-left:9px;padding-right:32px;background-position:right 11px center}
+#f2:focus{background-color:#fffcf5}
+#f2{transition:background-color .18s ease}
+#choices button{transition:background-color .18s ease-out,color .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out}
+@media(max-width:360px){#fields .pair select{font-size:16px;padding-left:6px;padding-right:23px;background-position:right 7px center;background-size:10px}}
+@media(prefers-reduced-motion:reduce){#choices button,#f2{transition:none}}
+#shortcut.split{white-space:pre-line;text-wrap:balance}
+</style>
+<main><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><a href="#preview" id="jump">Go to preview ↓</a><button id="reset">Restore base example</button></header>
+<article><section><nav><h2>Staff details</h2><button id="clear">New person</button></nav>
+<label>Organization preset<select id="preset"><option>Midwest Capuchins</option><option>Capuchin Soup Kitchen</option><option>Solanus Casey Center</option><option value="Custom">Custom organization name</option></select></label>
+<div id="fields"></div>
+<p id="exampleNote">The example uses fictional staff details. Leave a field blank&nbsp;to&nbsp;hide&nbsp;it.</p>
+<details id="extra"><summary>Additional information</summary><div id="extraFields">
+<label>Title or honorific<input id="prefix" placeholder="Br."></label>
+<label>Pronouns<input id="pronouns" placeholder="he/him"></label>
+<label>Department or ministry<input id="ministry"></label>
+<label>Office or location<input id="location"></label>
+<label>Scheduling link<input id="booking" type="url" placeholder="https://…"></label>
+</div></details>
+<label class="tick"><input type="checkbox" id="remember">Remember my details on this device</label>
+<p id="saveNote">Leave off on shared devices. Uncheck to erase saved details.</p>
+</section><section id="preview"><nav><h2>Live preview</h2><select style="width:auto;margin:0" aria-label="Preview format" id="mode"><option value="logo">With logo</option><option>Text links only</option><option>Plain text</option></select></nav>
+<div id="tools">
+<label class="tick"><input type="checkbox" id="mobile">Phone preview</label><label class="tick"><input type="checkbox" id="dark">Dark preview</label></div>
+<div id="paper"><div id="sig"></div></div>
+<footer><button id="copy">Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
+<p id="note"></p>
+<div class="options"><label>Contact text<select id="size"><option value="12">12 px</option><option value="13" selected>13 px</option><option value="14">14 px</option><option value="15">15 px</option></select></label>
+</div>
+<section id="setup"><h2>Gmail & Outlook setup</h2>
+<p>Choose your app to copy this signature. Read the steps before opening&nbsp;settings.</p>
+<div id="choices"><button data-setup="gmail" aria-controls="steps0" aria-expanded="false">Gmail<span>Web</span></button><button data-setup="office" aria-controls="steps1" aria-expanded="false">Outlook<span>Web · Microsoft 365</span></button><button data-setup="new" aria-controls="steps2" aria-expanded="false">New Outlook<span>Windows</span></button><button data-setup="classic" aria-controls="steps3" aria-expanded="false">Classic Outlook<span>Windows</span></button><button data-setup="mac" aria-controls="steps4" aria-expanded="false">Outlook<span>Mac</span></button></div>
+<div role="status" id="feedback"></div>
+<div id="guide" hidden tabindex="-1">
+<p class="mobileTip">These steps use desktop settings. If your phone opens a mail app, use the builder on a computer to set up the formatted signature.</p><p id="shortcut"></p><section hidden id="steps0"><h3>Gmail on the web</h3>
+<ol>
+<li>In <b>General</b>, find <b>Signature</b> with Ctrl+F or Command+F, then press Esc. If the link opens your inbox, choose <b>Settings → See all settings → General</b>.</li>
+<li>Select an existing signature or click <b>Create new</b>, enter a name and click <b>Create</b>.</li>
+<li>Paste into the editor, replacing any old signature.</li>
+<li>Under <b>Signature defaults</b>, select your signature for new emails.</li>
+<li>Scroll to the bottom and click <b>Save Changes</b>.</li>
+</ol></section><section hidden id="steps1"><h3>Outlook on the web · Microsoft 365</h3>
+<ol>
+<li>If the link opens your inbox, open <b>Settings</b> using the gear or <b>File → Settings</b>. Choose <b>Accounts → Signatures</b>.</li>
+<li>Click <b>Add signature</b> and name it, or select an existing signature to edit.</li>
+<li>Paste into the editor, replacing any old signature.</li>
+<li>Choose whether to include the signature in new messages, then click <b>Save</b>.</li>
+</ol></section><section hidden id="steps2"><h3>New Outlook for Windows</h3>
+<ol>
+<li>Open <b>File → Settings → Accounts → Signatures</b>. You can also open Settings with the gear.</li>
+<li>Choose your account. Click <b>Add signature</b> and name it, or edit an existing signature.</li>
+<li>Paste into the editor, replacing any old signature.</li>
+<li>Choose whether to include it in new messages. Click <b>Save</b>.</li>
+</ol></section><section hidden id="steps3"><h3>Classic Outlook for Windows</h3>
+<ol>
+<li>Open a new email. On the <b>Message</b> tab, choose <b>Signature → Signatures</b>.</li>
+<li>Select an existing signature or click <b>New</b>, enter a name and click <b>OK</b>.</li>
+<li>Paste into <b>Edit signature</b>, replacing any old signature. Click <b>Save</b>.</li>
+<li>Under <b>Choose default signature</b>, select your account and choose your signature for <b>New messages</b>.</li>
+<li>Click <b>OK</b>. Open another new message to check the result.</li>
+</ol></section><section hidden id="steps4"><h3>Outlook for Mac</h3>
+<ol>
+<li>From the Mac menu bar, choose <b>Outlook → Settings</b>. Under <b>Mail</b>, select <b>Signatures</b>.</li>
+<li>Click <b>+</b> and name the signature, or select an existing one and click <b>Edit</b>.</li>
+<li>Paste into the editor, replacing any old signature. Click <b>Save</b> if shown, then close the editor.</li>
+<li>Under <b>Set default signature</b>, select your account and choose your signature for new messages.</li>
+<li>Close the Signatures window. Reopen it to check that your changes were saved.</li>
+</ol>
+<p>If your changes disappeared, see <a href="https://support.microsoft.com/en-us/support/known-issues/signature-edits-not-saved-new-settings-pane" target="_blank" rel="noopener">Microsoft’s note on saving signatures in Outlook for Mac</a>.</p></section>
+<a id="launch" hidden target="_blank" rel="noopener noreferrer"></a>
+<p id="formatHelp">If the logo or formatting disappears, use the button below to select the preview, copy with Ctrl+C or Command+C, then paste again using <b>Keep Source Formatting</b> if available.</p>
+<button id="selectPreview">Select formatted preview</button>
+<p><b>Final check</b> &nbsp; Send yourself a test email to check the logo, spacing and links.</p></div></section>
+</section></article></main>
+<script>
+const $=id=>document.getElementById(id),sample=['Morgan Bell','Communications Manager','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','mbell@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
+const val=id=>$(id).value.trim()
+const names=['Dir.','Mob.','Office','Main','Fax','Ext.']
+const phoneNames=['Direct','Mobile','Office','Main','Fax','Extension']
+function phoneField(i){
+return '<div><select aria-label="Phone '+(i-2)+' label" id="kind'+i+'">'+names.map((x,j)=>'<option value="'+x+'">'+phoneNames[j]+' #</option>').join('')+'</select><input type="tel" id="f'+i+'" aria-label="Phone '+(i-2)+'"></div>'
+}
+$('fields').innerHTML=['Full name','Job title','Organization','Direct','Mobile','Email','Website','Address'].map((x,i)=>i===3?'<div class="pair" style="margin-top:14px">'+phoneField(i):i===4?phoneField(i)+'</div>':'<label>'+(i===2?'<span id="orgLabel">Organization</span>':x)+'<input id=f'+i+'></label>').join('')
+const presets=[[sample[2],sample[6],sample[7]],['Capuchin Soup Kitchen','https://www.cskdetroit.org','1820 Mount Elliott St., Detroit, MI 48207'],['Solanus Casey Center','https://www.solanuscasey.org','1780 Mount Elliott St., Detroit, MI 48207-3427']]
+const extras=['prefix','pronouns','ministry','location','booking']
+const keys=[...sample.map((_,i)=>'f'+i),...extras,'kind3','kind4','size','mode','preset']
+const storageKey='midwest.signature.v1'
+function persist(){
+ try{
+ if(!$('remember').checked){localStorage.removeItem(storageKey);$('saveNote').textContent='Leave off on shared devices. Uncheck to erase saved details.';return}
+ localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(keys.map(id=>[id,$(id).value]))))
+ $('saveNote').textContent='Saved in this browser. Uncheck to erase saved details.'
+ }catch{$('saveNote').textContent='Browser storage is unavailable. Your changes are temporary.'}
+}
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+// A deployed fork serves its own mark. Local previews export the canonical public URL.
+const hosted = location.protocol === 'https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const src = hosted ? new URL('logo.png', document.baseURI).href :
+  'https://capuchin-signature-artwork.lankyopera12.chatgpt.site/logo.png'
+function web(x){
+ if(!x||/\s/.test(x)||/^(?!https?:)[a-z][\w+.-]*:/i.test(x))return ''
+ try{let u=new URL(/^https?:\/\//i.test(x)?x:'https://'+x);return u.hostname.includes('.')&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function phone(raw,kind){
+ const match=raw.match(/(?:ext\.?|x|#)\s*(\d+)$/i)
+ const main=match?raw.slice(0,match.index).trim():raw
+ const ext=match?.[1]||''
+ let digits=main.replace(/\D/g,''),display=main
+ if(/^(?:\+?1)?[\d ().-]+$/.test(main)&&(!main.startsWith('+')||main.startsWith('+1'))){
+ const local=digits.length===11&&digits.startsWith('1')?digits.slice(1):digits
+ if(local.length===10){display=(digits.length===11?'+1 ':'')+'('+local.slice(0,3)+') '+local.slice(3,6)+'-'+local.slice(6);digits='1'+local}
+ }
+ const href=kind==='Ext.'||digits.length<7?'':'tel:'+(main.startsWith('+')||digits.length===11&&digits.startsWith('1')?'+':'')+digits+(ext?';ext='+ext:'')
+ return {kind,display:main?display+(ext?' ext. '+ext:''):'',href}
+}
+let plain
+const pair=(...xs)=>xs.filter(Boolean).join(' &nbsp; ')
+const join=(...xs)=>xs.filter(Boolean).join('  |  ')
+function fadeIn(el){
+ if(!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ el.getAnimations().filter(a=>a.id==='reveal').forEach(a=>a.cancel())
+ el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{id:'reveal',duration:190,easing:'cubic-bezier(.2,.7,.25,1)'})
+}
+$('extra').ontoggle=()=>{if($('extra').open)fadeIn($('extraFields'))}
+function render(){
+ const custom=$('preset').value==='Custom'
+ $('orgLabel').textContent=custom?'Organization (custom name)':'Organization'
+ $('f2').placeholder=custom?'Enter organization name':''
+ let [name,title,org,d,m,email,site,address]=sample.map((_,i)=>val('f'+i))
+ const size=+val('size'),line=Math.round(size*19/13),mode=$('mode').selectedIndex
+ const n=name?[val('prefix'),name].filter(Boolean).join(' '):''
+ const pronouns=val('pronouns')?'('+val('pronouns').replace(/^\(|\)$/g,'')+')':''
+ const person=[n,pronouns].filter(Boolean).join(' ')
+ const titleLine=title
+ const stacked=!!(person&&titleLine)
+ const width=160+4*(size-13)+(stacked?line:0)
+ const images=mode===0
+ const phones=[phone(d,val('kind3')),phone(m,val('kind4'))].filter(p=>p.display)
+ const url=web(site),booking=web(val('booking'))
+ email=email.replace(/^mailto:/i,'').trim().replace(/@(.+)$/,(_,domain)=>'@'+domain.toLowerCase())
+ const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+ const dept=val('ministry'),loc=val('location')
+ const department=join(dept&&'Dept. '+dept,loc&&'Loc. '+loc)
+ const phoneText=phones.map(p=>p.kind+' '+p.display)
+ const warnings=[]
+ if(email&&!valid)warnings.push('Check the email address.')
+ if(site&&!url)warnings.push('Check the website address.')
+ if(val('booking')&&!booking)warnings.push('Enter a valid scheduling URL to include it.')
+ $('advice').textContent=warnings.join(' ')
+ $('feedback').textContent=$('msg').textContent=''
+ $('note').textContent=$('dark').checked||$('mobile').checked?'Preview only. Email apps may display it differently.':''
+ $('paper').classList.toggle('phone',$('mobile').checked)
+ $('paper').classList.toggle('dark',$('dark').checked)
+ plain=[stacked?person+'\n'+titleLine:join(person,titleLine),org,department,join(...phoneText),join(email,url||site),address,booking?'Schedule a meeting: '+booking:''].filter(Boolean).join('\n')
+ if(mode===2){$('sig').innerHTML='<div style="white-space:pre-wrap">'+esc(plain)+'</div>';return}
+ const prefix=x=>x?'<b style="font-family:Arial,sans-serif;color:#733b24;font-size:'+((size-1)*0.75-1)+'pt">'+esc(x)+'</b>&nbsp;':''
+ const link=(v,href,k='')=>v?'<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere">'+(mode===1&&!['Dir.','Mob.','Main','Office','Ext.','Fax','Dept.','Loc.'].includes(k)?'':prefix(k))+(href?'<a style="color:#452719;text-decoration:none" href="'+esc(href)+'">'+esc(v)+'</a>':esc(v))+'</span>':''
+ const phoneHtml=phones.map(p=>link(p.display,p.href,p.kind))
+ const mail=link(email,valid?'mailto:'+email:'','@.')
+ const identity=[n&&'<b style="font-size:'+(size+3)+'px">'+esc(n)+'</b>',esc(pronouns)].filter(Boolean).join(' ')
+ const rows=[stacked?identity+'<br>'+esc(titleLine):pair(identity,esc(titleLine)),org&&'<b style="color:#70462f">'+esc(org)+'</b>',pair(link(dept,'','Dept.'),link(loc,'','Loc.')),pair(...phoneHtml),pair(mail,link((url||site).replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''),url,'Web.')),link(address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address),'Addr.'),booking?link('Schedule a meeting',booking):'']
+ const bottom=images&&address&&!stacked&&!booking,align=bottom?'bottom':'middle'
+ const inset=bottom?Math.round((line-size*0.70)/2-9*width/679):0
+ const logo=images?'<td valign="'+align+'" style="vertical-align:'+align+';padding-bottom:'+inset+'px;padding-right:15px;border-right:1px solid #c7b7ae"><img style="display:block" src="'+src+'" width="'+width+'" height="'+Math.round(width*437/679)+'" alt="Midwest Capuchins"></td>':''
+ const html='<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%"><tr>'+logo+'<td valign="'+align+'" style="vertical-align:'+align+';'+(images?'padding-left:15px;':'')+'font-family:Arial,sans-serif;font-size:'+size+'px;line-height:'+line+'px;color:#26221f;overflow-wrap:anywhere">'+rows.map((x,i)=>x?'<div style="mso-line-height-rule:exactly;line-height:'+line+'px;padding-bottom:'+(i===1?5:0)+'px">'+x+'</div>':'').join('')+'</td></tr></table>'
+ $('sig').innerHTML=html.replace('src="'+src+'"','src="logo.png"')
+ return html
+}
+function init(clear){
+ $('guide').hidden=true
+ for(const b of document.querySelectorAll('[data-setup]'))b.setAttribute('aria-expanded','false')
+ sample.forEach((x,i)=>{if(!clear||![2,6,7].includes(i))$('f'+i).value=clear?'':x})
+ extras.forEach(id=>$(id).value='')
+ $('kind3').selectedIndex=0;$('kind4').selectedIndex=1
+ $('size').value='13';$('mode').selectedIndex=0
+ if(!clear)$('preset').selectedIndex=0
+ $('remember').checked=false
+ render()
+}
+$('clear').onclick=()=>{init(true);persist();$('f0').focus()}
+$('reset').onclick=()=>{init(false);persist()}
+function changed(){
+ render()
+ if(!$('guide').hidden){$('launch').hidden=true;$('feedback').textContent='Signature changed. Choose your app again to copy the update.'}
+}
+document.oninput=ev=>{
+ const id=ev.target.id
+ if(id==='preset'){
+ const p=presets[$('preset').selectedIndex]
+ if(p)[2,6,7].forEach((i,j)=>$('f'+i).value=p[j])
+ else {
+ $('f2').value=''
+ $('f2').focus()
+ fadeIn($('orgLabel'))
+ }
+ }else if(id==='f2')$('preset').selectedIndex=3
+ if(['dark','mobile'].includes(id)){ $('paper').classList.toggle('phone',$('mobile').checked);$('paper').classList.toggle('dark',$('dark').checked);$('note').textContent='Preview only. Email apps may display it differently.';return }
+
+ changed();if(keys.includes(id)||id==='remember')persist()
+}
+init(false)
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey))
+ if(saved){for(const id of keys)if(id in saved){$(id).value=saved[id]}
+ $('remember').checked=true;persist();render()}
+}catch{}
+const destinations={gmail:'https://mail.google.com/mail/u/0/#settings/general',office:'https://outlook.office.com/mail/options/accounts-category/signatures-subcategory'}
+async function copySignature(platform){
+ const html=render(),text=plain,status=$(platform?'feedback':'msg'),url=destinations[platform]
+ if(!text){$('launch').hidden=true;status.textContent='Add staff details first.';return}
+ $('formatHelp').hidden=$('selectPreview').hidden=$('mode').selectedIndex===2
+ const mac=platform==='mac'||(url && /Mac/.test(navigator.platform))
+ if(platform){
+ $('guide').hidden=false
+ $('launch').hidden=!url
+ if(url){
+ $('launch').href=url
+ $('launch').textContent=platform==='gmail'?'Open Gmail settings ↗':'Open Outlook signatures ↗'
+ }
+ const split=['gmail','office','mac'].includes(platform)
+ $('shortcut').classList.toggle('split',split)
+ const keys=mac?'Command+A, then Command+V.':'Ctrl+A, then Ctrl+V.'
+ $('shortcut').textContent='To replace a signature, click inside its editor and press '+(split?keys.replace('then ','then\u00a0'):keys)+(split?'\nFor a blank editor, just\u00a0paste.':' For a blank editor, just paste.')
+ }
+
+ try{
+ if(html)await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])
+ else await navigator.clipboard.writeText(text)
+ }catch{
+ let ok=false
+ function fallback(ev){ev.preventDefault();ev.clipboardData.setData('text/plain',text);if(html)ev.clipboardData.setData('text/html',html);ok=true}
+ document.addEventListener('copy',fallback)
+ try{document.execCommand('copy')}catch{}finally{document.removeEventListener('copy',fallback)}
+ if(!ok){status.textContent='Clipboard blocked. Select the preview, copy it manually, then open settings.';return}
+ }
+ status.textContent=!html?'Copied plain text.':html.includes('<img')?'Copied with logo.':'Copied text links.'
+ if(url)status.textContent+=' Review the steps, then open settings below in a new tab. Check your account before pasting.'
+ else if(platform)status.textContent+=' Paste in the Outlook app.'
+}
+$('selectPreview').onclick=()=>{
+ $('dark').checked=false;$('mobile').checked=false;$('paper').classList.remove('dark','phone')
+ const mark=$('sig').querySelector('img')
+ if(mark)mark.src=src
+ const selection=window.getSelection(),range=document.createRange()
+ range.selectNodeContents($('sig'));selection.removeAllRanges();selection.addRange(range)
+ $('paper').scrollIntoView({block:'center'})
+ $('msg').textContent='Selected. Press '+(/Mac/.test(navigator.platform)?'Command+C':'Ctrl+C')+' to copy.'
+}
+$('copy').onclick=()=>{
+ $('guide').hidden=true
+ for(const b of buttons)b.setAttribute('aria-expanded','false')
+ copySignature()
+}
+const buttons=[...document.querySelectorAll('[data-setup]')]
+for(const btn of buttons)btn.onclick=()=>{
+ if(btn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.animate([{opacity:.76},{opacity:1}],{duration:190,easing:'ease-out'})
+ buttons.forEach((item,i)=>{item.setAttribute('aria-expanded',String(item===btn));$('steps'+i).hidden=item!==btn})
+ copySignature(btn.dataset.setup).then(()=>{
+ if(btn.getAttribute('aria-expanded')!=='true'||$('guide').hidden)return
+ fadeIn($('guide'))
+ $('guide').focus({preventScroll:true})
+ $('feedback').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ })
+}
+</script></html>
