@@ -8,10 +8,11 @@ assert.equal(fs.readFileSync('docs/logo.png').subarray(1,4).toString(), 'PNG');
 for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html']) {
   const nodes = {};
   const field = id => nodes[id] ??= {
-    value: '', selectedIndex: 0, classList: { toggle() {} }, focus() {}
+    value: '', selectedIndex: 0, classList: { toggle() {} }, replaceChildren(){}, focus() {}
   };
   const context = vm.createContext({
-    document: { getElementById: field, querySelectorAll: () => [], baseURI },
+    NodeFilter:{SHOW_TEXT:4}, clearTimeout(){}, matchMedia:()=>({matches:true}),
+    document: { createTreeWalker:()=>({nextNode:()=>false}), getElementById: field, querySelectorAll: () => [], baseURI },
     location: new URL(baseURI), URL,
     localStorage: { getItem: () => null, removeItem() {} }
   });
@@ -25,6 +26,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
     field('size').value = String(size);
     const html = context.render();
     assert.match(html, /Morgan Bell<\/b><br>Communications Manager/);
+    assert.doesNotMatch(html, /lightLayer|blessing|animation:/);
     assert.match(html, /tel:\+13135550146;ext=35/);
     assert.match(html, /Dept\.<\/b>&nbsp;Community &amp; Outreach/);
     assert.match(html, /Loc\.<\/b>&nbsp;Detroit/);

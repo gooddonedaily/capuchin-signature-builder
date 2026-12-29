@@ -8,9 +8,6 @@ button:active{transform:translateY(1px)}
 select{appearance:none;padding-right:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
 select:hover{border-color:#884628}
 :focus-visible{outline:2px solid #9c5435;outline-offset:3px}
-.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #d8d3c9;padding-top:18px;margin-top:20px}
-.options label{display:flex;align-items:center;gap:10px;margin:0;font-size:13px;cursor:pointer}
-.options select{width:auto;margin:0}
 @media(max-width:550px){#paper{padding:10px 6px}#sig td{word-break:normal}#sig span{overflow-wrap:anywhere}}
 details h3{color:#40291d;font:bold 14px Arial;margin:20px 0 7px}details ol{margin:8px 0 12px;padding-left:19px}details li{margin:7px 0;padding-left:3px}details li::marker{font-weight:bold;color:#733b24}details h3{margin-bottom:12px}details ol{margin-top:12px}details button{font-weight:bold;color:#582716;border-color:#bfa897}details section+section{border-top:1px solid #dedad1;margin-top:18px}#feedback{position:sticky;bottom:10px;background:#472012;color:white;border-radius:6px;padding:10px 14px}#feedback:empty{display:none}#feedback a{color:white}summary{font-size:14px}summary:hover{text-decoration:underline}
 #choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 14px;margin:18px 0 20px}
@@ -33,8 +30,6 @@ input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-he
 #msg:empty,#advice:empty{display:none}
 #extra{background:#efece4;padding:14px;border-radius:8px;border:0}
 #extra label{color:#40291d}
-#tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:15px}
-#tools .tick{margin:0}
 #paper{container-type:inline-size;grid-template-columns:minmax(0,1fr);transition:background .15s}
 #paper.phone{max-width:375px;margin-inline:auto;padding:14px;min-height:250px}
 #paper.dark{background:#272421;color:#f9f5ef;border-color:#45413b}
@@ -59,10 +54,8 @@ button{min-height:44px}
 #paper{padding:14px}#mode{max-width:100%}
 }
 @media(max-width:480px){
-#tools{justify-content:space-between;gap:10px}
 #copy{flex:1;padding:10px 5px}#paper{padding:12px}
 #setup>p{max-width:38ch}
-.options label{font-size:12px}.options{gap:10px}
 #choices button{min-height:70px}
 }
 .mobileTip{display:none}@media(max-width:768px){.mobileTip{display:block}}
@@ -75,6 +68,43 @@ button{min-height:44px}
 @media(max-width:360px){#fields .pair select{font-size:16px;padding-left:6px;padding-right:23px;background-position:right 7px center;background-size:10px}}
 @media(prefers-reduced-motion:reduce){#choices button,#f2{transition:none}}
 #shortcut.split{white-space:pre-line;text-wrap:balance}
+#controls{margin-top:16px;padding:17px 18px 14px;border:1px solid #ded8ce;border-radius:10px;background:#eeeae2}
+.controlRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.controlRow+.controlRow{margin-top:16px;padding-top:14px;border-top:1px solid #d7d0c3}
+.controlRow :is(fieldset,label,legend){min-width:0;margin:0;border:0;padding:0;font:600 13px/1.4 Arial}
+.controlRow select,.segments{margin-top:6px}
+.segments{display:flex;background:#fff;border-radius:7px;box-shadow:inset 0 0 0 1px #d6d0c6;padding:3px;gap:2px}
+.segments label{flex:1;position:relative;cursor:pointer}
+.segments input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;padding:0;min-height:0}
+.segments span{display:grid;place-items:center;min-height:36px;border-radius:5px;font-weight:400;transition:background .16s,color .16s}
+.segments label:hover span{background:#f1e7db}
+.segments input:checked+span{background:#472012;color:#fff;font-weight:bold}
+.segments input:focus-visible+span{outline:2px solid #a85b37;outline-offset:1px}
+#controls #note{font-size:12px;line-height:1.4;text-wrap:balance;margin-top:11px}
+@media(max-width:900px){.segments span{min-height:40px}}
+@media(max-width:480px){#controls{padding:12px}.controlRow{gap:10px}.controlRow select{padding-left:7px;padding-right:24px;background-position:right 8px center}.segments span{font-size:12px}}
+@media(max-width:390px){.controlRow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.segments span{transition:none}}
+/* Light sits above the preview only, outside the selectable signature. */
+#paper{position:relative;overflow:clip;isolation:isolate}
+#lightLayer{position:absolute;inset:0;pointer-events:none;user-select:none;z-index:1}
+.blessing{position:absolute;animation:letterLight .56s ease-out both;pointer-events:none}
+.blessing::before{content:"";position:absolute;inset:-2px -7px;background:radial-gradient(ellipse,#ffe06085,transparent 72%)}
+.blessing i{position:absolute;top:-3px;left:50%;width:9px;height:11px;filter:drop-shadow(0 0 2px #ffcd57);animation:letterStar .43s ease-out both}
+.blessing i::before{content:"";position:absolute;inset:0;background:radial-gradient(#fffde1 5%,#ffcb37 35%,#bc7400 76%);clip-path:polygon(50% 0,61% 37%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 37%)}
+.blessing.wide i{animation:wordStar .47s ease-out both}
+@keyframes letterLight{from{opacity:.75}16%{opacity:1}to{opacity:0}}
+@keyframes letterStar{
+ from{transform:translate(-80%,4px) scale(.45)}
+ 28%{transform:translate(-40%,0) scale(1);opacity:1}
+ to{transform:translate(5%,-5px) scale(.2);opacity:0}
+}
+@keyframes wordStar{from{left:0;opacity:.5}20%{opacity:1}to{left:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .blessing i,.blessing.wide i{animation:none;transform:translateX(-50%) scale(.75)}
+ .blessing{animation:quietLight .35s ease-out both}
+}
+@keyframes quietLight{from{opacity:.8}to{opacity:0}}
 </style>
 <main><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><a href="#preview" id="jump">Go to preview ↓</a><button id="reset">Restore base example</button></header>
 <article><section><nav><h2>Staff details</h2><button id="clear">New person</button></nav>
@@ -90,14 +120,26 @@ button{min-height:44px}
 </div></details>
 <label class="tick"><input type="checkbox" id="remember">Remember my details on this device</label>
 <p id="saveNote">Leave off on shared devices. Uncheck to erase saved details.</p>
-</section><section id="preview"><nav><h2>Live preview</h2><select style="width:auto;margin:0" aria-label="Preview format" id="mode"><option value="logo">With logo</option><option>Text links only</option><option>Plain text</option></select></nav>
-<div id="tools">
-<label class="tick"><input type="checkbox" id="mobile">Phone preview</label><label class="tick"><input type="checkbox" id="dark">Dark preview</label></div>
-<div id="paper"><div id="sig"></div></div>
-<footer><button id="copy">Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
-<p id="note"></p>
-<div class="options"><label>Contact text<select id="size"><option value="12">12 px</option><option value="13" selected>13 px</option><option value="14">14 px</option><option value="15">15 px</option></select></label>
+</section><section id="preview"><nav><h2>Live preview</h2></nav>
+<div id="controls">
+<div class="controlRow">
+<label>Signature format<select id="mode"><option value="logo">With logo</option><option>Text links only</option><option>Plain text</option></select></label>
+<label>Contact text<select id="size"><option value="12">12 px</option><option value="13" selected>13 px</option><option value="14">14 px</option><option value="15">15 px</option></select></label>
 </div>
+<div class="controlRow">
+<fieldset><legend>Device</legend><div class="segments">
+<label><input type="radio" id="desktop" name="device" checked><span>Desktop</span></label>
+<label><input type="radio" id="mobile" name="device"><span>Phone</span></label>
+</div></fieldset>
+<fieldset><legend>Appearance</legend><div class="segments">
+<label><input type="radio" id="light" name="appearance" checked><span>Light</span></label>
+<label><input type="radio" id="dark" name="appearance"><span>Dark</span></label>
+</div></fieldset>
+</div>
+<p id="note">Device and appearance only affect the preview.</p>
+</div>
+<div id="paper"><div id="sig"></div><div id="lightLayer" aria-hidden="true"></div></div>
+<footer><button id="copy">Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
 <section id="setup"><h2>Gmail & Outlook setup</h2>
 <p>Choose your app to copy this signature. Read the steps before opening&nbsp;settings.</p>
 <div id="choices"><button data-setup="gmail" aria-controls="steps0" aria-expanded="false">Gmail<span>Web</span></button><button data-setup="office" aria-controls="steps1" aria-expanded="false">Outlook<span>Web · Microsoft 365</span></button><button data-setup="new" aria-controls="steps2" aria-expanded="false">New Outlook<span>Windows</span></button><button data-setup="classic" aria-controls="steps3" aria-expanded="false">Classic Outlook<span>Windows</span></button><button data-setup="mac" aria-controls="steps4" aria-expanded="false">Outlook<span>Mac</span></button></div>
@@ -219,7 +261,6 @@ function render(){
  if(val('booking')&&!booking)warnings.push('Enter a valid scheduling URL to include it.')
  $('advice').textContent=warnings.join(' ')
  $('feedback').textContent=$('msg').textContent=''
- $('note').textContent=$('dark').checked||$('mobile').checked?'Preview only. Email apps may display it differently.':''
  $('paper').classList.toggle('phone',$('mobile').checked)
  $('paper').classList.toggle('dark',$('dark').checked)
  plain=[stacked?person+'\n'+titleLine:join(person,titleLine),org,department,join(...phoneText),join(email,url||site),address,booking?'Schedule a meeting: '+booking:''].filter(Boolean).join('\n')
@@ -238,6 +279,8 @@ function render(){
  return html
 }
 function init(clear){
+ clearReveal()
+ $('desktop').checked=true;$('light').checked=true
  $('guide').hidden=true
  for(const b of document.querySelectorAll('[data-setup]'))b.setAttribute('aria-expanded','false')
  sample.forEach((x,i)=>{if(!clear||![2,6,7].includes(i))$('f'+i).value=clear?'':x})
@@ -254,7 +297,76 @@ function changed(){
  render()
  if(!$('guide').hidden){$('launch').hidden=true;$('feedback').textContent='Signature changed. Choose your app again to copy the update.'}
 }
+// Compare rendered text runs so unrelated lines stay still, even after reflow.
+function runs(){
+ const walker=document.createTreeWalker($('sig'),NodeFilter.SHOW_TEXT)
+ const list=[]
+ while(walker.nextNode()){
+  const node=walker.currentNode
+  for(const match of node.data.matchAll(/[^\n]+/g)){
+   if(!match[0].trim())continue
+   const range=document.createRange()
+   range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length)
+   list.push({range,text:match[0],key:match[0]+(node.parentElement.closest('a')?.href||'')})
+  }
+ }
+ return list
+}
+let activeField
+function clearReveal(){
+ $('lightLayer').replaceChildren()
+ activeField=null
+}
+// Keep each glint anchored to its letters as the centered signature reflows.
+function placeLight(glow,item,bounds){
+ const range=item.range.cloneRange()
+ const offset=range.startOffset
+ range.setEnd(range.startContainer,offset+glow.end)
+ range.setStart(range.startContainer,offset+glow.start)
+ const rect=range.getBoundingClientRect()
+ if(!rect.width||!rect.height){glow.remove();return}
+ glow.style.cssText='left:'+(rect.left-bounds.left)+'px;top:'+(rect.top-bounds.top)+'px;width:'+rect.width+'px;height:'+rect.height+'px'
+}
+function reveal(before,field){
+ const layer=$('lightLayer'),after=runs()
+ if(field!==activeField||before.length!==after.length)clearReveal()
+ activeField=field
+ const remaining=before.slice()
+ const edits=[]
+ after.forEach((item,index)=>{
+  const same=remaining.findIndex(old=>old.key===item.key)
+  if(same>=0)remaining.splice(same,1)
+  else edits.push({item,index})
+ })
+ if(!edits.length&&!layer.firstElementChild)return
+ const bounds=layer.getBoundingClientRect()
+ for(const glow of Array.from(layer.children)){
+  const item=after[glow.index]
+  if(!item||item.text.slice(glow.start,glow.end)!==glow.letters)glow.remove()
+  else placeLight(glow,item,bounds)
+ }
+ edits.forEach(({item,index},i)=>{
+  const old=remaining[i]?.text||'',text=item.text
+  let start=0,end=text.length,tail=old.length
+  while(start<end&&text[start]===old[start])start++
+  while(end>start&&tail>start&&text[end-1]===old[tail-1]){end--;tail--}
+  // Link-only changes and deletions still get a cue at the edited position.
+  if(old===text){start=0;end=text.length}
+  if(start===end){start=Math.max(0,start-1);end=start+1}
+  if(/[\uDC00-\uDFFF]/.test(text[start]))start--
+  if(/[\uD800-\uDBFF]/.test(text[end-1]))end++
+  const glow=document.createElement('div')
+  glow.className=end-start>2?'blessing wide':'blessing'
+  Object.assign(glow,{start,end,index,letters:text.slice(start,end)})
+  glow.append(document.createElement('i'))
+  glow.onanimationend=e=>{if(e.target===glow)glow.remove()}
+  layer.append(glow)
+  placeLight(glow,item,bounds)
+  setTimeout(()=>glow.remove(),650)
+ })
+}
 document.oninput=ev=>{
+ const before=runs()
  const id=ev.target.id
  if(id==='preset'){
  const p=presets[$('preset').selectedIndex]
@@ -265,9 +377,12 @@ document.oninput=ev=>{
  fadeIn($('orgLabel'))
  }
  }else if(id==='f2')$('preset').selectedIndex=3
- if(['dark','mobile'].includes(id)){ $('paper').classList.toggle('phone',$('mobile').checked);$('paper').classList.toggle('dark',$('dark').checked);$('note').textContent='Preview only. Email apps may display it differently.';return }
+ if(['dark','mobile','desktop','light'].includes(id)){ $('paper').classList.toggle('phone',$('mobile').checked);$('paper').classList.toggle('dark',$('dark').checked);clearReveal();return }
 
- changed();if(keys.includes(id)||id==='remember')persist()
+ changed()
+ if(['mode','size','remember'].includes(id)||ev.isComposing)clearReveal()
+ else reveal(before,ev.target)
+ if(keys.includes(id)||id==='remember')persist()
 }
 init(false)
 try{
@@ -309,7 +424,7 @@ async function copySignature(platform){
  else if(platform)status.textContent+=' Paste in the Outlook app.'
 }
 $('selectPreview').onclick=()=>{
- $('dark').checked=false;$('mobile').checked=false;$('paper').classList.remove('dark','phone')
+ $('light').checked=true;$('desktop').checked=true;$('paper').classList.remove('dark','phone')
  const mark=$('sig').querySelector('img')
  if(mark)mark.src=src
  const selection=window.getSelection(),range=document.createRange()
