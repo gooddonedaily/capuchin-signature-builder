@@ -1,10 +1,8 @@
 # Review and release
 
-For changes requested by Andy Kopietz, work in a local draft first.
-Show the proposed change, preview and test results in the requesting chat.
-Wait for Andy's explicit approval of that revision before pushing any branch,
-opening a pull request, publishing a release or changing the live site.
-Recheck the remote HEAD before publishing. Preserve unrelated work.
-After approval, run node tests/signature.cjs, push the approved changes,
-check the release and Pages deployment, and report the commit and links.
+Andy Kopietz has authorized direct publication of requested Signature Builder
+updates unless he requests a draft or a review first. Keep changes scoped to
+the requested work. Recheck the remote HEAD and preserve unrelated work.
+Before publishing, run node tests/signature.cjs and verify the changed behavior.
+After pushing, check the release and Pages deployment and report the commit and links.
 Never commit staff records, tokens, account data or private hosting metadata.

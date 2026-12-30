@@ -1027,7 +1027,7 @@ xawffwwwffffx
  const layer=document.createElement('canvas')
  layer.setAttribute('aria-hidden','true')
  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2000;background:rgba(246,244,238,.4);pointer-events:none;image-rendering:pixelated'
- const ctx=layer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const ctx=layer.getContext('2d')
  let icons,wings,frame,timer,start,last,lanes,unit
  // Twelve pixel poses, drawn once. Robe coordinates run along the flight diagonal.
  Object.assign(colors,{p:'#ffcd91',m:'#d8844b',v:'#ff5700',l:'#fff0ce',n:'#735347',c:'#e1dcd0',u:'#ad9f96',k:'#872a1b'})
@@ -1038,10 +1038,12 @@ xawffwwwffffx
   function tile(x,y,rows){
    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
   }
-  // Sandals, straps and toes.
-  for(const [x,y] of [[38,2],[43,8]]){
-   tile(x,y,['...xxxx','..xypmbx','.xbpppbx','xpbbpbbx','xppbbbx','xmpbbx','xbbxx'])
-  }
+  // Both soles trail the robe along the flight diagonal, toes just past the leather.
+  const sole=['......pmp','.....plpmp','....mxxxxm','...xxgybbx',
+              '..xbgbrbxx','.xbgrbbxx','xbrbbrxx','xgbbrxx','xbbrxx','.xxxx']
+  const kick=Math.round(Math.sin(phase))
+  tile(36,0+kick,sole)
+  tile(42,6-kick,sole)
   // Far wing and near wing fan out on opposite sides of the shoulders.
   function plume(x,y,right){
    for(let i=0;i<16;i++){
@@ -1121,7 +1123,7 @@ xawffwwwffffx
   }
   return {dot,tile,face,finish}
  }
- function portrait(phase){
+ function portrait(phase,lift=1){
   const {dot,tile,face,finish}=pixels(34,27)
   for(let y=16;y<26;y++)for(let x=3;x<=27;x++){
    const d=Math.abs(x-15)
@@ -1130,10 +1132,20 @@ xawffwwwffffx
   face(7,2)
   if(phase!=null){
    const wave=Math.sin(phase*Math.PI/4)
-   for(let j=0;j<8;j++)for(let i=0;i<6;i++)dot(22+i+j*.45,25-j,['b','r','o','g','o','r'][i])
+   // Pivot at the elbow and let the forearm settle alongside the torso.
+   const angle=(1-lift)*1.18,c=Math.cos(angle),s=Math.sin(angle)
+   function arm(x,y,ink){
+    dot(19+6*lift+(x-25)*c-(y-25)*s,34-9*lift+(x-25)*s+(y-25)*c,ink)
+   }
+   for(let j=0;j<8;j+=.5)for(let i=0;i<6;i+=.5)
+    arm(22+i+j*.45,25-j,['b','r','o','g','o','r'][Math.floor(i)])
    const hand=27+Math.round(2*wave)
-   tile(hand-2,10+Math.abs(Math.round(wave)),['..p.p','.plplp','.plplp','pplppp','mplppm','.mpppm','..mmm'])
-   for(let j=0;j<4;j++)for(let i=0;i<4;i++)dot(hand-1+i-wave*j*.5,16+j,'mppm'[i])
+   const palm=['..p.p','.plplp','.plplp','pplppp','mplppm','.mpppm','..mmm']
+   for(let j=0;j<4;j+=.5)for(let i=0;i<4;i+=.5)
+    arm(hand-1+i-wave*j*.5,16+j,'mppm'[Math.floor(i)])
+   palm.forEach((row,y)=>[...row].forEach((ink,x)=>{
+    if(ink!=='.')arm(hand-2+x,10+Math.abs(Math.round(wave))+y,ink)
+   }))
   }
   return finish()
  }
@@ -1299,6 +1311,7 @@ xawffwwwffffx
  const toggle=document.getElementById('intermission')
  const badge=toggle.querySelector('canvas'),badgeCtx=badge.getContext('2d')
  const flaps=feathers.map(stamp),idle=portrait(null)
+ const liftFrames=Array.from({length:15},(_,i)=>portrait(0,(1-Math.cos(Math.PI*i/14))/2))
  const waves=Array.from({length:8},(_,i)=>portrait(i))
  function badgePose(sprite){
   badgeCtx.clearRect(0,0,34,27)
@@ -1312,16 +1325,19 @@ xawffwwwffffx
   function pose(){
    if(document.hidden)return
    const phase=(performance.now()-epoch)%10000
-   const waving=phase<5000
-   badgePose(waving?waves[Math.floor(phase/95)%waves.length]:idle)
-   const next=waving?Math.min(5000,phase+95-phase%95):10000
+   // 420 ms up, five complete waves, 420 ms down, five seconds at rest.
+   const edge=Math.min(phase,5000-phase)
+   if(phase>=5000)badgePose(idle)
+   else if(edge<420)badgePose(liftFrames[Math.round(edge/30)])
+   else badgePose(waves[Math.floor((phase-420)/104)%8])
+   const next=phase>=5000?10000:phase<420?Math.min(420,phase+30):
+    phase>=4580?Math.min(5000,phase+30):420+(Math.floor((phase-420)/104)+1)*104
    badgeTimer=setTimeout(pose,Math.max(1,Math.ceil(next-phase)))
   }
   pose()
  }
  document.addEventListener('visibilitychange',waveCycle)
  waveCycle()
- let manualFlight=false
  let poses,seed,ending=false,cleanup,ignoreUntil=0,anchor=null
  function layout(){
   const w=layer.width=innerWidth,h=layer.height=innerHeight
@@ -1336,15 +1352,14 @@ xawffwwwffffx
   })
  }
  function draw(now){
-  const still=reduce.matches&&!manualFlight
-  if(!still)frame=requestAnimationFrame(draw)
-  if(now-last<32&&!still)return
+  frame=requestAnimationFrame(draw)
+  if(now-last<32)return
   last=now
   const t=(now-start)/1000
   ctx.clearRect(0,0,layer.width,layer.height)
   lanes.forEach(({x,y,length,delay},i)=>{
    const speed=unit*20,step=unit*72
-   const travel=still?step*(1+(i*.618)%1):(t-delay)*speed
+   const travel=(t-delay)*speed
    for(let j=Math.max(0,Math.ceil((travel-length)/step));j<=travel/step;j++){
     const phase=i*2.4+j*1.5,dist=travel-j*step-unit*16
     const bob=Math.sin(t*1.8+phase)*unit*2.6
@@ -1361,7 +1376,7 @@ xawffwwwffffx
     const offset=group===0?0:(mixed>>>10)%7
     const slot=((i-lead)*stride+offset+7*lanes.length)%7
     if(j%7===slot){
-     const pose=poses[still?0:Math.floor(t*10+phase)%12]
+     const pose=poses[Math.floor(t*10+phase)%12]
      const px=unit===3?2:1.5
      ctx.drawImage(pose,Math.round(cx-26*px),Math.round(cy-25*px),52*px,50*px)
      continue
@@ -1376,7 +1391,7 @@ xawffwwwffffx
   clearTimeout(timer);clearTimeout(cleanup);cancelAnimationFrame(frame)
   ignoreUntil=click?performance.now()+1300:0
   anchor=click?.detail?[click.clientX,click.clientY]:null
-  ending=false;manualFlight=!!click
+  ending=false
   toggle.setAttribute('aria-checked','true')
   icons??=art.map(stamp);wings??=flaps
   poses??=Array.from({length:12},(_,i)=>friar(i))
