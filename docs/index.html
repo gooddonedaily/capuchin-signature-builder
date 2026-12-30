@@ -1038,39 +1038,31 @@ xawffwwwffffx
   function tile(x,y,rows){
    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
   }
-  // Mirror across the flight axis so the big toes face inward.
+  // Ankles follow the long axis of the habit. Mirror the arches and toe tips.
   const sole=[
-   '......m',
-   '.....mmm',
-   '....mxxxxmm',
-   '...mxgyybxxxm',
-   '...xgrrrrbbxxpm',
-   '..xgrrrbrrrbxpm',
-   '..xgrrbrbrrbxm',
-   '..xgrbrrrbx',
-   '.xgrrrbbxx',
-   'xgrrrbx',
-   'xgrrrbx',
-   'xbrrbx',
-   '.xbbx']
-  function sandal(x,y,mirror){
-   const put=(u,v,c)=>mirror?dot(x+13-v,y+13-u,c):dot(x+u,y+v,c)
-   // Toe pads peek over the leather welt, with a slight stagger in the kick.
-   const toes=[[5,0],[8,-1],[11,0],[13,2],[14,5]]
-   toes.forEach(([u,v],i)=>{
-    const curl=Math.sin(phase+(mirror?Math.PI:0)-i*.55)>.5?1:0
-    put(u+curl,v-curl,'l')
-    put(u+curl,v+1-curl,'p')
-    put(u+1+curl,v-curl,'p')
-    put(u+1+curl,v+1-curl,'m')
-    if(i===4){put(u+2+curl,v-curl,'p');put(u+2+curl,v+1-curl,'m')}
-   })
-   sole.forEach((row,v)=>[...row].forEach((c,u)=>{if(c!=='.')put(u,v,c)}))
+   '....p.p',
+   '...mggb.p',
+   '..mgrrbbx',
+   '..brbrbxpp',
+   '..grrbxb',
+   '.brbbx.p',
+   'grbb',
+   'brbx',
+   '.bb']
+  function foot(x,y,side){
+   const kick=Math.round(side*Math.sin(phase))
+   x+=kick;y-=kick
+   // Extend the shin beneath the moving hem, then overlap the heel.
+   for(let j=0;j<8;j+=.5)for(let k=0;k<3;k++)
+    dot(x+1-j+k,y+6+j+k,'pmm'[k])
+   sole.forEach((row,v)=>[...row].forEach((c,u)=>{
+    if(c==='.')return
+    if(side<0)dot(x+8-v,y+8-u,c)
+    else dot(x+u,y+v,c)
+   }))
   }
-  const kick=Math.round(Math.sin(phase))
-  sandal(31+kick,-5-kick,false)
-  tile(36,13+kick,['...xmmmxx','..xmpmmbx','.xmppmbbx','xmppmmxx','xmmmxx'])
-  sandal(40-kick,6+kick,true)
+  foot(38,-6,1)
+  foot(44,-1,-1)
   // Far wing and near wing fan out on opposite sides of the shoulders.
   function plume(x,y,right){
    for(let i=0;i<16;i++){
