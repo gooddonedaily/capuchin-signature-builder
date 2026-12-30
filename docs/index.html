@@ -1030,7 +1030,7 @@ xawffwwwffffx
  const ctx=layer.getContext('2d')
  let icons,wings,frame,timer,start,last,lanes,unit
  // Twelve pixel poses, drawn once. Robe coordinates run along the flight diagonal.
- Object.assign(colors,{p:'#ffcd91',m:'#d8844b',v:'#ff5700',l:'#fff0ce',n:'#735347',c:'#e1dcd0',u:'#ad9f96',k:'#872a1b'})
+ Object.assign(colors,{H:'#d29858',D:'#aa6435',p:'#ffcd91',m:'#d8844b',v:'#ff5700',l:'#fff0ce',n:'#735347',c:'#e1dcd0',u:'#ad9f96',k:'#872a1b'})
  function friar(frame){
   const grid=Array.from({length:58},()=>Array(58).fill('.'))
   const phase=frame*Math.PI/6
@@ -1038,16 +1038,16 @@ xawffwwwffffx
   function tile(x,y,rows){
    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
   }
-  // Ankles follow the long axis of the habit. Mirror the arches and toe tips.
+  // Underside of the leather sandal. Mirror the arch across the flight axis.
   const sole=[
-   '....p.p',
-   '...mggb.p',
-   '..mgrrbbx',
-   '..brbrbxpp',
-   '..grrbxb',
-   '.brbbx.p',
-   'grbb',
-   'brbx',
+   '.....HHH',
+   '....HDDDb',
+   '...HDbrDb',
+   '...HDDrbb',
+   '...rDrbb',
+   '.Hrbbb',
+   'HDrb',
+   'rDbb',
    '.bb']
   function foot(x,y,side){
    const kick=Math.round(side*Math.sin(phase))
