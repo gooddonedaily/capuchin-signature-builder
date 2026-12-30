@@ -7,14 +7,19 @@ const source = page.match(/<script>([\s\S]+?)<\/script>/)[1];
 assert.equal(fs.readFileSync('docs/logo.png').subarray(1,4).toString(), 'PNG');
 for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html']) {
   const nodes = {};
+  let saved = null, nextFrame = null, clock=0;
+  const advance = ms=>{const end=clock+ms;while(nextFrame&&clock<end){const run=nextFrame;nextFrame=null;clock=Math.min(end,clock+16);run(clock);}};
+  const listeners = new Map();
   const field = id => nodes[id] ??= {
-    value: '', selectedIndex: 0, classList: { toggle() {} }, replaceChildren(){}, focus() {}
+    value: '', selectedIndex: 0, style:{cssText:''}, classList: { toggle() {} }, replaceChildren(){}, focus() {},
+    addEventListener(event, fn) { listeners.set(id+event, fn); },
+    removeEventListener(event) { listeners.delete(id+event); }
   };
   const context = vm.createContext({
-    NodeFilter:{SHOW_TEXT:4}, clearTimeout(){}, matchMedia:()=>({matches:true}),
-    document: { createTreeWalker:()=>({nextNode:()=>false}), getElementById: field, querySelectorAll: () => [], baseURI },
+    NodeFilter:{SHOW_TEXT:4}, clearTimeout(){}, setTimeout(){return 1;}, requestAnimationFrame(fn){nextFrame=fn;return 1;}, cancelAnimationFrame(){nextFrame=null;}, matchMedia:()=>({matches:true}),
+    document: { addEventListener(event,fn){listeners.set(event,fn);},removeEventListener(event){listeners.delete(event);}, createTreeWalker:()=>({nextNode:()=>false}), getElementById: field, querySelectorAll: () => [], baseURI },
     location: new URL(baseURI), URL,
-    localStorage: { getItem: () => null, removeItem() {} }
+    localStorage: { getItem: () => saved, setItem(k,v) { saved=v; }, removeItem() { saved=null; } }
   });
   vm.runInContext(source, context);
   field('kind3').value = 'Dir.';
@@ -35,15 +40,93 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
     assert.ok(field('sig').innerHTML.includes('src="logo.png"'));
     assert.ok(html.includes('line-height:'+Math.round(19*size/13)+'px'));
   }
+  // Independent extension controls, eligible labels and legacy inline input.
+  assert.doesNotMatch(field('fields').innerHTML, /Extension #/);
+  for (const kind of ['Dir.','Office','Main','Mob.','Fax']) {
+    for (const i of [3,4]) {
+      field('kind'+i).value = kind;
+      field('extOn'+i).checked = true;
+      field('ext'+i).value = '2345';
+      field('f'+i).value = '(313) 555-0146';
+      const html=context.render();
+      const eligible=['Dir.','Office','Main'].includes(kind);
+      assert.equal(field('extToggle'+i).hidden, !eligible);
+      assert.equal(field('extWrap'+i).hidden, !eligible);
+      assert.equal(field('extOn'+i).disabled, !eligible);
+      if(!eligible) {
+        assert.equal(field('extOn'+i).checked,false);
+        assert.doesNotMatch(context.phone('(313) 555-0146 ext. 2345',kind,'2345').href,/;ext=/);
+        assert.equal(context.phone('(313) 555-0146 ext. 2345',kind,'2345').display,'(313) 555-0146');
+      } else assert.match(html,/;ext=2345/);
+    }
+  }
+  field('kind3').value = 'Dir.';
+  field('f4').value = '(313) 555-0183';
+  field('f3').value = '(313) 555-0146';
+  field('extOn3').checked = true;
+  field('ext3').value = '0123';
+  field('extOn4').checked = true;
+  field('ext4').value = '4567';
+  field('kind4').value = 'Office';
+  let extended = context.render();
+  assert.match(extended, /tel:\+13135550146;ext=0123/);
+  assert.match(extended, /tel:\+13135550183;ext=4567/);
+  assert.match(extended, /Ext\.<\/b>&nbsp;0123/);
+  assert.match(extended, /Ext\.<\/b>&nbsp;4567/);
+  assert.equal(field('extWrap3').hidden, false);
+  assert.equal(field('extWrap4').hidden, false);
+  assert.doesNotMatch(extended, /resetScene|sky-bank|lightLayer|blessing|animation:/);
+  field('extOn4').checked = false;
+  extended = context.render();
+  assert.doesNotMatch(extended, /;ext=4567/);
+  assert.match(extended, /;ext=0123/);
+  assert.equal(field('extWrap4').hidden, true);
+  field('remember').checked = true;
+  context.persist();
+  assert.equal(JSON.parse(saved).extOn3, true);
+  assert.equal(JSON.parse(saved).ext3, '0123');
+  assert.equal(JSON.parse(saved).extOn4, false);
   field('mode').selectedIndex = 1;
   assert.doesNotMatch(context.render(), /<img/);
   field('mode').selectedIndex = 2;
   context.render();
   assert.match(vm.runInContext('plain',context), /Morgan Bell\nCommunications Manager/);
+  assert.match(vm.runInContext('plain',context), /555-0146 Ext\. 0123/);
   field('preset').selectedIndex = 3;
   field('preset').value = 'Custom';
   context.document.oninput({target:{id:'preset'}});
   assert.equal(field('f2').value, '');
   assert.equal(field('f0').value, 'Morgan Bell');
+  // Restoration starts with the old state, swaps only under the opaque cover,
+  // and restores interactivity and default fields once the clouds have parted.
+  field('f0').value = 'Edited Example';
+  field('extOn3').checked = true;
+  field('ext3').value = '0123';
+  context.restoreExample();
+  assert.equal(field('resetScene').className, 'cover');
+  assert.equal(field('f0').value, 'Edited Example');
+  assert.equal(field('builder').inert, true);
+  advance(400);
+  assert.equal(field('f0').value,'Edited Example');
+  assert.equal(field('resetScene').className,'cover');
+  advance(570);
+  assert.equal(field('resetScene').className, 'part');
+  assert.match(field('resetScene').style.cssText,/--veil-alpha:1;/);
+  assert.equal(field('f0').value, 'Morgan Bell');
+  assert.equal(field('extOn3').checked, false);
+  assert.equal(field('ext3').value, '');
+  assert.equal(saved, null);
+  advance(700);
+  assert.match(field('resetScene').style.cssText,/--ray-alpha:1;/);
+  advance(2000);
+  assert.equal(field('resetScene').hidden, true);
+  assert.equal(field('builder').inert, false);
+  // Explicit Escape finishes a second reset without trapping the user.
+  field('f0').value='Second edited example';
+  context.restoreExample();
+  listeners.get('keydown')({key:'Escape',preventDefault(){}});
+  assert.equal(field('f0').value,'Morgan Bell');
+  assert.equal(field('resetScene').hidden,true);
+  assert.equal(nextFrame,null);
 }
 console.log('Signature checks passed for hosted and local copies.');

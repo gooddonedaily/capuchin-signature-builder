@@ -70,7 +70,7 @@ button{min-height:44px}
 #shortcut.split{white-space:pre-line;text-wrap:balance}
 #controls{margin-top:16px;padding:17px 18px 14px;border:1px solid #ded8ce;border-radius:10px;background:#eeeae2}
 .controlRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.controlRow+.controlRow{margin-top:16px;padding-top:14px;border-top:1px solid #d7d0c3}
+.controlRow+.controlRow{align-items:start;margin-top:16px;padding-top:14px;border-top:1px solid #d7d0c3}
 .controlRow :is(fieldset,label,legend){min-width:0;margin:0;border:0;padding:0;font:600 13px/1.4 Arial}
 .controlRow select,.segments{margin-top:6px}
 .segments{display:flex;background:#fff;border-radius:7px;box-shadow:inset 0 0 0 1px #d6d0c6;padding:3px;gap:2px}
@@ -105,8 +105,47 @@ button{min-height:44px}
  .blessing{animation:quietLight .35s ease-out both}
 }
 @keyframes quietLight{from{opacity:.8}to{opacity:0}}
+/* Independent extension controls */
+.phone-field .extension-toggle{display:flex;align-items:center;gap:6px;min-height:26px;margin:5px 0 0;font-size:12px;font-weight:normal;cursor:pointer;color:#655248}
+.extension-toggle input{width:15px;height:15px;flex:0 0 15px;margin:0;accent-color:#582716}
+.extension-field{margin-top:3px}
+.extension-field input{margin:0}
+.extension-field[hidden],.phone-field .extension-toggle[hidden]{display:none}
+/* A two-act, viewport-sized restoration. The opaque veil hides the data swap. */
+#resetScene{position:fixed;inset:0;z-index:1000;isolation:isolate;overflow:hidden;pointer-events:auto;user-select:none;--veil-alpha:0;--cloud-x:-115%;--cloud-y:2%;--ray-alpha:0;--ray-scale:.35;--ray-y:0vh;--ray-spin:-13deg;--mist-alpha:0}
+#resetScene[hidden]{display:none}
+.sky-veil,.sky-rays,.sky-mist{position:absolute;inset:0;pointer-events:none}
+.sky-veil{background:#fffdf8;opacity:var(--veil-alpha)}
+.sky-rays{opacity:var(--ray-alpha);transform:translateY(var(--ray-y)) scale(var(--ray-scale));will-change:transform,opacity}
+.sky-rays::before{content:"";position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--ray-spin));background:radial-gradient(circle,#fffdf7 0%,#fff8df 3%,#ffe7a678 8%,#ffe6a338 22%,transparent 43%),repeating-conic-gradient(from -8deg,#ffcd4c00 0deg 3deg,#ffda8885 4deg 6deg,#ffda5900 8deg 13deg,#ffe7ac66 15deg 20deg,#ffda7200 24deg 30deg);mask-image:radial-gradient(circle,#000 0 12%,#000b 38%,transparent 68%)}
+.sky-rays::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,#fffdfb 0%,#fff9d8 2%,#ffebb6ab 4%,#ffeab03d 8%,transparent 18%)}
+/* Keep the portrait upright at the sun's moving center, independent of ray rotation. */
+.sun-portrait{position:absolute;pointer-events:none;left:50%;top:50%;width:clamp(132px,21vmin,224px);aspect-ratio:1;transform:translate(-50%,calc(-50% + var(--ray-y)));opacity:var(--ray-alpha)}
+.sun-portrait::before{content:"";position:absolute;inset:-33%;background:radial-gradient(circle,#fffdf0 8%,#fff6d1ed 30%,#ffedac66 49%,transparent 70%)}
+.sun-portrait img{display:block;width:100%;height:100%;position:relative;border-radius:50%;opacity:.88;mix-blend-mode:multiply;--edge:radial-gradient(circle closest-side,#000 48%,#000e 65%,#0007 82%,transparent 100%);-webkit-mask-image:var(--edge);mask-image:var(--edge)}
+.sky-side{position:absolute;inset:-7vh auto -7vh -6vw;width:68vw;pointer-events:none}
+.sky-side.right{left:auto;right:-6vw;transform:scaleX(-1)}
+.sky-bank{position:absolute;inset:0;transform:translate(var(--cloud-x),var(--cloud-y));will-change:transform}
+.bank-layer{position:absolute;inset:0;--rim:#dfdbe9;--lit:#fffaf0;--blur:7px;transform:translateX(calc(var(--cloud-x) * .04))}
+.bank-layer.middle{--rim:#e7dee2;--lit:#fff5e4;--blur:4px;transform:translate(calc(var(--cloud-x) * .16),calc(var(--cloud-y) * -.8))}
+.bank-layer.near{--rim:#eee4d9;--lit:#fffdfa;--blur:3px;transform:translate(calc(var(--cloud-x) * .32),var(--cloud-y))}
+.bank-layer::before{content:"";position:absolute;inset:0 14% 0 -12%;background:linear-gradient(90deg,#fffcf7 36%,var(--lit) 68%,transparent)}
+.middle::before{right:37%}.near::before{right:54%}
+.sky-puff,.sky-puff::before,.sky-puff::after{position:absolute;background:radial-gradient(ellipse at 62% 27%,white 8%,var(--lit) 40%,var(--rim) 76%,#fff9ec 98%)}
+.bank-layer{filter:blur(var(--blur));will-change:transform}
+.sky-puff::before,.sky-puff::after{content:"";border-radius:inherit}
+.sky-puff::before{inset:-13% 15% 30% 22%;transform:rotate(-21deg)}
+.sky-puff::after{inset:29% -7% 4% 51%;transform:rotate(15deg)}
+.sky-puff:nth-child(even)::after{inset:8% -9% 17% 38%}
+.messenger{position:fixed;z-index:90;width:36px;height:36px;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 2px #81471c36) drop-shadow(0 0 4px #ffdf8c87)}
+#controls #note{margin:7px 0 0;font-style:italic}
+@container (max-width:365px){
+ #sig .dual-ext{font-size:clamp(12px,3.8cqw,13px)!important}
+ #sig .dual-ext :is(span>b,a>span){font-size:.83em!important}
+}
+.sky-mist{background:radial-gradient(ellipse at center,#fff8dc3d,transparent 65%);opacity:var(--mist-alpha)}
 </style>
-<main><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><a href="#preview" id="jump">Go to preview ↓</a><button id="reset">Restore base example</button></header>
+<main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><a href="#preview" id="jump">Go to preview ↓</a></header>
 <article><section><nav><h2>Staff details</h2><button id="clear">New person</button></nav>
 <label>Organization preset<select id="preset"><option>Midwest Capuchins</option><option>Capuchin Soup Kitchen</option><option>Solanus Casey Center</option><option value="Custom">Custom organization name</option></select></label>
 <div id="fields"></div>
@@ -120,23 +159,23 @@ button{min-height:44px}
 </div></details>
 <label class="tick"><input type="checkbox" id="remember">Remember my details on this device</label>
 <p id="saveNote">Leave off on shared devices. Uncheck to erase saved details.</p>
-</section><section id="preview"><nav><h2>Live preview</h2></nav>
+</section><section id="preview"><nav><h2>Live preview</h2><button id="reset">Reset to sample signature</button></nav>
 <div id="controls">
 <div class="controlRow">
 <label>Signature format<select id="mode"><option value="logo">With logo</option><option>Text links only</option><option>Plain text</option></select></label>
-<label>Contact text<select id="size"><option value="12">12 px</option><option value="13" selected>13 px</option><option value="14">14 px</option><option value="15">15 px</option></select></label>
+<label>Signature size<select id="size"><option value="12">Compact</option><option value="13" selected>Standard</option><option value="14">Large</option><option value="15">Extra large</option></select></label>
 </div>
 <div class="controlRow">
 <fieldset><legend>Device</legend><div class="segments">
 <label><input type="radio" id="desktop" name="device" checked><span>Desktop</span></label>
 <label><input type="radio" id="mobile" name="device"><span>Phone</span></label>
-</div></fieldset>
+</div><p id="note">Device and appearance only affect the preview.</p></fieldset>
 <fieldset><legend>Appearance</legend><div class="segments">
 <label><input type="radio" id="light" name="appearance" checked><span>Light</span></label>
 <label><input type="radio" id="dark" name="appearance"><span>Dark</span></label>
 </div></fieldset>
 </div>
-<p id="note">Device and appearance only affect the preview.</p>
+
 </div>
 <div id="paper"><div id="sig"></div><div id="lightLayer" aria-hidden="true"></div></div>
 <footer><button id="copy">Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
@@ -185,23 +224,28 @@ button{min-height:44px}
 <button id="selectPreview">Select formatted preview</button>
 <p><b>Final check</b> &nbsp; Send yourself a test email to check the logo, spacing and links.</p></div></section>
 </section></article></main>
+<div id="resetScene" hidden aria-hidden="true"><div id="resetVeil" class="sky-veil"></div><div class="sky-rays"></div><div class="sun-portrait">
+ <img src="casey-brush.webp" alt="">
+</div>
+<div class="sky-mist"></div><div class="sky-side"><div id="cloudLeft" class="sky-bank"></div></div><div class="sky-side right"><div id="cloudRight" class="sky-bank"></div></div></div>
 <script>
 const $=id=>document.getElementById(id),sample=['Morgan Bell','Communications Manager','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','mbell@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
 const val=id=>$(id).value.trim()
-const names=['Dir.','Mob.','Office','Main','Fax','Ext.']
-const phoneNames=['Direct','Mobile','Office','Main','Fax','Extension']
+const names=['Dir.','Mob.','Office','Main','Fax']
+const phoneNames=['Direct','Mobile','Office','Main','Fax']
+const supportsExtension=kind=>['Dir.','Office','Main'].includes(kind)
 function phoneField(i){
-return '<div><select aria-label="Phone '+(i-2)+' label" id="kind'+i+'">'+names.map((x,j)=>'<option value="'+x+'">'+phoneNames[j]+' #</option>').join('')+'</select><input type="tel" id="f'+i+'" aria-label="Phone '+(i-2)+'"></div>'
+return '<div class="phone-field"><select aria-label="Phone '+(i-2)+' label" id="kind'+i+'">'+names.map((x,j)=>'<option value="'+x+'">'+phoneNames[j]+' #</option>').join('')+'</select><input type="tel" id="f'+i+'" aria-label="Phone '+(i-2)+'"><label class="extension-toggle" id="extToggle'+i+'" hidden><input type="checkbox" id="extOn'+i+'" aria-controls="extWrap'+i+'" aria-label="Add extension to phone '+(i-2)+'">Add extension</label><div class="extension-field" id="extWrap'+i+'" hidden><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="ext'+i+'" aria-label="Phone '+(i-2)+' extension" placeholder="Extension"></div></div>'
 }
 $('fields').innerHTML=['Full name','Job title','Organization','Direct','Mobile','Email','Website','Address'].map((x,i)=>i===3?'<div class="pair" style="margin-top:14px">'+phoneField(i):i===4?phoneField(i)+'</div>':'<label>'+(i===2?'<span id="orgLabel">Organization</span>':x)+'<input id=f'+i+'></label>').join('')
 const presets=[[sample[2],sample[6],sample[7]],['Capuchin Soup Kitchen','https://www.cskdetroit.org','1820 Mount Elliott St., Detroit, MI 48207'],['Solanus Casey Center','https://www.solanuscasey.org','1780 Mount Elliott St., Detroit, MI 48207-3427']]
 const extras=['prefix','pronouns','ministry','location','booking']
-const keys=[...sample.map((_,i)=>'f'+i),...extras,'kind3','kind4','size','mode','preset']
+const keys=[...sample.map((_,i)=>'f'+i),...extras,'kind3','kind4','extOn3','extOn4','ext3','ext4','size','mode','preset']
 const storageKey='midwest.signature.v1'
 function persist(){
  try{
  if(!$('remember').checked){localStorage.removeItem(storageKey);$('saveNote').textContent='Leave off on shared devices. Uncheck to erase saved details.';return}
- localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(keys.map(id=>[id,$(id).value]))))
+ localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(keys.map(id=>[id,id.startsWith('extOn')?$(id).checked:$(id).value]))))
  $('saveNote').textContent='Saved in this browser. Uncheck to erase saved details.'
  }catch{$('saveNote').textContent='Browser storage is unavailable. Your changes are temporary.'}
 }
@@ -209,22 +253,22 @@ const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 // A deployed fork serves its own mark. Local previews export the canonical public URL.
 const hosted = location.protocol === 'https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 const src = hosted ? new URL('logo.png', document.baseURI).href :
-  'https://capuchin-signature-artwork.lankyopera12.chatgpt.site/logo.png'
+  'https://gooddonedaily.github.io/capuchin-signature-builder/logo.png'
 function web(x){
  if(!x||/\s/.test(x)||/^(?!https?:)[a-z][\w+.-]*:/i.test(x))return ''
  try{let u=new URL(/^https?:\/\//i.test(x)?x:'https://'+x);return u.hostname.includes('.')&&!u.username&&!u.password?u.href:''}catch{return ''}
 }
-function phone(raw,kind){
+function phone(raw,kind,extension=''){
  const match=raw.match(/(?:ext\.?|x|#)\s*(\d+)$/i)
  const main=match?raw.slice(0,match.index).trim():raw
- const ext=match?.[1]||''
+ const ext=supportsExtension(kind)?(extension.replace(/\D/g,'')||match?.[1]||''):''
  let digits=main.replace(/\D/g,''),display=main
  if(/^(?:\+?1)?[\d ().-]+$/.test(main)&&(!main.startsWith('+')||main.startsWith('+1'))){
  const local=digits.length===11&&digits.startsWith('1')?digits.slice(1):digits
  if(local.length===10){display=(digits.length===11?'+1 ':'')+'('+local.slice(0,3)+') '+local.slice(3,6)+'-'+local.slice(6);digits='1'+local}
  }
- const href=kind==='Ext.'||digits.length<7?'':'tel:'+(main.startsWith('+')||digits.length===11&&digits.startsWith('1')?'+':'')+digits+(ext?';ext='+ext:'')
- return {kind,display:main?display+(ext?' ext. '+ext:''):'',href}
+ const href=digits.length<7?'':'tel:'+(main.startsWith('+')||digits.length===11&&digits.startsWith('1')?'+':'')+digits+(ext?';ext='+ext:'')
+ return {kind,number:main?display:'',ext,display:main?display+(ext?' Ext. '+ext:''):'',href}
 }
 let plain
 const pair=(...xs)=>xs.filter(Boolean).join(' &nbsp; ')
@@ -235,7 +279,20 @@ function fadeIn(el){
  el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{id:'reveal',duration:190,easing:'cubic-bezier(.2,.7,.25,1)'})
 }
 $('extra').ontoggle=()=>{if($('extra').open)fadeIn($('extraFields'))}
+function syncExtensions(){
+ for(const i of [3,4]){
+  const allowed=supportsExtension(val('kind'+i))
+  const toggle=$('extOn'+i)
+  if(!allowed)toggle.checked=false
+  $('extToggle'+i).hidden=!allowed
+  toggle.disabled=!allowed
+  const checked=allowed&&toggle.checked
+  $('extWrap'+i).hidden=!checked
+  $('ext'+i).disabled=!checked
+ }
+}
 function render(){
+ syncExtensions()
  const custom=$('preset').value==='Custom'
  $('orgLabel').textContent=custom?'Organization (custom name)':'Organization'
  $('f2').placeholder=custom?'Enter organization name':''
@@ -248,7 +305,7 @@ function render(){
  const stacked=!!(person&&titleLine)
  const width=160+4*(size-13)+(stacked?line:0)
  const images=mode===0
- const phones=[phone(d,val('kind3')),phone(m,val('kind4'))].filter(p=>p.display)
+ const phones=[phone(d,val('kind3'),$('extOn3').checked?val('ext3'):''),phone(m,val('kind4'),$('extOn4').checked?val('ext4'):'')].filter(p=>p.display)
  const url=web(site),booking=web(val('booking'))
  email=email.replace(/^mailto:/i,'').trim().replace(/@(.+)$/,(_,domain)=>'@'+domain.toLowerCase())
  const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -265,16 +322,22 @@ function render(){
  $('paper').classList.toggle('dark',$('dark').checked)
  plain=[stacked?person+'\n'+titleLine:join(person,titleLine),org,department,join(...phoneText),join(email,url||site),address,booking?'Schedule a meeting: '+booking:''].filter(Boolean).join('\n')
  if(mode===2){$('sig').innerHTML='<div style="white-space:pre-wrap">'+esc(plain)+'</div>';return}
- const prefix=x=>x?'<b style="font-family:Arial,sans-serif;color:#733b24;font-size:'+((size-1)*0.75-1)+'pt">'+esc(x)+'</b>&nbsp;':''
- const link=(v,href,k='')=>v?'<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere">'+(mode===1&&!['Dir.','Mob.','Main','Office','Ext.','Fax','Dept.','Loc.'].includes(k)?'':prefix(k))+(href?'<a style="color:#452719;text-decoration:none" href="'+esc(href)+'">'+esc(v)+'</a>':esc(v))+'</span>':''
- const phoneHtml=phones.map(p=>link(p.display,p.href,p.kind))
+ const prefix=(x,fontSize=size)=>x?'<b style="font-family:Arial,sans-serif;color:#733b24;font-size:'+((fontSize-1)*0.75-1)+'pt">'+esc(x)+'</b>&nbsp;':''
+ const link=(v,href,k='')=>v?'<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere">'+(mode===1&&!['Dir.','Mob.','Main','Office','Fax','Dept.','Loc.'].includes(k)?'':prefix(k))+(href?'<a style="color:#452719;text-decoration:none" href="'+esc(href)+'">'+esc(v)+'</a>':esc(v))+'</span>':''
+ const dualExt=phones.filter(p=>p.ext).length===2
+ const phoneSize=dualExt?Math.min(size,13):size
+ const phoneHtml=phones.map(p=>{
+  const number=esc(p.number)+(p.ext?'&#8239;<span style="white-space:nowrap;font-size:'+Math.max(10,phoneSize-2)+'px"><b style="color:#733b24;font-size:'+((phoneSize-1)*0.75-1)+'pt">Ext.</b>&nbsp;'+esc(p.ext)+'</span>':'')
+  const text=p.href?'<a style="color:#452719;text-decoration:none" href="'+esc(p.href)+'">'+number+'</a>':number
+  return '<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere">'+prefix(p.kind,phoneSize).replace('&nbsp;','&#8239;')+text+'</span>'
+ })
  const mail=link(email,valid?'mailto:'+email:'','@.')
  const identity=[n&&'<b style="font-size:'+(size+3)+'px">'+esc(n)+'</b>',esc(pronouns)].filter(Boolean).join(' ')
  const rows=[stacked?identity+'<br>'+esc(titleLine):pair(identity,esc(titleLine)),org&&'<b style="color:#70462f">'+esc(org)+'</b>',pair(link(dept,'','Dept.'),link(loc,'','Loc.')),pair(...phoneHtml),pair(mail,link((url||site).replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''),url,'Web.')),link(address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address),'Addr.'),booking?link('Schedule a meeting',booking):'']
  const bottom=images&&address&&!stacked&&!booking,align=bottom?'bottom':'middle'
  const inset=bottom?Math.round((line-size*0.70)/2-9*width/679):0
  const logo=images?'<td valign="'+align+'" style="vertical-align:'+align+';padding-bottom:'+inset+'px;padding-right:15px;border-right:1px solid #c7b7ae"><img style="display:block" src="'+src+'" width="'+width+'" height="'+Math.round(width*437/679)+'" alt="Midwest Capuchins"></td>':''
- const html='<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%"><tr>'+logo+'<td valign="'+align+'" style="vertical-align:'+align+';'+(images?'padding-left:15px;':'')+'font-family:Arial,sans-serif;font-size:'+size+'px;line-height:'+line+'px;color:#26221f;overflow-wrap:anywhere">'+rows.map((x,i)=>x?'<div style="mso-line-height-rule:exactly;line-height:'+line+'px;padding-bottom:'+(i===1?5:0)+'px">'+x+'</div>':'').join('')+'</td></tr></table>'
+ const html='<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%"><tr>'+logo+'<td valign="'+align+'" style="vertical-align:'+align+';'+(images?'padding-left:15px;':'')+'font-family:Arial,sans-serif;font-size:'+size+'px;line-height:'+line+'px;color:#26221f;overflow-wrap:anywhere">'+rows.map((x,i)=>x?'<div '+(i===3&&dualExt?'class="dual-ext" ':'')+'style="'+(i===3&&dualExt?'font-size:'+phoneSize+'px;':'')+'mso-line-height-rule:exactly;line-height:'+line+'px;padding-bottom:'+(i===1?5:0)+'px">'+x+'</div>':'').join('')+'</td></tr></table>'
  $('sig').innerHTML=html.replace('src="'+src+'"','src="logo.png"')
  return html
 }
@@ -285,6 +348,7 @@ function init(clear){
  for(const b of document.querySelectorAll('[data-setup]'))b.setAttribute('aria-expanded','false')
  sample.forEach((x,i)=>{if(!clear||![2,6,7].includes(i))$('f'+i).value=clear?'':x})
  extras.forEach(id=>$(id).value='')
+ for(const i of [3,4]){$('extOn'+i).checked=false;$('ext'+i).value=''}
  $('kind3').selectedIndex=0;$('kind4').selectedIndex=1
  $('size').value='13';$('mode').selectedIndex=0
  if(!clear)$('preset').selectedIndex=0
@@ -292,7 +356,96 @@ function init(clear){
  render()
 }
 $('clear').onclick=()=>{init(true);persist();$('f0').focus()}
-$('reset').onclick=()=>{init(false);persist()}
+$('reset').onclick=restoreExample
+// Clouds cover the page before any staff fields or the signature are replaced.
+let restoring=false
+function buildCloudBanks(side){
+ // Seeded billows stay consistent on repeat clicks, with distinct left and right silhouettes.
+ let seed=side?158:381
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ return ['far','middle','near'].map((depth,k)=>{
+  let puffs=''
+  const count=[9,8,7][k]
+  for(let i=0;i<count;i++){
+   const w=29+rand()*16+k*4,h=16+rand()*9+k*2
+   const x=([91,74,52][k])+rand()*12-w,y=(i+rand()*.65)*100/(count-1)-h/2
+   const corners=()=>Array.from({length:4},()=>Math.round(35+rand()*30)+'%').join(' ')
+   puffs+='<i class="sky-puff" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;border-radius:'+corners()+' / '+corners()+';transform:rotate('+(rand()*32-16)+'deg)"></i>'
+  }
+  return '<div class="bank-layer '+depth+'">'+puffs+'</div>'
+ }).join('')
+}
+// The user explicitly requests this theatrical transition by pressing Restore.
+// Render it on the browser's paint frames, independently of CSS animation settings.
+function restoreExample(){
+ if(restoring)return
+ restoring=true
+ clearReveal()
+ const scene=$('resetScene'),content=$('builder')
+ const coverTime=950,partTime=2180
+ let frame,deadline,elapsed=0,previous,swapped=false
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const easeOut=x=>1-Math.pow(1-clamp(x),3)
+ const interpolate=(a,b,t)=>a+(b-a)*t
+ const paint=(veil,x,y,alpha=0,scale=.35,rise=0,rotation=-13,mist=0)=>{
+  scene.style.cssText='--veil-alpha:'+veil+';--cloud-x:'+x+'%;--cloud-y:'+y+'%;--ray-alpha:'+alpha+';--ray-scale:'+scale+';--ray-y:'+rise+'vh;--ray-spin:'+rotation+'deg;--mist-alpha:'+mist
+ }
+ const swap=()=>{
+  if(swapped)return
+  // Make the covering state opaque before replacing any data.
+  paint(1,0,0)
+  init(false)
+  $('extra').open=false
+  persist()
+  swapped=true
+  scene.className='part'
+ }
+ const finish=()=>{
+  if(!restoring)return
+  cancelAnimationFrame(frame)
+  clearTimeout(deadline)
+  document.removeEventListener('keydown',skip)
+  swap()
+  scene.hidden=true
+  scene.className=''
+  scene.style.cssText=''
+  content.inert=false
+  restoring=false
+  $('reset').focus({preventScroll:true})
+ }
+ const skip=e=>{if(e.key==='Escape'){e.preventDefault();finish()}}
+ const tick=now=>{
+  // A suspended/slow tab cannot leap over the scene before the user sees it.
+  if(previous!==undefined)elapsed+=Math.min(520,Math.max(0,now-previous))
+  previous=now
+  if(elapsed<coverTime){
+   const p=elapsed/coverTime,c=smooth(p)
+   paint(smooth((p-.35)/.65),interpolate(-115,0,c),interpolate(2,0,c))
+  }else{
+   swap()
+   const p=clamp((elapsed-coverTime)/partTime)
+   const cloud=-121*smooth(p**.84)
+   const veil=1-smooth((p-.24)/.54)
+   const alpha=smooth(p/.29)*(1-smooth((p-.48)/.45))
+   const scale=interpolate(.35,1.6,easeOut(p))
+   const mist=p<.27?smooth(p/.27):1-smooth((p-.27)/.73)
+   paint(veil,cloud,-4*smooth(p),alpha,scale,-15*smooth(p),interpolate(-8,9,smooth(p)),mist)
+   if(p===1){finish();return}
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ content.inert=true
+ paint(0,-115,2)
+ scene.className='cover'
+ scene.hidden=false
+ document.addEventListener('keydown',skip)
+ deadline=setTimeout(finish,coverTime+partTime+1600)
+ frame=requestAnimationFrame(tick)
+}
+
+$('cloudLeft').innerHTML=buildCloudBanks(false)
+$('cloudRight').innerHTML=buildCloudBanks(true)
 function changed(){
  render()
  if(!$('guide').hidden){$('launch').hidden=true;$('feedback').textContent='Signature changed. Choose your app again to copy the update.'}
@@ -368,6 +521,7 @@ function reveal(before,field){
 document.oninput=ev=>{
  const before=runs()
  const id=ev.target.id
+ if(id==='ext3'||id==='ext4')ev.target.value=ev.target.value.replace(/\D/g,'')
  if(id==='preset'){
  const p=presets[$('preset').selectedIndex]
  if(p)[2,6,7].forEach((i,j)=>$('f'+i).value=p[j])
@@ -387,8 +541,8 @@ document.oninput=ev=>{
 init(false)
 try{
  const saved=JSON.parse(localStorage.getItem(storageKey))
- if(saved){for(const id of keys)if(id in saved){$(id).value=saved[id]}
- $('remember').checked=true;persist();render()}
+ if(saved){for(const id of keys)if(id in saved){if(id.startsWith('extOn'))$(id).checked=saved[id]===true;else if(id==='kind3'||id==='kind4')$(id).value=names.includes(saved[id])?saved[id]:(id==='kind3'?'Dir.':'Mob.');else $(id).value=saved[id]}
+ $('remember').checked=true;render();persist()}
 }catch{}
 const destinations={gmail:'https://mail.google.com/mail/u/0/#settings/general',office:'https://outlook.office.com/mail/options/accounts-category/signatures-subcategory'}
 async function copySignature(platform){
@@ -432,10 +586,58 @@ $('selectPreview').onclick=()=>{
  $('paper').scrollIntoView({block:'center'})
  $('msg').textContent='Selected. Press '+(/Mac/.test(navigator.platform)?'Command+C':'Ctrl+C')+' to copy.'
 }
+// Decorative characters live outside the copyable email markup.
+function sendAngels(){
+ const button=$('copy'),box=button.getBoundingClientRect()
+ const leftEdge=Math.max(0,box.left),rightEdge=Math.min(innerWidth,box.right)
+ const wing='<path d="M-3 1 C-9 -8 -12 -4 -18 -12 Q-21 -5 -15 -2 L-19 -4 Q-18 2 -12 3 L-15 3 Q-12 8 -3 4Z" fill="#fffdf5" stroke="#996a40" stroke-width="1.1"/><path d="M-15 -6 Q-12 -2 -7 0 M-13 0 L-8 2" fill="none" stroke="#dfb970"/>'
+ for(const side of [-1,1]){
+  const right=side===1
+  const sprite=document.createElement('span')
+  sprite.className='messenger'
+  sprite.setAttribute('aria-hidden','true')
+  sprite.innerHTML=`<svg viewBox="-22 -23 44 44" width="100%" height="100%" fill="none" stroke-linejoin="round" stroke-linecap="round">
+   <ellipse cy="-18" rx="7" ry="2.2" stroke="#f0b842" stroke-width="2"/>
+   <g class="pinion">${wing}</g><g transform="scale(-1 1)"><g class="pinion">${wing}</g></g>
+   <path d="M-3 10l-2 6m8-6 2 6" stroke="#995631" stroke-width="3"/>
+   <path d="M-4 -1Q-5 6 -10 11Q-2 16 10 11Q5 6 4 -1Z" fill="#fffcf0" stroke="#96633f" stroke-width="1.3"/>
+   <path d="M-7 10Q0 13 7 10" stroke="#e7ae44" stroke-width="1.8"/>
+   ${right?'<path fill="#632f1c" d="M-8 -7C-9 -19 8 -18 8 -7Q8 2 13 3Q8 8 4 4L3 -3H-3L-4 5Q-10 8 -13 3Q-9 2 -8 -7Z"/><path d="M-8 -9Q-9 3 -11 3M8 -9Q8 3 11 3" stroke="#b56d37"/>':''}
+   <circle cy="-7" r="7.3" fill="${right?'#c98b63':'#ffdaa8'}" stroke="#895032"/>
+   ${right?'<path fill="#632f1c" d="M-8 -4Q-10 -16 0 -15Q9 -16 8 -4Q3 -6 1 -11Q-2 -7 -8 -4"/><path d="M-7 -11Q0 -17 7 -11" stroke="#ffc651" stroke-width="1.6"/><circle cx="5" cy="-1" r="1.3" fill="#ffdf81"/><circle cx="-5" cy="-1" r="1.3" fill="#ffdf81"/>':'<path d="M-7 -6Q-10 -14 -4 -14Q0 -18 4 -14Q10 -14 7 -6Q4 -8 3 -11Q-1 -7 -7 -6" fill="#ad5e29"/>'}
+   <path d="M-3 -6v.8M3 -6v.8M-1 -3Q0 -2 1 -3" stroke="#48261a" stroke-width="1.35"/>
+   <path d="M-5 3L0 5L5 3" stroke="#b97445" stroke-width="2.3"/>
+  </svg>`
+  const x=right?rightEdge-21:leftEdge+21
+  const distance=Math.min(right?112:100,Math.max(0,(right?innerWidth-x:x)-19))
+  const height=Math.min(right?112:95,Math.max(22,box.top-12))
+  sprite.style.left=x+'px'
+  sprite.style.top=(box.top+12)+'px'
+  document.body.append(sprite)
+  const wings=sprite.querySelectorAll('.pinion')
+  const start=performance.now(),duration=right?1190:1070
+  function fly(now){
+   const t=Math.min(1,(now-start)/duration)
+   if(t>=1){sprite.remove();return}
+   const u=1-(1-t)**1.55,angle=u*Math.PI*2
+   const wave=right?Math.sin(angle*1.32):Math.sin(angle*1.06)
+   const dx=side*(distance*u+Math.min(23,distance*.26)*wave*Math.sin(Math.PI*u))
+   const dy=-height*u+(right?13:-12)*Math.sin(angle*1.55)*Math.sin(Math.PI*u)
+   const scale=Math.min(1,.28+6*t)
+   sprite.style.opacity=Math.min(1,t*14,(1-t)**2*6)
+   sprite.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+(side*14+wave*13)+'deg) scale('+scale+')'
+   for(const w of wings)w.setAttribute('transform','rotate('+(Math.sin(t*29)*24)+')')
+   requestAnimationFrame(fly)
+  }
+  requestAnimationFrame(fly)
+ }
+}
+
 $('copy').onclick=()=>{
  $('guide').hidden=true
  for(const b of buttons)b.setAttribute('aria-expanded','false')
  copySignature()
+ if(plain)sendAngels()
 }
 const buttons=[...document.querySelectorAll('[data-setup]')]
 for(const btn of buttons)btn.onclick=()=>{
@@ -448,4 +650,170 @@ for(const btn of buttons)btn.onclick=()=>{
  $('feedback').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  })
 }
+</script><script>
+// Original pixel sprites. One cell per character, shared ink and highlight palette.
+;(()=>{
+ const colors={x:'#432517',b:'#773417',r:'#b7511c',o:'#e68026',g:'#ffb338',y:'#ffdb75',w:'#fff8d9',a:'#91aca9',t:'#467576',d:'#28484c',h:'#698542',s:'#b8a284',f:'#ffffff'}
+ const art=[
+`.................xxx
+................xogx
+..............xxxbxx
+...............xwx
+.............xxbxxx
+.............xbxx
+.......xxxx.xbxx
+......xygroxxbx
+.....xgorooxxx
+.....xorbobxxrx
+.....xobrbxogrx
+..xxxxrrbxrbbrx
+.xygoorbxyroxx
+xygorobxrrxx
+xgorrwyxrbx
+xorrbxbroox
+xrbxxrogrbx
+xbxxrogobx
+.xbrorobx
+..xxxxxx`,
+`......s....s
+.....w....w....s
+.....s....s...w
+......w....w...s
+..................xx
+.................xax
+....xxxxxxxxxxxxxax
+..xwwwwwwwwwwwwwaxxx
+.xwwroggorhogoarorwwx
+xwwroywhrogyorohorowwx
+xwwoorgogyroggoorrrwwx
+xdxwwwwwwwwwwwwwwwwxdx
+.xtdxxxxxxxxxxxxxxdtx
+.xafttttaaaaaattttddx
+..xawwaaaaaaaatttddx
+...xaaaaaaaatttdddx
+....xttttttttddddx
+.....xxddddddddxx
+.......xxxxxxxx`,
+`.............xxxxxx
+...........xxwyyyggxx
+..........xwygooooogox
+..........xygoxxxxogox
+..........xygx....xgox
+..........xggx....xgox
+..........xgox....xgox
+........xxxgyoxxxxggrx
+........xwyoyggggggrx
+.......xygoxxoooooxx
+......xygox..xxxxx
+.....xygox
+....xygox
+...xygoxxx
+..xygogygx
+.xygoxxox
+xygogx.x
+xgoxgox
+.ox.xox
+.....x`,
+`.............xxxxxx
+..........xxxwyoyggxx
+.......xxxwygoryyyyggx
+.....xxwygoorywgggggox
+...xxwygorbyygggogogorx
+..xwygorryyggogogooorbx
+.xygooryyggogooooorrbbx
+xwggoryggogoooorrrbbxx
+xyggyygogooorrrbbbxx
+xggggogoorrbbbbxxx
+xogoorrbbbbxxxx
+.xrrbbbxxxx
+..xxxxx`]
+ const feathers=[`..........xxxx
+.......xxxwffx
+....xxxwffffx
+..xxwffffffx
+.xwfffffwxxxx
+xwfffwwfffwx
+xwwwwffffwx
+xawffffwxx
+.xaawwwwx
+...xxxxx`,`.....xxxxxxxxx
+..xxxwfffffffx
+.xwffffffffwx
+xwffffwwwxxx
+xwwwwfffffwx
+xawffffwwxx
+.xaawwwxx
+...xxxx`,`..xxxx
+.xwffwxxx
+xwffffffwxx
+xwwwwffffffxx
+xawffwwwffffx
+.xawffffwwxxx
+..xaawwfffwx
+....xxaawwwx
+......xxxxx`]
+ function stamp(pattern){
+  const rows=pattern.split('\n'),c=document.createElement('canvas')
+  c.width=Math.max(...rows.map(r=>r.length));c.height=rows.length
+  const ctx=c.getContext('2d')
+  rows.forEach((r,y)=>[...r].forEach((ink,x)=>{
+   if(colors[ink]){ctx.fillStyle=colors[ink];ctx.fillRect(x,y,1,1)}
+  }))
+  return c
+ }
+ const layer=document.createElement('canvas')
+ layer.setAttribute('aria-hidden','true')
+ layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2000;background:rgba(246,244,238,.4);pointer-events:none;image-rendering:pixelated'
+ const ctx=layer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let icons,wings,frame,timer,start,last,lanes,unit
+ function layout(){
+  const w=layer.width=innerWidth,h=layer.height=innerHeight
+  ctx.imageSmoothingEnabled=false
+  unit=w<660?2:3
+  const count=Math.max(3,Math.round((w+h)/(unit*70)))
+  lanes=Array.from({length:count},(_,i)=>{
+   const sum=(i+.5)*(w+h)/count
+   const x=Math.min(w,sum),y=sum-x
+   const offset=Math.abs(sum-w)
+   return {x,y,length:Math.min(x,h-y)+unit*38,delay:offset<=(w+h)/count/2?0:.25+offset/480+((i*7)%11)*.28}
+  })
+ }
+ function draw(now){
+  const still=reduce.matches
+  if(!still)frame=requestAnimationFrame(draw)
+  if(now-last<32&&!still)return
+  last=now
+  const t=(now-start)/1000
+  ctx.clearRect(0,0,layer.width,layer.height)
+  lanes.forEach(({x,y,length,delay},i)=>{
+   const speed=unit*20,step=unit*72
+   const travel=still?step*(1+(i*.618)%1):(t-delay)*speed
+   for(let j=Math.max(0,Math.ceil((travel-length)/step));j<=travel/step;j++){
+    const phase=i*2.4+j*1.5,dist=travel-j*step-unit*16
+    const bob=Math.sin(t*1.8+phase)*unit*2.6
+    const cx=Math.round(x-dist+bob),cy=Math.round(y+dist+bob)
+    const id=(i*3+j+Math.floor(i/4))%4
+    const sprite=icons[id],wing=wings[[0,1,2,1][Math.floor(t*9+phase)%4]]
+    const put=(img,left,top)=>ctx.drawImage(img,Math.round(left),Math.round(top),img.width*unit,img.height*unit)
+    put(sprite,cx-sprite.width*unit/2,cy-sprite.height*unit/2)
+    if(id!==3)put(wing,cx+unit*3,cy-unit*[8,4,1][wings.indexOf(wing)])
+   }
+  })
+ }
+ function launch(){
+  if(document.hidden||layer.isConnected)return
+  icons??=art.map(stamp);wings??=feathers.map(stamp)
+  layout();document.body.append(layer)
+  start=performance.now()-850;last=-Infinity;draw(start+850)
+ }
+ function wake(){
+  clearTimeout(timer)
+  if(layer.isConnected){cancelAnimationFrame(frame);layer.remove();layer.width=layer.height=1}
+  if(!document.hidden)timer=setTimeout(launch,60000)
+ }
+ for(const event of ['pointermove','pointerdown','touchstart','keydown','input','wheel','scroll','pageshow','resize'])
+  window.addEventListener(event,wake,{capture:true,passive:true})
+ document.addEventListener('visibilitychange',wake)
+ wake()
+})()
 </script></html>
