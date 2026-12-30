@@ -261,7 +261,8 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
  #editLine em{opacity:.8}
  #mobileDock.typing.night #editLine{background:#574423}
  #mobileDock.night #editLine b{color:inherit}
- #mobileDock.typing.below{box-shadow:0 -4px 12px #45231116;border-top:1px solid #d6cdbd;border-bottom:0}
+ #mobileDock.typing{overflow-anchor:none}
+ #staff input:not([type=checkbox]){scroll-margin-top:68px}
  #mobileDock.typing.short:not([hidden]){display:flex;align-items:center;gap:8px;padding:5px 3%}
  #mobileDock.short #editLine{flex:1;min-width:0}
  #mobileDock.short #fullPreview{width:44px;height:44px;margin:0;font-size:0}
@@ -1522,17 +1523,25 @@ xawffwwwffffx
  const editLine=$('editLine')
  const fieldNames={f0:'Full name',f1:'Job title',f2:'Organization',f3:'Phone number',f4:'Phone number',f5:'Email',f6:'Website',f7:'Address',prefix:'Title',pronouns:'Pronouns',ministry:'Department',location:'Location',booking:'Meeting link',ext3:'Extension',ext4:'Extension'}
  const prefixes={f5:'@.',f6:'Web.',f7:'Addr.',ministry:'Dept.',location:'Loc.',ext3:'Ext.',ext4:'Ext.'}
- let editKey=''
+ let editKey='',editField=null,blurTimer
+ function textField(el){
+  return el&&staff.contains(el)&&Object.prototype.hasOwnProperty.call(fieldNames,el.id)
+ }
  function showField(field,top,height){
   const bounds=field.getBoundingClientRect()
-  const above=bounds.top-top,below=top+height-bounds.bottom
-  const short=height<320||Math.max(above,below)<134
-  dock.classList.toggle('short',short)
+  const above=bounds.top-top
+  // Do not anchor to the bottom of the keyboard's changing viewport.
+  // Use a compact strip before a full card could overlap the active control.
+  dock.classList.toggle('short',height<400||above<140)
   dock.hidden=false
   const h=dock.offsetHeight
-  const lower=above<h+8&&below>above
-  dock.classList.toggle('below',lower)
-  dock.style.top=(top+(lower?Math.max(0,height-h):0))+'px'
+  const overlap=bounds.bottom>top&&above<h+4
+  const y=overlap?Math.min(bounds.bottom+4,top+height-h):top
+  dock.style.top=Math.max(top,y)+'px'
+  if(viewport?.width){
+   dock.style.left=Math.max(0,viewport.offsetLeft||0)+'px'
+   dock.style.width=viewport.width+'px'
+  }
   const id=field.id,raw=field.value
   const caret=field.selectionStart??raw.length
   const number=id==='f3'||id==='f4'
@@ -1564,8 +1573,8 @@ xawffwwwffffx
  function position(){
   queued=0
   if(!query.matches)return
-  const top=viewport?.offsetTop||0,height=viewport?.height||innerHeight
-  const target=document.activeElement
+  const top=Math.max(0,viewport?.offsetTop||0),height=viewport?.height||innerHeight
+  const target=textField(document.activeElement)?document.activeElement:editField||document.activeElement
   const editing=staff.contains(target)&&target.matches('input,select,summary')
   const box=staff.getBoundingClientRect()
   const cap=Math.max(106,Math.min(editing?170:320,Math.floor(height*.35)))
@@ -1583,14 +1592,15 @@ xawffwwwffffx
   }
   const snap=alignStaff&&(!viewport||viewport.scale===1)
   alignStaff=false
-  const typing=editing&&Object.hasOwn(fieldNames,target.id)&&box.bottom>top&&box.top<top+height
+  const typing=!!textField(target)
   dock.classList.toggle('typing',typing)
   if(typing){
    layoutKey=''
    showField(target,top,height)
    return
   }
-  dock.classList.remove('below','short')
+  dock.classList.remove('short')
+  dock.style.left=dock.style.width=''
   dock.style.top=top+'px'
   const visible=(snap||box.top<=top+cap+2)&&
    (snap||box.bottom>top+cap+12)&&height>=165&&!!plain&&(!viewport||viewport.scale===1)
@@ -1658,6 +1668,7 @@ xawffwwwffffx
  }
  function arrange(){
   dock.hidden=true
+  editField=null
   if(query.matches){
    paper.after(staff)
    refresh()
@@ -1677,17 +1688,33 @@ xawffwwwffffx
  $('preset').addEventListener('change',()=>{
   if(document.activeElement===$('preset'))requestAlignment()
  })
- staff.addEventListener('focusin',e=>{
-  if(e.target.matches('input,select'))holdSpace()
-  selected=e.target.id
+ // Track the actual event target even during a transient loss of focus
+ // while the mobile keyboard, suggestions or expanded details settle.
+ function follow(field){
+  if(!query.matches)return
+  clearTimeout(blurTimer)
+  if(field.matches('input,select'))holdSpace()
+  editField=textField(field)?field:null
+  selected=field.id
   schedule()
- })
+ }
+ function stopEditing(){
+  clearTimeout(blurTimer)
+  editField=null
+  schedule()
+ }
+ staff.addEventListener('focusin',e=>follow(e.target))
  staff.addEventListener('input',e=>{
-  holdSpace()
-  selected=document.activeElement?.id||e.target.id
-  schedule()
+  follow(textField(document.activeElement)?document.activeElement:e.target)
  },true)
- staff.addEventListener('focusout',schedule)
+ staff.addEventListener('focusout',()=>{
+  clearTimeout(blurTimer)
+  blurTimer=setTimeout(stopEditing,250)
+ })
+ $('extra').addEventListener('toggle',()=>{
+  if(!$('extra').open&&editField&&$('extra').contains(editField))stopEditing()
+  else schedule()
+ })
  $('controls').addEventListener('focusin',releaseSpace)
  $('reset').addEventListener('click',releaseSpace)
  document.addEventListener('selectionchange',()=>{
@@ -1696,6 +1723,7 @@ xawffwwwffffx
  // Keep a pointer press from changing the dock geometry before click.
  full.addEventListener('pointerdown',e=>{if(e.button===0)e.preventDefault()})
  full.onclick=()=>{
+  stopEditing()
   releaseSpace()
   full.blur()
   selected=''
@@ -1732,6 +1760,7 @@ xawffwwwffffx
  window.addEventListener('resize',schedule)
  viewport?.addEventListener('resize',schedule)
  viewport?.addEventListener('scroll',schedule)
+ viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
 </script></html>
