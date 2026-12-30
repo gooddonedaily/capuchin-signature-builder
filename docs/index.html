@@ -34,8 +34,8 @@ input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-he
 #advice:empty{display:none}
 #msg{min-height:1.5em;line-height:1.5}
 #copy{font-weight:700}
-#sig,#compactSig,#sig *,#compactSig *{text-decoration:none!important;-webkit-text-decoration:none!important}
-:is(#sig,#compactSig) a[x-apple-data-detectors]{color:inherit!important;font:inherit!important}
+#sig,#compactSig,#editLine,#sig *,#compactSig *,#editLine *{text-decoration:none!important;-webkit-text-decoration:none!important}
+:is(#sig,#compactSig,#editLine) a[x-apple-data-detectors]{color:inherit!important;font:inherit!important}
 .examples{font-weight:400}
 .lineIcon{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
 #fullPreview .lineIcon{margin-right:5px}
@@ -251,6 +251,23 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
  #preview #reset{font-size:12px;padding:8px;gap:4px}
 }
 #builder[inert] ~ #mobileDock:not([hidden]){display:none}
+#editLine{display:none}
+@media(max-width:900px){
+ #mobileDock.typing #compactSig{display:none}
+ #mobileDock.typing #editLine{display:flex;align-items:center;height:44px;padding:2px 7px;overflow:clip;background:#fff2c8;box-shadow:inset 2px 0 #d69a32;border-radius:4px;font:14px/20px Arial}
+ #editLine span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+ #editLine b{font-size:12px;color:#733b24}
+ #editLine strong{font-size:16px}
+ #editLine em{opacity:.8}
+ #mobileDock.typing.night #editLine{background:#574423}
+ #mobileDock.night #editLine b{color:inherit}
+ #mobileDock.typing.below{box-shadow:0 -4px 12px #45231116;border-top:1px solid #d6cdbd;border-bottom:0}
+ #mobileDock.typing.short:not([hidden]){display:flex;align-items:center;gap:8px;padding:5px 3%}
+ #mobileDock.short #editLine{flex:1;min-width:0}
+ #mobileDock.short #fullPreview{width:44px;height:44px;margin:0;font-size:0}
+ #mobileDock.short #fullPreview svg{font-size:18px;margin:0}
+ #mobileDock.short #fullPreview{flex:none}
+}
 #setupAction svg[hidden]{display:none}
 </style>
 <main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><button type="button" id="intermission" role="switch" aria-checked="false" aria-label="A little divine interruption, play screensaver" title="Play screensaver"><canvas width="34" height="27" aria-hidden="true"></canvas><span><b>A little divine interruption</b><em>Sit back and enjoy the flight.</em></span><i aria-hidden="true"></i></button><a href="#staff" id="jump"><span>Edit staff details</span><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a></header>
@@ -413,7 +430,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 </div></div></section>
 
 </section></article></main>
-<aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls"><svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg>View full signature</button></aside>
+<aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><div id="editLine" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls"><svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg>View full signature</button></aside>
 <canvas id="resetScene" hidden aria-hidden="true"></canvas>
 <script>
 const $=id=>document.getElementById(id),sample=['Solanus Casey','Capuchin Priest and Porter','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','scasey@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
@@ -1501,6 +1518,49 @@ xawffwwwffffx
  function requestAlignment(){
   if(query.matches){alignStaff=true;schedule()}
  }
+ // Editing uses a fixed two-line slot independent of the filtered signature rows.
+ const editLine=$('editLine')
+ const fieldNames={f0:'Full name',f1:'Job title',f2:'Organization',f3:'Phone number',f4:'Phone number',f5:'Email',f6:'Website',f7:'Address',prefix:'Title',pronouns:'Pronouns',ministry:'Department',location:'Location',booking:'Meeting link',ext3:'Extension',ext4:'Extension'}
+ const prefixes={f5:'@.',f6:'Web.',f7:'Addr.',ministry:'Dept.',location:'Loc.',ext3:'Ext.',ext4:'Ext.'}
+ let editKey=''
+ function showField(field,top,height){
+  const bounds=field.getBoundingClientRect()
+  const above=bounds.top-top,below=top+height-bounds.bottom
+  const short=height<320||Math.max(above,below)<134
+  dock.classList.toggle('short',short)
+  dock.hidden=false
+  const h=dock.offsetHeight
+  const lower=above<h+8&&below>above
+  dock.classList.toggle('below',lower)
+  dock.style.top=(top+(lower?Math.max(0,height-h):0))+'px'
+  const id=field.id,raw=field.value
+  const caret=field.selectionStart??raw.length
+  const number=id==='f3'||id==='f4'
+  const label=number?val('kind'+id[1]):prefixes[id]
+  const key=JSON.stringify([id,raw,caret,label,editLine.clientWidth])
+  if(key===editKey)return
+  editKey=key
+  const line=document.createElement('span')
+  const tag=document.createElement(!raw?'em':id==='f0'||id==='f2'?'strong':'span')
+  if(label){
+   const prefix=document.createElement('b')
+   prefix.textContent=label+' '
+   line.append(prefix)
+  }
+  tag.textContent=raw?(number?phone(raw,label).display||raw:raw):fieldNames[id]
+  line.append(tag)
+  editLine.replaceChildren(line)
+  // Keep the insertion point visible even mid-address or inside a long URL.
+  if(line.offsetHeight>40&&raw){
+   const chars=Array.from(raw),at=Array.from(raw.slice(0,caret)).length
+   let n=Math.min(chars.length,96)
+   do{
+    const start=Math.max(0,Math.min(chars.length-n,at-Math.ceil(n*.65)))
+    tag.textContent=(start?'…':'')+chars.slice(start,start+n).join('')+(start+n<chars.length?'…':'')
+    n=Math.floor(n*.8)
+   }while(line.offsetHeight>40&&n>0)
+  }
+ }
  function position(){
   queued=0
   if(!query.matches)return
@@ -1509,7 +1569,7 @@ xawffwwwffffx
   const editing=staff.contains(target)&&target.matches('input,select,summary')
   const box=staff.getBoundingClientRect()
   const cap=Math.max(106,Math.min(editing?170:320,Math.floor(height*.35)))
-  dock.style.top=top+'px'
+  dock.classList.toggle('night',$('dark').checked)
 
   // Fit any unusually long preview inside its reserved space until the
   // user returns to the full preview. Never move the document to compensate.
@@ -1523,11 +1583,19 @@ xawffwwwffffx
   }
   const snap=alignStaff&&(!viewport||viewport.scale===1)
   alignStaff=false
+  const typing=editing&&Object.hasOwn(fieldNames,target.id)&&box.bottom>top&&box.top<top+height
+  dock.classList.toggle('typing',typing)
+  if(typing){
+   layoutKey=''
+   showField(target,top,height)
+   return
+  }
+  dock.classList.remove('below','short')
+  dock.style.top=top+'px'
   const visible=(snap||box.top<=top+cap+2)&&
    (snap||box.bottom>top+cap+12)&&height>=165&&!!plain&&(!viewport||viewport.scale===1)
   const wasHidden=dock.hidden
   dock.hidden=!visible
-  dock.classList.toggle("night",$("dark").checked)
   let bottom=0
   if(visible){
    const key=[clip.clientWidth,cap,selected,editing].join('/')
@@ -1622,6 +1690,11 @@ xawffwwwffffx
  staff.addEventListener('focusout',schedule)
  $('controls').addEventListener('focusin',releaseSpace)
  $('reset').addEventListener('click',releaseSpace)
+ document.addEventListener('selectionchange',()=>{
+  if(query.matches&&staff.contains(document.activeElement))schedule()
+ })
+ // Keep a pointer press from changing the dock geometry before click.
+ full.addEventListener('pointerdown',e=>{if(e.button===0)e.preventDefault()})
  full.onclick=()=>{
   releaseSpace()
   full.blur()
