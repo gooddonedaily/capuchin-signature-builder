@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Signature builder · Midwest Capuchins</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name="format-detection" content="telephone=no, email=no, address=no, date=no"><meta name=viewport content="width=device-width, initial-scale=1"><title>Signature builder · Midwest Capuchins</title>
 <style>
 :root{--action-brown:#472012;--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:var(--action-brown);color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
@@ -31,7 +31,16 @@ details h3{color:#40291d;font:bold 14px Arial;margin:20px 0 7px}details ol{margi
 input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-height:42px}
 .tick{display:flex;gap:8px;align-items:center;cursor:pointer}.tick input{width:17px;height:17px;margin:0;accent-color:var(--action-brown)}
 #saveNote,#note,#advice,#msg{font-size:13px;margin:8px 0 0}#advice{color:#833710}
-#msg:empty,#advice:empty{display:none}
+#advice:empty{display:none}
+#msg{min-height:1.5em;line-height:1.5}
+#copy{font-weight:700}
+#sig,#compactSig,#sig *,#compactSig *{text-decoration:none!important;-webkit-text-decoration:none!important}
+:is(#sig,#compactSig) a[x-apple-data-detectors]{color:inherit!important;font:inherit!important}
+.examples{font-weight:400}
+.lineIcon{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+#fullPreview .lineIcon{margin-right:5px}
+#launch .lineIcon,#guide a .lineIcon{margin-left:.2em}
+#setupAction:not(.opensWeb) .externalIcon{display:none}
 #controls,#extra{background:#eeeae2;border:1px solid #ded8ce;border-radius:10px}
 #extra{padding:0}
 #extra summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:12px 14px;min-height:46px;border-radius:9px;transition:background .16s}
@@ -254,7 +263,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 <label>Pronouns<input id="pronouns" placeholder="he/him"></label>
 <label>Department or ministry<input id="ministry"></label>
 <label>Office or location<input id="location"></label>
-<label>Scheduling link<input id="booking" type="url" placeholder="https://…"></label>
+<label>Meeting scheduling link <span class="examples">(Calendly, Google Meet, etc...)</span><input id="booking" type="url" placeholder="https://…"></label>
 </div></details>
 <label class="tick"><input type="checkbox" id="remember">Remember my details on this device</label>
 <p id="saveNote">Leave off on shared devices. Uncheck to erase saved details.</p>
@@ -300,101 +309,101 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 <option value="gmapp">Gmail · Mobile</option>
 <option value="omapp">Outlook · Mobile</option>
 </optgroup>
-</select><button id="setupAction" hidden><svg id="copyIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5.4A2.4 2.4 0 0 0 3 5.4v8.3a1.8 1.8 0 0 0 1.8 1.8H5"/></svg><svg hidden id="downloadIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="setupLabel">Copy signature</span></button></div>
+</select><button id="setupAction" hidden><svg id="copyIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5.4A2.4 2.4 0 0 0 3 5.4v8.3a1.8 1.8 0 0 0 1.8 1.8H5"/></svg><svg hidden id="downloadIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="setupLabel">Copy signature</span><svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button></div>
 <div role="status" id="feedback"></div><a id="launch" hidden target="_blank" rel="noopener noreferrer"></a>
 <div id="guide" hidden tabindex="-1">
 <p class="mobileTip" id="mobileTip">These steps are for a computer. For mobile setup, select your app under Phones and tablets.</p><p id="shortcut"></p><section hidden id="steps-gmail"><h3>Gmail on the web</h3>
 <ol role="list">
-<li>In <b>General</b>, find <b>Signature</b> with Ctrl+F or Command+F, then press Esc. If the link opens your inbox, choose <b>Settings → See all settings → General</b>.</li>
+<li>In <b>General</b>, find <b>Signature</b> with Ctrl+F or Command+F, then press Esc. If the link opens your inbox, choose <b>Settings <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> See all settings <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> General</b>.</li>
 <li>Select an existing signature or click <b>Create new</b>, enter a name and click <b>Create</b>.</li>
 <li>Paste into the editor, replacing any old signature.</li>
 <li>Under <b>Signature defaults</b>, choose the correct sending address and select your signature for new emails.</li>
 <li>Scroll to the bottom and click <b>Save Changes</b>.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DDesktop">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DDesktop">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-office"><h3>Outlook on the web · Microsoft 365</h3>
 <ol role="list">
-<li>In Outlook, choose <b>Settings → Accounts → Signatures</b> if the signature editor did not open.</li>
+<li>In Outlook, choose <b>Settings <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Accounts <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Signatures</b> if the signature editor did not open.</li>
 <li>Click <b>Add signature</b> (or <b>New signature</b>) and name it, or select an existing signature to edit.</li>
 <li>Paste into the editor, replacing any old signature.</li>
 <li>Set it as the default for new messages if desired, then click <b>Save</b>.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-yahoo"><h3>Yahoo Mail on the web</h3>
 <ol role="list">
-<li>Open Yahoo Mail in a desktop browser. Choose <b>More options → Settings</b>.</li>
+<li>Open Yahoo Mail in a desktop browser. Choose <b>More options <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Settings</b>.</li>
 <li>Select <b>Writing email</b> and find <b>Signature</b>.</li>
 <li>Turn on the switch for the address you send from.</li>
 <li>Replace the contents of the signature box with your copied signature. If formatting changes, try <b>Text links only</b> in the builder.</li>
 <li>Start a new message from that address to check the result.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://help.yahoo.com/kb/new-mail-for-desktop/add-edit-disable-signature-yahoo-mail-sln36697.html">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://help.yahoo.com/kb/new-mail-for-desktop/add-edit-disable-signature-yahoo-mail-sln36697.html">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-icloud"><h3>iCloud Mail on the web</h3>
 <ol role="list">
 <li>Sign in at <b>iCloud.com/mail</b>. Above the mailbox list, choose the <b>Settings</b> icon, then <b>Settings</b>.</li>
 <li>Choose <b>Composing</b> and enable <b>Add a signature</b>.</li>
 <li>Paste your text into the signature field. Close Settings and start a new message on iCloud.com.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/icloud/mm6b1a3290/icloud">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/icloud/mm6b1a3290/icloud">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-new"><h3>New Outlook for Windows</h3>
 <ol role="list">
-<li>Click the <b>Settings</b> gear, then choose <b>Accounts → Signatures</b>.</li>
+<li>Click the <b>Settings</b> gear, then choose <b>Accounts <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Signatures</b>.</li>
 <li>Choose your account. Click <b>Add signature</b> and name it, or edit an existing signature.</li>
 <li>Paste into the editor, replacing any old signature.</li>
 <li>Choose whether to include it in new messages. Click <b>Save</b>.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-classic"><h3>Classic Outlook for Windows</h3>
 <ol role="list">
-<li>Open a new email. On the <b>Message</b> tab, choose <b>Signature → Signatures</b>.</li>
+<li>Open a new email. On the <b>Message</b> tab, choose <b>Signature <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Signatures</b>.</li>
 <li>Select an existing signature or click <b>New</b>, enter a name and click <b>OK</b>.</li>
 <li>Paste into <b>Edit signature</b>, replacing any old signature. Click <b>Save</b>.</li>
 <li>Under <b>Choose default signature</b>, select your account and choose your signature for <b>New messages</b>.</li>
 <li>Click <b>OK</b>. Open another new message to check the result.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-mac"><h3>Outlook for Mac</h3>
 <ol role="list">
-<li>From the Mac menu bar, choose <b>Outlook → Settings</b>. Under <b>Mail</b>, select <b>Signatures</b>.</li>
+<li>From the Mac menu bar, choose <b>Outlook <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Settings</b>. Under <b>Mail</b>, select <b>Signatures</b>.</li>
 <li>Click <b>+</b> and name the signature, or select an existing one and click <b>Edit</b>.</li>
 <li>Paste into the editor, replacing any old signature. Click <b>Save</b> if shown, then close the editor.</li>
 <li>Under <b>Set default signature</b>, select your account and choose your signature for new messages.</li>
 <li>Close the Signatures window. Reopen it to check that your changes were saved.</li>
 </ol>
-<p>If your changes disappeared, see <a href="https://support.microsoft.com/en-us/support/known-issues/signature-edits-not-saved-new-settings-pane" target="_blank" rel="noopener">Microsoft’s note on saving signatures in Outlook for Mac</a>.</p><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/create-insert-or-change-a-signature-in-outlook-for-mac">Official setup guide ↗</a></p></section>
+<p>If your changes disappeared, see <a href="https://support.microsoft.com/en-us/support/known-issues/signature-edits-not-saved-new-settings-pane" target="_blank" rel="noopener">Microsoft’s note on saving signatures in Outlook for Mac</a>.</p><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/create-insert-or-change-a-signature-in-outlook-for-mac">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-apple"><h3>Apple Mail for Mac</h3>
 <ol role="list">
-<li>Open Mail and choose <b>Mail → Settings → Signatures</b>.</li>
+<li>Open Mail and choose <b>Mail <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Settings <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Signatures</b>.</li>
 <li>Select your email account in the left column. Click <b>+</b> below the middle column and name the signature, or select one to update.</li>
 <li>To preserve the formatting, uncheck <b>Always match my default message font</b> if shown.</li>
 <li>Click the right column. Press <b>Command+A</b>, then <b>Command+V</b> to replace the existing text.</li>
 <li>Under <b>Choose Signature</b>, select the signature for that account. Close Settings and start a new message.</li>
 </ol>
-<p><a href="https://support.apple.com/guide/mail/edit-text-and-email-signatures-mail11943/mac" target="_blank" rel="noopener">Apple Mail signature guide ↗</a></p></section>
+<p><a href="https://support.apple.com/guide/mail/edit-text-and-email-signatures-mail11943/mac" target="_blank" rel="noopener">Apple Mail signature guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-thunderbird"><h3>Thunderbird for desktop</h3>
 <ol role="list">
 <li>Save the downloaded file in a permanent folder such as <b>Documents</b>.</li>
-<li>In Thunderbird, open <b>☰ → Account Settings</b> and select your sending account.</li>
+<li>In Thunderbird, open <b><svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h16M2 10h16M2 15h16"/></svg> <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Account Settings</b> and select your sending account.</li>
 <li>Check <b>Attach the signature from a file instead</b>, click <b>Choose</b> and select the saved file.</li>
 <li id="tbTest"></li>
 </ol>
 
-<p><a href="https://support.mozilla.org/en-US/kb/signatures" target="_blank" rel="noopener">Thunderbird signature guide ↗</a></p></section>
+<p><a href="https://support.mozilla.org/en-US/kb/signatures" target="_blank" rel="noopener">Thunderbird signature guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-ios"><h3>Apple Mail on iPhone or iPad</h3>
 <ol role="list">
-<li>On your device, open <b>Settings → Apps → Mail</b>.</li>
+<li>On your device, open <b>Settings <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Apps <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Mail</b>.</li>
 <li>Under <b>Composing</b>, tap <b>Signature</b>.</li>
 <li>If you use multiple accounts, choose <b>Per Account</b> to change only your work signature.</li>
 <li>Replace the text for the correct account, go back and start a new message in Mail.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/iphone/iph80dabb18b/ios">Official setup guide ↗</a> · <a target="_blank" rel="noopener" href="https://support.apple.com/guide/ipad/ipad63538f0f/ipados">iPad help ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/iphone/iph80dabb18b/ios">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a> · <a target="_blank" rel="noopener" href="https://support.apple.com/guide/ipad/ipad63538f0f/ipados">iPad help<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-gmapp"><h3>Gmail on iPhone, iPad or Android</h3>
 <ol role="list">
 <li>To use your existing Gmail web signature for new messages, leave the mobile signature unset.</li>
-<li>For a separate mobile signature, open Gmail and tap <b>☰ → Settings</b>. Choose the account if prompted.</li>
+<li>For a separate mobile signature, open Gmail and tap <b><svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h16M2 10h16M2 15h16"/></svg> <svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg> Settings</b>. Choose the account if prompted.</li>
 <li>Under <b>Compose and reply</b>, follow the steps for your device.<br><b>Android</b> · Tap <b>Mobile signature</b>, paste the text and tap <b>OK</b>.<br><b>iPhone or iPad</b> · Open <b>Signature settings</b>, enable <b>Mobile Signature</b>, paste the text and tap <b>Back</b>.</li>
 <li>Start a new message from the account you updated.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DAndroid">Android help ↗</a> · <a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DiOS">iPhone and iPad help ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DAndroid">Android help<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a> · <a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DiOS">iPhone and iPad help<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <section hidden id="steps-omapp"><h3>Outlook on iPhone, iPad or Android</h3>
 <ol role="list">
 <li>Open the Outlook app and tap your account icon, then <b>Settings</b> (the gear).</li>
 <li>Under <b>Mail</b>, tap <b>Signature</b>.</li>
 <li>Enable <b>Per Account Signature</b> if each address needs its own signature.</li>
 <li>Paste the text into the correct field. Confirm with the checkmark if shown, then go back and start a new message.</li>
-</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/can-i-change-my-email-signature">Official setup guide ↗</a></p></section>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/can-i-change-my-email-signature">Official setup guide<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section>
 <div id="tbManual" hidden><label for="tbSource">Select and copy this text manually</label><textarea id="tbSource" rows="4" readonly></textarea></div>
 
 
@@ -404,7 +413,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 </div></div></section>
 
 </section></article></main>
-<aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls">↑ View full signature</button></aside>
+<aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls"><svg class="lineIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg>View full signature</button></aside>
 <canvas id="resetScene" hidden aria-hidden="true"></canvas>
 <script>
 const $=id=>document.getElementById(id),sample=['Solanus Casey','Capuchin Priest and Porter','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','scasey@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
@@ -732,7 +741,8 @@ function prepareSetup(platform){
  $('copyIcon').setAttribute('hidden','')
  $('downloadIcon').setAttribute('hidden','')
  $(tb?'downloadIcon':'copyIcon').removeAttribute('hidden')
- $('setupLabel').textContent=tb?'Download '+(html?'HTML':'text')+' signature':url?'Copy & open '+webTarget(platform)+' ↗':(html?'Copy signature for ':'Copy text for ')+name
+ $('setupAction').classList.toggle('opensWeb',!!url)
+ $('setupLabel').textContent=tb?'Download '+(html?'HTML':'text')+' signature':url?'Copy & open '+webTarget(platform):(html?'Copy signature for ':'Copy text for ')+name
  $('setupAction').hidden=false
  $('launch').hidden=true
  $('tbManual').hidden=true
@@ -757,7 +767,7 @@ function prepareSetup(platform){
 }
 async function copySignature(platform){
  const attempt=++copyAttempt
- const rendered=render(),html=textSetup(platform)?null:rendered,text=plain,status=$(platform?'feedback':'msg'),url=destinations[platform]
+ const rendered=platform?render():formattedExport,html=textSetup(platform)?null:rendered,text=plain,status=$(platform?'feedback':'msg'),url=destinations[platform]
  if(platform)prepareSetup(platform)
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
@@ -787,7 +797,7 @@ async function copySignature(platform){
    if(textSetup(platform)){
     $('tbManual').hidden=false;$('tbSource').value=payload
     status.textContent='Copy the text below the steps manually because clipboard access is blocked.'
-   }else status.textContent='Allow clipboard access or copy the signature directly from the preview.'
+   }else status.textContent=platform?'Allow clipboard access or copy the signature directly from the preview.':'Copy blocked. Allow clipboard access.'
    return
   }
  }
@@ -802,22 +812,23 @@ async function copySignature(platform){
   if(!tab){
    status.textContent='Copied, but the tab was blocked, so open '+webTarget(platform)+' below.'
    $('launch').href=url
-   $('launch').textContent='Open '+webTarget(platform)+' ↗'
+   $('launch').textContent='Open '+webTarget(platform)
+   $('launch').insertAdjacentHTML?.('beforeend','<svg class="lineIcon externalIcon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>')
    $('launch').hidden=false
   }else status.textContent={
-   gmail:'Paste the copied signature in Gmail under General → Signature and click Save Changes.',
-   office:'Paste the copied signature in Outlook under Accounts → Signatures and click Save.',
+   gmail:'Paste the copied signature into Gmail’s Signature editor under General and click Save Changes.',
+   office:'Paste the copied signature into Outlook’s Signatures editor under Accounts and click Save.',
    icloud:'Paste the copied text in iCloud Mail settings under Composing.',
-   yahoo:'Paste the copied signature in Yahoo Mail under Writing email → Signature.'
+   yahoo:'In Yahoo Mail, paste your signature under Writing email and check the sending address.'
   }[platform]
  }else if(platform)status.textContent={
-  new:'Paste the copied signature in New Outlook under Accounts → Signatures and save.',
-  classic:'Paste the copied signature in Classic Outlook under Mail → Signatures and click OK.',
-  mac:'Paste the copied signature in Outlook for Mac under Settings → Signatures and save.',
-  apple:'Paste the copied signature in Mail → Settings → Signatures and select your account.',
+  new:'In New Outlook, open Signatures under Accounts, paste and save.',
+  classic:'In Classic Outlook, open Signatures under Mail, paste and click OK.',
+  mac:'In Outlook for Mac, open Signatures under Settings, paste and save.',
+  apple:'Paste the copied signature in the Signatures tab of Mail settings.',
   ios:'Paste the copied text in the Signature field in Mail settings.',
   gmapp:'Paste the copied text in the mobile signature settings for your Gmail account.',
-  omapp:'Paste the copied text under Settings → Signature in Outlook.'
+  omapp:'Paste the copied text in the Signature field under Settings in Outlook.'
  }[platform]
  else status.textContent=!html?'Copied plain text.':html.includes('<img')?'Copied with logo.':'Copied text links.'
 }
@@ -881,20 +892,15 @@ function sendAngels(){
  }
 }
 
+// Keep the keyboard and caret in place for pointer activation while editing.
+$('copy').addEventListener('pointerdown',event=>{
+ if(event.button===0&&document.activeElement?.matches('input,textarea'))event.preventDefault()
+})
 $('copy').onclick=()=>{
- closeGuide()
- $('mailClient').selectedIndex=0
  copySignature()
  if(plain)sendAngels()
 }
 const appMenu=$('mailClient'),setupAction=$('setupAction')
-function closeGuide(){
- copyAttempt++
- $('guide').hidden=true
- $('feedback').textContent=''
- $('tbSource').value=''
- setupAction.hidden=true
-}
 function showSetup(){
  const platform=appMenu.value
  if(!platform)return
