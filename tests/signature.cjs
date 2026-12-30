@@ -30,7 +30,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   for (const size of [12, 13, 14, 15]) {
     field('size').value = String(size);
     const html = context.render();
-    assert.match(html, /Morgan Bell<\/b><br>Communications Manager/);
+    assert.match(html, /Solanus Casey<\/b><br>Capuchin Priest and Porter/);
     assert.doesNotMatch(html, /lightLayer|blessing|animation:/);
     assert.match(html, /tel:\+13135550146;ext=35/);
     assert.match(html, /Dept\.<\/b>&nbsp;Community &amp; Outreach/);
@@ -55,7 +55,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   listeners.get('copy')({clipboardData:{setData(k,v){copied[k]=v}},preventDefault(){}});
   assert.match(copied['text/html'],/https:[^"]+logo.png/);
   assert.match(copied['text/html'],/border-right:1px solid/);
-  assert.match(copied['text/plain'],/Morgan Bell/);
+  assert.match(copied['text/plain'],/Solanus Casey/);
   selection.range.endOffset=0;
   listeners.get('copy')({clipboardData:{setData(){assert.fail('partial selection overwritten')}}});
   // Independent extension controls, eligible labels and legacy inline input.
@@ -108,13 +108,25 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   assert.doesNotMatch(context.render(), /<img/);
   field('mode').selectedIndex = 2;
   context.render();
-  assert.match(vm.runInContext('plain',context), /Morgan Bell\nCommunications Manager/);
+  assert.match(vm.runInContext('plain',context), /Solanus Casey\nCapuchin Priest and Porter/);
   assert.match(vm.runInContext('plain',context), /555-0146 Ext\. 0123/);
+  for (const [index,org,site] of [
+    [1,'Capuchin Soup Kitchen','www.cskdetroit.org'],
+    [2,'Solanus Casey Center','www.solanuscasey.org'],
+    [0,'Capuchin Franciscan Province of St. Joseph','www.thecapuchins.org']
+  ]) {
+    Object.assign(field('preset'),{selectedIndex:index,value:org});
+    context.document.oninput({target:{id:'preset'}});
+    assert.equal(field('f2').value,org);
+    assert.equal(field('f6').value,'https://'+site);
+    assert.equal(field('f5').value,'scasey@example.org');
+    assert.match(vm.runInContext('plain',context),/^Solanus Casey\nCapuchin Priest and Porter/);
+  }
   field('preset').selectedIndex = 3;
   field('preset').value = 'Custom';
   context.document.oninput({target:{id:'preset'}});
   assert.equal(field('f2').value, '');
-  assert.equal(field('f0').value, 'Morgan Bell');
+  assert.equal(field('f0').value, 'Solanus Casey');
   // Restoration starts with the old state, swaps only under the opaque cover,
   // and restores interactivity and default fields once the clouds have parted.
   field('f0').value = 'Edited Example';
@@ -131,7 +143,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   advance(3312);
   assert.equal(field('resetScene').className, 'part');
   assert.equal(field('resetScene').progress,.64);
-  assert.equal(field('f0').value, 'Morgan Bell');
+  assert.equal(field('f0').value, 'Solanus Casey');
   assert.equal(field('extOn3').checked, false);
   assert.equal(field('ext3').value, '');
   assert.equal(saved, null);
@@ -144,8 +156,12 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   field('f0').value='Second edited example';
   context.restoreExample();
   listeners.get('keydown')({key:'Escape',preventDefault(){}});
-  assert.equal(field('f0').value,'Morgan Bell');
+  assert.equal(field('f0').value,'Solanus Casey');
   assert.equal(field('resetScene').hidden,true);
   assert.equal(nextFrame,null);
+  field('clear').onclick();
+  for(const i of [0,1,3,4,5]) assert.equal(field('f'+i).value,'');
+  assert.match(page, /id="jump"><span>Edit staff details<\/span><svg aria-hidden="true"/);
+  assert.doesNotMatch(page,/jump\.textContent/);
 }
 console.log('Signature checks passed for hosted and local copies.');

@@ -230,7 +230,9 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
  @keyframes showRows{from{opacity:.55}to{opacity:1}}
  @media(min-width:360px){#controls .controlRow:first-child{grid-template-columns:1.1fr 1fr}}
  @media(prefers-reduced-motion:reduce){#compactSig{transition:none}#compactSig .tracking{animation:none}}
- #jump{font-size:13px;font-weight:bold}
+ #jump{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:bold;text-decoration:none}
+ #jump span{text-decoration:underline;text-underline-offset:2px}
+ #jump svg{flex:none}
 }
 @media(max-width:390px){
  #preview>nav h2{font-size:20px}
@@ -239,11 +241,11 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #builder[inert] ~ #mobileDock:not([hidden]){display:none}
 #setupAction svg[hidden]{display:none}
 </style>
-<main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><button type="button" id="intermission" role="switch" aria-checked="false" aria-label="A little divine interruption, play screensaver" title="Play screensaver"><canvas width="34" height="27" aria-hidden="true"></canvas><span><b>A little divine interruption</b><em>Sit back and enjoy the flight.</em></span><i aria-hidden="true"></i></button><a href="#preview" id="jump">Go to preview ↓</a></header>
+<main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><button type="button" id="intermission" role="switch" aria-checked="false" aria-label="A little divine interruption, play screensaver" title="Play screensaver"><canvas width="34" height="27" aria-hidden="true"></canvas><span><b>A little divine interruption</b><em>Sit back and enjoy the flight.</em></span><i aria-hidden="true"></i></button><a href="#staff" id="jump"><span>Edit staff details</span><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a></header>
 <article><section id="staff"><nav><h2>Staff details</h2><button id="clear"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5c0-3.2 3.1-5.5 7.5-5.5s7.5 2.3 7.5 5.5V21"/></svg>New person</button></nav>
 <label>Organization preset<select id="preset"><option>Midwest Capuchins</option><option>Capuchin Soup Kitchen</option><option>Solanus Casey Center</option><option value="Custom">Custom organization name</option></select></label>
 <div id="fields"></div>
-<p id="exampleNote">The example uses fictional staff details. Leave a field blank&nbsp;to&nbsp;hide&nbsp;it.</p>
+<p id="exampleNote">The sample phone numbers and email are fictional. Leave a field blank&nbsp;to&nbsp;hide&nbsp;it.</p>
 <details id="extra"><summary>Additional information</summary><div id="extraFields">
 <label>Title or honorific<input id="prefix" placeholder="Br."></label>
 <label>Pronouns<input id="pronouns" placeholder="he/him"></label>
@@ -402,7 +404,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 <aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls">↑ View full signature</button></aside>
 <canvas id="resetScene" hidden aria-hidden="true"></canvas>
 <script>
-const $=id=>document.getElementById(id),sample=['Morgan Bell','Communications Manager','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','mbell@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
+const $=id=>document.getElementById(id),sample=['Solanus Casey','Capuchin Priest and Porter','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','scasey@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
 const val=id=>$(id).value.trim()
 const names=['Dir.','Mob.','Office','Main','Fax']
 const phoneNames=['Direct','Mobile','Office','Main','Fax']
@@ -1526,7 +1528,6 @@ xawffwwwffffx
   dock.hidden=true
   if(query.matches){
    paper.after(staff)
-   jump.href='#staff';jump.textContent='Edit staff details ↓'
    refresh()
   }else{
    preview.before(staff)
