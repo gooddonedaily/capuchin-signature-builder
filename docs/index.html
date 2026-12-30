@@ -200,9 +200,12 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #appearanceNote{display:none}
 #mobileDock{display:none}
 @media(max-width:900px){
- #preview>#staff{margin:22px 0;padding-top:16px;border-top:1px solid #d8d3c9;scroll-margin-top:var(--clearance,200px)}
- #staff :is(input,select,summary,button){scroll-margin-top:var(--clearance,200px);scroll-margin-bottom:24px}
+ #preview>#staff{margin:22px 0;padding-top:16px;border-top:1px solid #d8d3c9;scroll-margin-top:12px}
+ #staff :is(input,select,summary,button){scroll-margin-top:12px;scroll-margin-bottom:24px}
  #mobileDock:not([hidden]){position:fixed;z-index:70;left:0;right:0;display:block;padding:10px 4% 14px;background:#fff;color:#32251f;border-bottom:1px solid #d6cdbd;box-shadow:0 4px 12px #45231116}
+ #staff input:not([type=checkbox]),#staff select{font-size:16px}
+ #paper.editSpace{overflow-anchor:none;grid-template-rows:minmax(0,1fr)}
+ #paper.editSpace #sig{transform-origin:center center}
  #mobileDock.night{background:#272421;color:#fffaf0;border-color:#65544a}
  #compactSig{position:relative;overflow:clip;transition:height .25s cubic-bezier(.22,.7,.32,1);overflow-wrap:anywhere;font:13px/19px Arial;white-space:pre-wrap;}
  #compactSig>div{padding:1px 5px!important;line-height:19px!important;border-radius:3px}
@@ -690,7 +693,8 @@ function reveal(before,field){
 }
 document.oninput=ev=>{
  if(ev.target.id==='mailClient'||ev.target.id==='tbSource')return
- const before=runs()
+ const mobileEdit=matchMedia('(max-width:900px)').matches&&$('staff').contains?.(ev.target)
+ const before=mobileEdit?[]:runs()
  const id=ev.target.id
  if(id==='ext3'||id==='ext4')ev.target.value=ev.target.value.replace(/\D/g,'')
  if(id==='preset'){
@@ -698,14 +702,14 @@ document.oninput=ev=>{
  if(p)[2,6,7].forEach((i,j)=>$('f'+i).value=p[j])
  else {
  $('f2').value=''
- $('f2').focus()
+ if(!matchMedia('(max-width:900px)').matches)$('f2').focus()
  fadeIn($('orgLabel'))
  }
  }else if(id==='f2')$('preset').selectedIndex=3
  if(['dark','mobile','desktop','light'].includes(id)){ $('paper').classList.toggle('phone',$('mobile').checked);$('paper').classList.toggle('dark',$('dark').checked);clearReveal();return }
 
  changed()
- if(['mode','size','remember'].includes(id)||ev.isComposing)clearReveal()
+ if(mobileEdit||['mode','size','remember'].includes(id)||ev.isComposing)clearReveal()
  else reveal(before,ev.target)
  if(keys.includes(id)||id==='remember')persist()
 }
@@ -1408,7 +1412,7 @@ xawffwwwffffx
  const staff=$('staff'),preview=$('preview'),paper=$('paper'),dock=$('mobileDock'),clip=$('compactSig')
  const jump=$('jump'),full=$('fullPreview')
  const rowFor={prefix:0,pronouns:0,f0:0,f1:0,preset:1,f2:1,ministry:2,location:2,f3:3,f4:3,kind3:3,kind4:3,ext3:3,ext4:3,extOn3:3,extOn4:3,f5:4,f6:4,f7:5,booking:6}
- let layoutKey='',lastGroup='',selected='',queued=0,checkFocus=false
+ let layoutKey='',lastGroup='',selected='',queued=0,alignStaff=false
  function refresh(){
   if(!query.matches)return
   const text=$('sig').querySelector('td:last-child')
@@ -1428,30 +1432,53 @@ xawffwwwffffx
   }
   schedule()
  }
- function schedule(focus=false){
-  checkFocus=checkFocus||focus===true
+ function schedule(){
   if(!queued)queued=requestAnimationFrame(position)
  }
- let alignStaff=false
+ // Capture before the first render, including input from a contact autofill.
+ // The form must not move when a signature row wraps, disappears or returns.
+ const sig=$('sig')
+ let reserved=0
+ function holdSpace(){
+  if(!query.matches||reserved)return
+  reserved=paper.getBoundingClientRect().height
+  paper.style.height=reserved+'px'
+  paper.classList.add('editSpace')
+ }
+ function releaseSpace(){
+  if(!reserved)return
+  reserved=0
+  paper.style.height=''
+  paper.classList.remove('editSpace')
+  sig.style.transform=''
+ }
  function requestAlignment(){
-  if(query.matches){alignStaff=true;schedule(true)}
+  if(query.matches){alignStaff=true;schedule()}
  }
  function position(){
   queued=0
-  const focus=checkFocus;checkFocus=false
   if(!query.matches)return
   const top=viewport?.offsetTop||0,height=viewport?.height||innerHeight
   const target=document.activeElement
   const editing=staff.contains(target)&&target.matches('input,select,summary')
   const box=staff.getBoundingClientRect()
-  const cap=Math.max(106,Math.floor(height*.35))
+  const cap=Math.max(106,Math.min(editing?170:320,Math.floor(height*.35)))
   dock.style.top=top+'px'
 
+  // Fit any unusually long preview inside its reserved space until the
+  // user returns to the full preview. Never move the document to compensate.
+  if(reserved){
+   const rect=paper.getBoundingClientRect()
+   if(rect.top>=top&&!editing)releaseSpace()
+   else if(rect.bottom>top){
+    const scale=Math.min(1,Math.max(1,reserved-26)/Math.max(1,sig.offsetHeight))
+    sig.style.transform=scale<1?'scale('+scale+')':''
+   }
+  }
   const snap=alignStaff&&(!viewport||viewport.scale===1)
   alignStaff=false
-  const entering=focus&&editing&&box.top>top&&paper.getBoundingClientRect().top<top
-  const visible=(snap||entering||box.top<=top+cap+2)&&
-   (snap||box.bottom>top+cap+12)&&height>=165&&!!plain
+  const visible=(snap||box.top<=top+cap+2)&&
+   (snap||box.bottom>top+cap+12)&&height>=165&&!!plain&&(!viewport||viewport.scale===1)
   const wasHidden=dock.hidden
   dock.hidden=!visible
   dock.classList.toggle("night",$("dark").checked)
@@ -1494,35 +1521,26 @@ xawffwwwffffx
      total+=before&&(!after||anchor-lo<=hi-anchor)?sizes[--lo]:sizes[++hi]
     }
     rows.forEach((row,i)=>row.hidden=i<lo||i>hi)
-    clip.style.height=total+'px'
+    // Keep the button in one place as the active row changes.
+    clip.style.height=(editing?Math.max(total,Math.floor(budget/21)*21):total)+'px'
     const group=lo+'-'+hi
     if(group!==lastGroup&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
      clip.animate([{opacity:.58},{opacity:1}],{duration:230,easing:'ease-out'})
     lastGroup=group
    }
-   // Measure the settled card before aligning the staff divider.
-   if(snap||wasHidden||entering)clip.style.transition='none'
+   if(snap||wasHidden)clip.style.transition='none'
    bottom=dock.offsetHeight
-   if(snap||wasHidden||entering)clip.style.transition=''
-   const delta=box.top-top-bottom+3
-   if(snap||(delta>0&&(entering||(wasHidden&&delta<=5)))){
-    window.scrollBy({top:delta,behavior:'instant'})
-    if(snap&&(!editing||target.id==='preset'))return
-   }else if(delta>5){
-    dock.hidden=true
-    bottom=0
+   if(snap||wasHidden)clip.style.transition=''
+   // Only explicit navigation can scroll. Native keyboard focus, autofill,
+   // viewport changes and touch scrolling never request alignment.
+   if(snap){
+    window.scrollBy({top:box.top-top-bottom+3,behavior:'instant'})
+   }else{
+    const field=editing?target.getBoundingClientRect():null
+    const obscured=field&&field.bottom>top&&field.top<top+bottom+6
+    if(box.top>top+bottom||obscured)dock.hidden=true
    }
   }else layoutKey=''
-  staff.style.setProperty('--clearance',(cap+16)+'px')
-  if(focus&&editing&&height>150&&(!viewport||viewport.scale===1)){
-   const r=target.getBoundingClientRect()
-   const min=top+bottom+28,max=top+height-18-r.height
-   if(r.top<min||r.top>max){
-    const reserve=top+cap+32
-    const ideal=Math.min(max,reserve+Math.max(0,(max-reserve)*.3))
-    window.scrollBy({top:r.top-ideal,behavior:'instant'})
-   }
-  }
  }
  function arrange(){
   dock.hidden=true
@@ -1532,7 +1550,7 @@ xawffwwwffffx
   }else{
    preview.before(staff)
    clip.replaceChildren()
-   staff.style.removeProperty('--clearance')
+   releaseSpace()
   }
  }
  jump.onclick=e=>{
@@ -1542,16 +1560,24 @@ xawffwwwffffx
   staff.focus({preventScroll:true})
   requestAlignment()
  }
- $('preset').addEventListener('change',requestAlignment)
- staff.addEventListener('focusin',e=>{
-  selected=e.target.id
-  if(selected==='preset')requestAlignment()
-  else schedule(true)
+ $('preset').addEventListener('change',()=>{
+  if(document.activeElement===$('preset'))requestAlignment()
  })
- staff.addEventListener('input',e=>{selected=e.target.id;if(selected==='preset')requestAlignment();else schedule(true)})
- staff.addEventListener('focusout',()=>schedule())
- staff.addEventListener('keyup',()=>{layoutKey='';schedule()})
+ staff.addEventListener('focusin',e=>{
+  if(e.target.matches('input,select'))holdSpace()
+  selected=e.target.id
+  schedule()
+ })
+ staff.addEventListener('input',e=>{
+  holdSpace()
+  selected=document.activeElement?.id||e.target.id
+  schedule()
+ },true)
+ staff.addEventListener('focusout',schedule)
+ $('controls').addEventListener('focusin',releaseSpace)
+ $('reset').addEventListener('click',releaseSpace)
  full.onclick=()=>{
+  releaseSpace()
   full.blur()
   selected=''
   preview.tabIndex=-1
@@ -1584,8 +1610,8 @@ xawffwwwffffx
  })
  query.addEventListener('change',arrange)
  window.addEventListener('scroll',schedule,{passive:true})
- window.addEventListener('resize',()=>schedule(true))
- viewport?.addEventListener('resize',()=>schedule(true))
+ window.addEventListener('resize',schedule)
+ viewport?.addEventListener('resize',schedule)
  viewport?.addEventListener('scroll',schedule)
  arrange()
 })()
