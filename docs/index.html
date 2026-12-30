@@ -1032,18 +1032,45 @@ xawffwwwffffx
  // Twelve pixel poses, drawn once. Robe coordinates run along the flight diagonal.
  Object.assign(colors,{p:'#ffcd91',m:'#d8844b',v:'#ff5700',l:'#fff0ce',n:'#735347',c:'#e1dcd0',u:'#ad9f96',k:'#872a1b'})
  function friar(frame){
-  const grid=Array.from({length:50},()=>Array(52).fill('.'))
+  const grid=Array.from({length:58},()=>Array(58).fill('.'))
   const phase=frame*Math.PI/6
-  function dot(x,y,c){grid[Math.round(y)+2][Math.round(x)]=c}
+  function dot(x,y,c){grid[Math.round(y)+10][Math.round(x)]=c}
   function tile(x,y,rows){
    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
   }
-  // Both soles trail the robe along the flight diagonal, toes just past the leather.
-  const sole=['......pmp','.....plpmp','....mxxxxm','...xxgybbx',
-              '..xbgbrbxx','.xbgrbbxx','xbrbbrxx','xgbbrxx','xbbrxx','.xxxx']
+  // Mirror across the flight axis so the big toes face inward.
+  const sole=[
+   '......m',
+   '.....mmm',
+   '....mxxxxmm',
+   '...mxgyybxxxm',
+   '...xgrrrrbbxxpm',
+   '..xgrrrbrrrbxpm',
+   '..xgrrbrbrrbxm',
+   '..xgrbrrrbx',
+   '.xgrrrbbxx',
+   'xgrrrbx',
+   'xgrrrbx',
+   'xbrrbx',
+   '.xbbx']
+  function sandal(x,y,mirror){
+   const put=(u,v,c)=>mirror?dot(x+13-v,y+13-u,c):dot(x+u,y+v,c)
+   // Toe pads peek over the leather welt, with a slight stagger in the kick.
+   const toes=[[5,0],[8,-1],[11,0],[13,2],[14,5]]
+   toes.forEach(([u,v],i)=>{
+    const curl=Math.sin(phase+(mirror?Math.PI:0)-i*.55)>.5?1:0
+    put(u+curl,v-curl,'l')
+    put(u+curl,v+1-curl,'p')
+    put(u+1+curl,v-curl,'p')
+    put(u+1+curl,v+1-curl,'m')
+    if(i===4){put(u+2+curl,v-curl,'p');put(u+2+curl,v+1-curl,'m')}
+   })
+   sole.forEach((row,v)=>[...row].forEach((c,u)=>{if(c!=='.')put(u,v,c)}))
+  }
   const kick=Math.round(Math.sin(phase))
-  tile(36,0+kick,sole)
-  tile(42,6-kick,sole)
+  sandal(31+kick,-5-kick,false)
+  tile(36,13+kick,['...xmmmxx','..xmpmmbx','.xmppmbbx','xmppmmxx','xmmmxx'])
+  sandal(40-kick,6+kick,true)
   // Far wing and near wing fan out on opposite sides of the shoulders.
   function plume(x,y,right){
    for(let i=0;i<16;i++){
@@ -1378,7 +1405,7 @@ xawffwwwffffx
     if(j%7===slot){
      const pose=poses[Math.floor(t*10+phase)%12]
      const px=unit===3?2:1.5
-     ctx.drawImage(pose,Math.round(cx-26*px),Math.round(cy-25*px),52*px,50*px)
+     ctx.drawImage(pose,Math.round(cx-26*px),Math.round(cy-33*px),pose.width*px,pose.height*px)
      continue
     }
     put(sprite,cx-sprite.width*unit/2,cy-sprite.height*unit/2)
