@@ -11,7 +11,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   const advance = ms=>{const end=clock+ms;while(nextFrame&&clock<end){const run=nextFrame;nextFrame=null;clock=Math.min(end,clock+16);run(clock);}};
   const listeners = new Map();
   const field = id => nodes[id] ??= {
-    value: '', selectedIndex: 0, style:{cssText:''}, classList: { toggle() {} }, replaceChildren(){}, focus() {},
+    value: '', selectedIndex: 0, style:{cssText:''}, classList: { toggle() {} }, setAttribute(k,v){this[k]=v}, replaceChildren(){}, focus() {},
     addEventListener(event, fn) { listeners.set(id+event, fn); },
     removeEventListener(event) { listeners.delete(id+event); }
   };
@@ -40,6 +40,24 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
     assert.ok(field('sig').innerHTML.includes('src="logo.png"'));
     assert.ok(html.includes('line-height:'+Math.round(19*size/13)+'px'));
   }
+  // Manual selection must leave the preview and divider untouched.
+  const sig=field('sig'), selection={rangeCount:1,removeAllRanges(){},addRange(r){this.range=r},getRangeAt(){return this.range}};
+  sig.childNodes=[{}];
+  context.document.createRange=()=>({selectNodeContents(s){Object.assign(this,{startContainer:s,endContainer:s,startOffset:0,endOffset:s.childNodes.length})}});
+  context.window={getSelection:()=>selection};
+  context.navigator={platform:'MacIntel'};
+  field('paper').classList.remove=()=>{};
+  field('paper').scrollIntoView=()=>{};
+  const original=sig.innerHTML;
+  const range=context.document.createRange(); range.selectNodeContents(sig); selection.addRange(range);
+  assert.equal(sig.innerHTML,original);
+  const copied={};
+  listeners.get('copy')({clipboardData:{setData(k,v){copied[k]=v}},preventDefault(){}});
+  assert.match(copied['text/html'],/https:[^"]+logo.png/);
+  assert.match(copied['text/html'],/border-right:1px solid/);
+  assert.match(copied['text/plain'],/Morgan Bell/);
+  selection.range.endOffset=0;
+  listeners.get('copy')({clipboardData:{setData(){assert.fail('partial selection overwritten')}}});
   // Independent extension controls, eligible labels and legacy inline input.
   assert.doesNotMatch(field('fields').innerHTML, /Extension #/);
   for (const kind of ['Dir.','Office','Main','Mob.','Fax']) {
@@ -102,6 +120,7 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   field('f0').value = 'Edited Example';
   field('extOn3').checked = true;
   field('ext3').value = '0123';
+  vm.runInContext('makeFlight=scene=>p=>scene.progress=p',context);
   context.restoreExample();
   assert.equal(field('resetScene').className, 'cover');
   assert.equal(field('f0').value, 'Edited Example');
@@ -109,16 +128,16 @@ for (const baseURI of ['https://example.org/fork/', 'file:///tmp/docs/index.html
   advance(400);
   assert.equal(field('f0').value,'Edited Example');
   assert.equal(field('resetScene').className,'cover');
-  advance(570);
+  advance(3312);
   assert.equal(field('resetScene').className, 'part');
-  assert.match(field('resetScene').style.cssText,/--veil-alpha:1;/);
+  assert.equal(field('resetScene').progress,.64);
   assert.equal(field('f0').value, 'Morgan Bell');
   assert.equal(field('extOn3').checked, false);
   assert.equal(field('ext3').value, '');
   assert.equal(saved, null);
   advance(700);
-  assert.match(field('resetScene').style.cssText,/--ray-alpha:1;/);
-  advance(2000);
+  assert.ok(field('resetScene').progress>.64);
+  advance(2200);
   assert.equal(field('resetScene').hidden, true);
   assert.equal(field('builder').inert, false);
   // Explicit Escape finishes a second reset without trapping the user.

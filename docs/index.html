@@ -1,34 +1,48 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Signature builder · Midwest Capuchins</title>
 <style>
-*{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:#472012;color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
+:root{--action-brown:#472012;--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:var(--action-brown);color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
 button,select{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 button:hover,button:focus-visible{background:#69341f;border-color:#69341f;color:white;box-shadow:0 3px 8px #54281626}
 #copy:hover,#copy:focus-visible{background:#914722;border-color:#914722;box-shadow:0 3px 9px #54281638}
 button:active{transform:translateY(1px)}
-select{appearance:none;padding-right:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+select{appearance:none;padding-right:40px;background:white var(--chevron) no-repeat right 14px center/12px 8px}
 select:hover{border-color:#884628}
 :focus-visible{outline:2px solid #9c5435;outline-offset:3px}
 @media(max-width:550px){#paper{padding:10px 6px}#sig td{word-break:normal}#sig span{overflow-wrap:anywhere}}
-details h3{color:#40291d;font:bold 14px Arial;margin:20px 0 7px}details ol{margin:8px 0 12px;padding-left:19px}details li{margin:7px 0;padding-left:3px}details li::marker{font-weight:bold;color:#733b24}details h3{margin-bottom:12px}details ol{margin-top:12px}details button{font-weight:bold;color:#582716;border-color:#bfa897}details section+section{border-top:1px solid #dedad1;margin-top:18px}#feedback{position:sticky;bottom:10px;background:#472012;color:white;border-radius:6px;padding:10px 14px}#feedback:empty{display:none}#feedback a{color:white}summary{font-size:14px}summary:hover{text-decoration:underline}
-#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 14px;margin:18px 0 20px}
-#choices button{grid-column:span 2;min-height:68px;padding:12px 8px;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
-#choices button:last-child{grid-column:2/span 2}
-#choices span{font-size:12px;font-weight:400}
+details h3{color:#40291d;font:bold 14px Arial;margin:20px 0 7px}details ol{margin:8px 0 12px;padding-left:19px}details li{margin:7px 0;padding-left:3px}details li::marker{font-weight:bold;color:#733b24}details h3{margin-bottom:12px}details ol{margin-top:12px}details button{font-weight:bold;color:#582716;border-color:#bfa897}details section+section{border-top:1px solid #dedad1;margin-top:18px}#feedback:empty{display:none}summary{font-size:14px}
+
 #guide{scroll-margin-top:78px}
 #launch{display:inline-block;background:#472012;color:white;padding:12px 16px;font-weight:bold;text-decoration:none;border-radius:6px;margin:4px 0}
 #launch[hidden]{display:none}
 #launch:hover,#launch:focus-visible{background:#914722}
 #setup #feedback{scroll-margin-top:22px}
-@media(max-width:480px){#choices{gap:10px}#choices button{font-size:13px}}#choices button[aria-expanded=true]{color:white;background:#62321f}#feedback{position:static;margin-top:12px}#guide section{border:0;margin:0}#guide h3{margin-top:12px}#shortcut{margin-bottom:8px}
+
+#feedback{margin:14px 0 18px;padding:2px 0 2px 12px;border-left:3px solid #b47742;color:#62361f;font:normal 14px/1.5 Arial;text-wrap:pretty}
+#finalCheck{display:grid;grid-template-columns:23px minmax(0,1fr);column-gap:11px;align-items:start;margin:20px 0 0;padding-top:16px;border-top:1px solid #d8d3c9}
+#finalCheck svg{width:21px;height:21px;justify-self:center;margin-top:1px;color:#336645}
+#finalCheck strong{display:block;color:#275638;font:bold 15px/23px Arial;margin:0 0 3px}
+#finalCheck p{margin:0;line-height:1.55;text-wrap:pretty}
+#guide section{border:0;margin:0}#guide h3{margin-top:12px}#shortcut{margin-bottom:8px}
 #setup{border-top:1px solid #d8d3c9;margin-top:25px;padding-top:20px;font-size:14px}
 #setup>p{max-width:52ch;line-height:1.55;text-wrap:balance;margin:8px 0 16px}
-#choices button{border-color:#bdab9e;font-weight:bold}
+
 #guide ol{padding-left:21px}#guide li{margin:8px 0}#guide h3{font-size:16px}
 input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-height:42px}
-.tick{display:flex;gap:8px;align-items:center;cursor:pointer}.tick input{width:17px;height:17px;margin:0;accent-color:#582716}
+.tick{display:flex;gap:8px;align-items:center;cursor:pointer}.tick input{width:17px;height:17px;margin:0;accent-color:var(--action-brown)}
 #saveNote,#note,#advice,#msg{font-size:13px;margin:8px 0 0}#advice{color:#833710}
 #msg:empty,#advice:empty{display:none}
-#extra{background:#efece4;padding:14px;border-radius:8px;border:0}
+#controls,#extra{background:#eeeae2;border:1px solid #ded8ce;border-radius:10px}
+#extra{padding:0}
+#extra summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:12px 14px;min-height:46px;border-radius:9px;transition:background .16s}
+#extra summary::-webkit-details-marker{display:none}
+#extra summary::marker{content:""}
+#extra summary::after{content:"";flex:0 0 12px;height:8px;background:var(--chevron) center/12px 8px no-repeat;transition:transform .18s ease-out}
+#extra[open] summary::after{transform:rotate(180deg)}
+#extra summary:hover,#extra summary:focus-visible{background:#e7e1d5}
+#extraFields{display:flow-root;padding:0 14px 14px}
+#extraFields label:first-child{margin-top:4px}
+@media(prefers-reduced-motion:reduce){#extra summary,#extra summary::after{transition:none}}
 #extra label{color:#40291d}
 #paper{container-type:inline-size;grid-template-columns:minmax(0,1fr);transition:background .15s}
 #paper.phone{max-width:375px;margin-inline:auto;padding:14px;min-height:250px}
@@ -56,19 +70,19 @@ button{min-height:44px}
 @media(max-width:480px){
 #copy{flex:1;padding:10px 5px}#paper{padding:12px}
 #setup>p{max-width:38ch}
-#choices button{min-height:70px}
+
 }
-.mobileTip{display:none}@media(max-width:768px){.mobileTip{display:block}}
+.mobileTip{display:none}@media(max-width:768px){.mobileTip:not([hidden]){display:block}}
 #exampleNote,#saveNote{font-style:italic;text-wrap:balance;line-height:1.5}
 #exampleNote{max-width:40ch}
 #fields .pair select{padding-left:9px;padding-right:32px;background-position:right 11px center}
 #f2:focus{background-color:#fffcf5}
 #f2{transition:background-color .18s ease}
-#choices button{transition:background-color .18s ease-out,color .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out}
+
 @media(max-width:360px){#fields .pair select{font-size:16px;padding-left:6px;padding-right:23px;background-position:right 7px center;background-size:10px}}
-@media(prefers-reduced-motion:reduce){#choices button,#f2{transition:none}}
+@media(prefers-reduced-motion:reduce){}
 #shortcut.split{white-space:pre-line;text-wrap:balance}
-#controls{margin-top:16px;padding:17px 18px 14px;border:1px solid #ded8ce;border-radius:10px;background:#eeeae2}
+#controls{container-type:inline-size;margin-top:16px;padding:17px 18px 14px}
 .controlRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .controlRow+.controlRow{align-items:start;margin-top:16px;padding-top:14px;border-top:1px solid #d7d0c3}
 .controlRow :is(fieldset,label,legend){min-width:0;margin:0;border:0;padding:0;font:600 13px/1.4 Arial}
@@ -76,13 +90,14 @@ button{min-height:44px}
 .segments{display:flex;background:#fff;border-radius:7px;box-shadow:inset 0 0 0 1px #d6d0c6;padding:3px;gap:2px}
 .segments label{flex:1;position:relative;cursor:pointer}
 .segments input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;padding:0;min-height:0}
-.segments span{display:grid;place-items:center;min-height:36px;border-radius:5px;font-weight:400;transition:background .16s,color .16s}
+.segments span{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:36px;border-radius:5px;font-weight:400;transition:background .16s,color .16s}
 .segments label:hover span{background:#f1e7db}
-.segments input:checked+span{background:#472012;color:#fff;font-weight:bold}
+.segments input:checked+span{background:var(--action-brown);color:#fff;font-weight:bold}
 .segments input:focus-visible+span{outline:2px solid #a85b37;outline-offset:1px}
 #controls #note{font-size:12px;line-height:1.4;text-wrap:balance;margin-top:11px}
 @media(max-width:900px){.segments span{min-height:40px}}
 @media(max-width:480px){#controls{padding:12px}.controlRow{gap:10px}.controlRow select{padding-left:7px;padding-right:24px;background-position:right 8px center}.segments span{font-size:12px}}
+@container(max-width:400px){.controlRow+.controlRow{grid-template-columns:1fr}}
 @media(max-width:390px){.controlRow{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.segments span{transition:none}}
 /* Light sits above the preview only, outside the selectable signature. */
@@ -106,47 +121,126 @@ button{min-height:44px}
 }
 @keyframes quietLight{from{opacity:.8}to{opacity:0}}
 /* Independent extension controls */
-.phone-field .extension-toggle{display:flex;align-items:center;gap:6px;min-height:26px;margin:5px 0 0;font-size:12px;font-weight:normal;cursor:pointer;color:#655248}
-.extension-toggle input{width:15px;height:15px;flex:0 0 15px;margin:0;accent-color:#582716}
+.phone-field .extension-toggle{display:flex;align-items:center;gap:8px;min-height:34px;margin:3px 0 0;font-size:13px;line-height:1.35;font-weight:600;cursor:pointer;color:var(--action-brown);transition:color .15s}
+.phone-field .extension-toggle:is(:hover,:focus-within){color:#914722}
+@media(pointer:coarse){.phone-field .extension-toggle{min-height:44px}}
+.extension-toggle input{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:var(--action-brown)}
 .extension-field{margin-top:3px}
 .extension-field input{margin:0}
 .extension-field[hidden],.phone-field .extension-toggle[hidden]{display:none}
 /* A two-act, viewport-sized restoration. The opaque veil hides the data swap. */
-#resetScene{position:fixed;inset:0;z-index:1000;isolation:isolate;overflow:hidden;pointer-events:auto;user-select:none;--veil-alpha:0;--cloud-x:-115%;--cloud-y:2%;--ray-alpha:0;--ray-scale:.35;--ray-y:0vh;--ray-spin:-13deg;--mist-alpha:0}
-#resetScene[hidden]{display:none}
-.sky-veil,.sky-rays,.sky-mist{position:absolute;inset:0;pointer-events:none}
-.sky-veil{background:#fffdf8;opacity:var(--veil-alpha)}
-.sky-rays{opacity:var(--ray-alpha);transform:translateY(var(--ray-y)) scale(var(--ray-scale));will-change:transform,opacity}
-.sky-rays::before{content:"";position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--ray-spin));background:radial-gradient(circle,#fffdf7 0%,#fff8df 3%,#ffe7a678 8%,#ffe6a338 22%,transparent 43%),repeating-conic-gradient(from -8deg,#ffcd4c00 0deg 3deg,#ffda8885 4deg 6deg,#ffda5900 8deg 13deg,#ffe7ac66 15deg 20deg,#ffda7200 24deg 30deg);mask-image:radial-gradient(circle,#000 0 12%,#000b 38%,transparent 68%)}
-.sky-rays::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,#fffdfb 0%,#fff9d8 2%,#ffebb6ab 4%,#ffeab03d 8%,transparent 18%)}
-/* Keep the portrait upright at the sun's moving center, independent of ray rotation. */
-.sun-portrait{position:absolute;pointer-events:none;left:50%;top:50%;width:clamp(132px,21vmin,224px);aspect-ratio:1;transform:translate(-50%,calc(-50% + var(--ray-y)));opacity:var(--ray-alpha)}
-.sun-portrait::before{content:"";position:absolute;inset:-33%;background:radial-gradient(circle,#fffdf0 8%,#fff6d1ed 30%,#ffedac66 49%,transparent 70%)}
-.sun-portrait img{display:block;width:100%;height:100%;position:relative;border-radius:50%;opacity:.88;mix-blend-mode:multiply;--edge:radial-gradient(circle closest-side,#000 48%,#000e 65%,#0007 82%,transparent 100%);-webkit-mask-image:var(--edge);mask-image:var(--edge)}
-.sky-side{position:absolute;inset:-7vh auto -7vh -6vw;width:68vw;pointer-events:none}
-.sky-side.right{left:auto;right:-6vw;transform:scaleX(-1)}
-.sky-bank{position:absolute;inset:0;transform:translate(var(--cloud-x),var(--cloud-y));will-change:transform}
-.bank-layer{position:absolute;inset:0;--rim:#dfdbe9;--lit:#fffaf0;--blur:7px;transform:translateX(calc(var(--cloud-x) * .04))}
-.bank-layer.middle{--rim:#e7dee2;--lit:#fff5e4;--blur:4px;transform:translate(calc(var(--cloud-x) * .16),calc(var(--cloud-y) * -.8))}
-.bank-layer.near{--rim:#eee4d9;--lit:#fffdfa;--blur:3px;transform:translate(calc(var(--cloud-x) * .32),var(--cloud-y))}
-.bank-layer::before{content:"";position:absolute;inset:0 14% 0 -12%;background:linear-gradient(90deg,#fffcf7 36%,var(--lit) 68%,transparent)}
-.middle::before{right:37%}.near::before{right:54%}
-.sky-puff,.sky-puff::before,.sky-puff::after{position:absolute;background:radial-gradient(ellipse at 62% 27%,white 8%,var(--lit) 40%,var(--rim) 76%,#fff9ec 98%)}
-.bank-layer{filter:blur(var(--blur));will-change:transform}
-.sky-puff::before,.sky-puff::after{content:"";border-radius:inherit}
-.sky-puff::before{inset:-13% 15% 30% 22%;transform:rotate(-21deg)}
-.sky-puff::after{inset:29% -7% 4% 51%;transform:rotate(15deg)}
-.sky-puff:nth-child(even)::after{inset:8% -9% 17% 38%}
+#resetScene{position:fixed;inset:0;width:100%;height:100%;z-index:1000;image-rendering:pixelated;pointer-events:auto}
 .messenger{position:fixed;z-index:90;width:36px;height:36px;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 2px #81471c36) drop-shadow(0 0 4px #ffdf8c87)}
 #controls #note{margin:7px 0 0;font-style:italic}
 @container (max-width:365px){
  #sig .dual-ext{font-size:clamp(12px,3.8cqw,13px)!important}
  #sig .dual-ext :is(span>b,a>span){font-size:.83em!important}
 }
-.sky-mist{background:radial-gradient(ellipse at center,#fff8dc3d,transparent 65%);opacity:var(--mist-alpha)}
+
+
+#builder>header{margin:5px 0 24px;gap:14px 20px;align-items:center}
+#builder h1{width:auto;margin:0;line-height:1.1}
+#intermission{display:flex;align-items:center;gap:12px;flex:none;padding:10px 15px 10px 12px;border:1px solid #d6cabc;border-radius:12px;color:#492a1b;background:#fffcf6;text-align:left;font:14px/1.35 Arial;box-shadow:0 1px 2px #45231108}
+#intermission:hover,#intermission:focus-visible{border-color:#aa805c;background:#fff8e9;box-shadow:0 3px 9px #54281612}
+#intermission[aria-checked=true]{background:#fff3d6;border-color:#d29b49}
+#intermission canvas{width:42px;height:33px;image-rendering:pixelated;flex:none}
+#intermission span{padding-right:6px}
+#intermission em{display:block;font-size:13px;color:#706158;margin-top:2px}
+@media(max-width:900px){#jump{flex-basis:100%;padding:3px 0}#builder>header{margin-bottom:18px;row-gap:12px}}
+@media(max-width:720px){#builder>header{display:grid;grid-template-columns:1fr auto}#builder h1{grid-column:1/-1}#jump{justify-self:end}}
+@media(max-width:510px){#builder>header{display:flex}#intermission{width:100%}}
+#intermission i{margin-left:auto;flex:0 0 40px;height:23px;border-radius:20px;background:#84776c;padding:3px;transition:background .22s}
+#intermission i:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%;box-shadow:0 1px 3px #321b1355;transition:transform .22s ease-out}
+#intermission:hover i{background:#733c20}
+#intermission[aria-checked=true] i{background:#cf810e}
+#intermission[aria-checked=true] i:before{transform:translateX(17px)}
+#intermission:hover b{color:#97471e}
+@media(max-width:430px){#intermission{gap:8px;font-size:13px}#intermission canvas{width:33px;height:26px}#intermission em{font-size:12px}}
+
+#guide ol{list-style:none;counter-reset:step;padding:0;margin:14px 0}
+#guide ol>li{counter-increment:step;position:relative;padding:1px 0 0 34px;min-height:24px;line-height:1.55;margin:11px 0}
+#guide ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:#542b1b;color:#fffaf0;text-align:center;font:bold 12px/23px Arial}
+#tbSource{width:100%;padding:10px;border:1px solid #bdab9e;border-radius:6px}
+#setupRow{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+#mailClient{flex:1 1 255px;min-width:0;width:auto;margin:0;height:44px}
+#setupAction{flex:1 1 auto;min-height:44px;padding:10px 16px;font-weight:bold;background:#512b1b;color:#fffaf1;border-color:#512b1b}
+#setupAction:hover:enabled{background:#864122}
+#setupAction:disabled{color:#73665c;background:#ede9e1;border-color:#dbd5ca;cursor:default;box-shadow:none}
+#setup{container-type:inline-size}
+@container(max-width:450px){#setupRow{flex-direction:column;gap:8px}#mailClient{flex:none;width:100%}}
+button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;line-height:1.35}
+.actionIcon{display:block;flex:0 0 16px;width:16px;height:16px;pointer-events:none}
+#setupAction{background:var(--action-brown);border-color:var(--action-brown);color:white}
+#setupAction:is(:hover,:focus-visible):enabled{background:#914722;border-color:#914722}
+@media(forced-colors:none){
+ :is(.tick,.extension-toggle) input[type=checkbox]{appearance:none;flex:none;cursor:pointer;border:1.5px solid var(--action-brown);border-radius:4px;padding:0;background-color:#fff;transition:background-color .15s}
+ :is(.tick,.extension-toggle) input[type=checkbox]:checked{background:var(--action-brown) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/92% no-repeat}
+}
+#reset{position:relative;transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,box-shadow .17s ease-out}
+#reset::before,#reset::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .18s ease-out}
+#reset::before{box-shadow:0 0 17px 4px #ffcb4f91;animation:resetHalo 2.55s cubic-bezier(.42,0,.28,1) infinite paused}
+#reset::after{box-shadow:0 0 9px 3px #ffdc75,0 0 19px 5px #ffca48;
+ animation:resetDrift 2.55s cubic-bezier(.45,0,.35,1) infinite paused;mask-image:radial-gradient(circle,#000 0 .75px,transparent 1px);mask-size:3px 3px;mask-clip:no-clip}
+@keyframes resetHalo{
+ 0%,100%{box-shadow:-4px 2px 8px 0 #ffbd393d,0 0 4px 0 #ffe88750}
+ 45%{box-shadow:4px -3px 29px 8px #ffca45db,0 0 10px 3px #ffe993c9}
+ 72%{box-shadow:6px 2px 19px 4px #ffc4428c,0 0 7px 1px #ffe88782}
+}
+@keyframes resetDrift{
+ 0%,100%{box-shadow:-7px 2px 9px 1px #ffd16566}
+ 30%{box-shadow:-9px -3px 18px 5px #ffce4de6}
+ 63%{box-shadow:9px -1px 22px 6px #ffce4df5}
+}
+#reset:is(:hover,:focus-visible):not(.resting){background-color:#69341f;border-color:#69341f;color:#fffaf0;
+ box-shadow:0 0 5px 1px #ffe698b0,0 2px 4px #6635161a}
+#reset:is(:hover,:focus-visible):not(.resting)::before{opacity:1;animation-play-state:running}
+#reset:is(:hover,:focus-visible):not(.resting)::after{opacity:.48;animation-play-state:running}
+#reset.resting{background-color:white;border-color:#d6d0c6;color:inherit;box-shadow:none}
+@media(prefers-reduced-motion:reduce){#reset,#reset::before,#reset::after{animation:none;transition:none}}
+#appearanceNote{display:none}
+#mobileDock{display:none}
+@media(max-width:900px){
+ #preview>#staff{margin:22px 0;padding-top:16px;border-top:1px solid #d8d3c9;scroll-margin-top:var(--clearance,200px)}
+ #staff :is(input,select,summary,button){scroll-margin-top:var(--clearance,200px);scroll-margin-bottom:24px}
+ #mobileDock:not([hidden]){position:fixed;z-index:70;left:0;right:0;display:block;padding:10px 4% 14px;background:#fff;color:#32251f;border-bottom:1px solid #d6cdbd;box-shadow:0 4px 12px #45231116}
+ #mobileDock.night{background:#272421;color:#fffaf0;border-color:#65544a}
+ #compactSig{position:relative;overflow:clip;transition:height .25s cubic-bezier(.22,.7,.32,1);overflow-wrap:anywhere;font:13px/19px Arial;white-space:pre-wrap;}
+ #compactSig>div{padding:1px 5px!important;line-height:19px!important;border-radius:3px}
+ #compactSig .tracking{background:#fff2c8;box-shadow:inset 2px 0 #d69a32}
+ .night #compactSig *{color:#fffaf0!important}
+ .night #compactSig .tracking{background:#574423}
+ #fullPreview{display:block;width:100%;margin:14px 0 0;border:1px solid var(--action-brown);border-radius:6px;background:var(--action-brown);color:#fffaf1;font-weight:bold;min-height:44px;padding:6px}
+ #fullPreview:is(:hover,:focus-visible){background:#914722;border-color:#914722;color:#fffaf1}
+ #setupRow{flex-direction:column;gap:10px;scroll-margin-top:16px}
+ #mailClient,#setupAction{width:100%;flex:none}
+ #guide ol>li{margin:8px 0;line-height:1.45}
+ #guide ol{margin:10px 0}
+ #guide{scroll-margin:16px}
+ #preview>nav{gap:6px}
+ #preview>nav h2{font-size:22px}
+ #preview>#controls{margin-top:12px}
+ #preview #paper{margin:12px 0}
+ #preview #paper,#preview #paper.phone{width:100%;max-width:461px;margin-inline:auto;padding:12px;min-height:210px}
+ #controls fieldset:first-child{display:none}
+ #controls .controlRow+.controlRow{grid-template-columns:1fr}
+ #appearanceNote{display:block;font-size:12px;font-style:italic;margin:7px 0 0}
+ #compactSig>div[hidden]{display:none!important}
+ #compactSig .tracking{animation:markRow .42s ease-out}
+ @keyframes markRow{from{box-shadow:inset 3px 0 #ce8d22,inset 0 0 13px #ffc32977}}
+ @keyframes showRows{from{opacity:.55}to{opacity:1}}
+ @media(min-width:360px){#controls .controlRow:first-child{grid-template-columns:1.1fr 1fr}}
+ @media(prefers-reduced-motion:reduce){#compactSig{transition:none}#compactSig .tracking{animation:none}}
+ #jump{font-size:13px;font-weight:bold}
+}
+@media(max-width:390px){
+ #preview>nav h2{font-size:20px}
+ #preview #reset{font-size:12px;padding:8px;gap:4px}
+}
+#builder[inert] ~ #mobileDock:not([hidden]){display:none}
+#setupAction svg[hidden]{display:none}
 </style>
-<main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><a href="#preview" id="jump">Go to preview ↓</a></header>
-<article><section><nav><h2>Staff details</h2><button id="clear">New person</button></nav>
+<main id="builder"><small>THE MIDWEST CAPUCHINS</small><header><h1>Email signature builder</h1><button type="button" id="intermission" role="switch" aria-checked="false" aria-label="A little divine interruption, play screensaver" title="Play screensaver"><canvas width="34" height="27" aria-hidden="true"></canvas><span><b>A little divine interruption</b><em>Sit back and enjoy the flight.</em></span><i aria-hidden="true"></i></button><a href="#preview" id="jump">Go to preview ↓</a></header>
+<article><section id="staff"><nav><h2>Staff details</h2><button id="clear"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5c0-3.2 3.1-5.5 7.5-5.5s7.5 2.3 7.5 5.5V21"/></svg>New person</button></nav>
 <label>Organization preset<select id="preset"><option>Midwest Capuchins</option><option>Capuchin Soup Kitchen</option><option>Solanus Casey Center</option><option value="Custom">Custom organization name</option></select></label>
 <div id="fields"></div>
 <p id="exampleNote">The example uses fictional staff details. Leave a field blank&nbsp;to&nbsp;hide&nbsp;it.</p>
@@ -159,7 +253,7 @@ button{min-height:44px}
 </div></details>
 <label class="tick"><input type="checkbox" id="remember">Remember my details on this device</label>
 <p id="saveNote">Leave off on shared devices. Uncheck to erase saved details.</p>
-</section><section id="preview"><nav><h2>Live preview</h2><button id="reset">Reset to sample signature</button></nav>
+</section><section id="preview"><nav><h2>Live preview</h2><button id="reset"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4v6h6M4 9.5a8.5 8.5 0 1 1 .8 7"/></svg>Reset to sample signature</button></nav>
 <div id="controls">
 <div class="controlRow">
 <label>Signature format<select id="mode"><option value="logo">With logo</option><option>Text links only</option><option>Plain text</option></select></label>
@@ -167,67 +261,146 @@ button{min-height:44px}
 </div>
 <div class="controlRow">
 <fieldset><legend>Device</legend><div class="segments">
-<label><input type="radio" id="desktop" name="device" checked><span>Desktop</span></label>
-<label><input type="radio" id="mobile" name="device"><span>Phone</span></label>
+<label><input type="radio" id="desktop" name="device" checked><span><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3.5M8 20.5h8"/></svg>Desktop</span></label>
+<label><input type="radio" id="mobile" name="device"><span><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone</span></label>
 </div><p id="note">Device and appearance only affect the preview.</p></fieldset>
 <fieldset><legend>Appearance</legend><div class="segments">
-<label><input type="radio" id="light" name="appearance" checked><span>Light</span></label>
-<label><input type="radio" id="dark" name="appearance"><span>Dark</span></label>
-</div></fieldset>
+<label><input type="radio" id="light" name="appearance" checked><span><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>Light</span></label>
+<label><input type="radio" id="dark" name="appearance"><span><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg>Dark</span></label>
+</div><p id="appearanceNote">Appearance only affects the preview.</p></fieldset>
 </div>
 
 </div>
 <div id="paper"><div id="sig"></div><div id="lightLayer" aria-hidden="true"></div></div>
-<footer><button id="copy">Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
-<section id="setup"><h2>Gmail & Outlook setup</h2>
-<p>Choose your app to copy this signature. Read the steps before opening&nbsp;settings.</p>
-<div id="choices"><button data-setup="gmail" aria-controls="steps0" aria-expanded="false">Gmail<span>Web</span></button><button data-setup="office" aria-controls="steps1" aria-expanded="false">Outlook<span>Web · Microsoft 365</span></button><button data-setup="new" aria-controls="steps2" aria-expanded="false">New Outlook<span>Windows</span></button><button data-setup="classic" aria-controls="steps3" aria-expanded="false">Classic Outlook<span>Windows</span></button><button data-setup="mac" aria-controls="steps4" aria-expanded="false">Outlook<span>Mac</span></button></div>
-<div role="status" id="feedback"></div>
+<footer><button id="copy"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5.4A2.4 2.4 0 0 0 3 5.4v8.3a1.8 1.8 0 0 0 1.8 1.8H5"/></svg>Copy signature</button></footer><p role="status" id="msg"></p><p id="advice" role="status"></p>
+<section id="setup"><h2>Email signature setup</h2>
+<p id="setupHint">Choose your email app to see how to add your signature.</p>
+<div id="setupRow"><select aria-describedby="setupHint" aria-controls="guide" id="mailClient" aria-label="Email app">
+<option value="" selected disabled>Choose your email app</option>
+<optgroup label="Web browsers">
+<option value="gmail">Gmail · Google Workspace</option>
+<option value="office">Outlook · Microsoft 365</option>
+<option value="yahoo">Yahoo Mail</option>
+<option value="icloud">iCloud Mail</option>
+</optgroup>
+<optgroup label="Desktop apps">
+<option value="new">New Outlook · Windows</option>
+<option value="classic">Classic Outlook · Windows</option>
+<option value="mac">Outlook · Mac</option>
+<option value="apple">Apple Mail · Mac</option>
+<option value="thunderbird">Thunderbird · Desktop</option>
+</optgroup>
+<optgroup label="Phones and tablets">
+<option value="ios">Apple Mail · iPhone / iPad</option>
+<option value="gmapp">Gmail · Mobile</option>
+<option value="omapp">Outlook · Mobile</option>
+</optgroup>
+</select><button id="setupAction" hidden><svg id="copyIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5.4A2.4 2.4 0 0 0 3 5.4v8.3a1.8 1.8 0 0 0 1.8 1.8H5"/></svg><svg hidden id="downloadIcon" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="setupLabel">Copy signature</span></button></div>
+<div role="status" id="feedback"></div><a id="launch" hidden target="_blank" rel="noopener noreferrer"></a>
 <div id="guide" hidden tabindex="-1">
-<p class="mobileTip">These steps use desktop settings. If your phone opens a mail app, use the builder on a computer to set up the formatted signature.</p><p id="shortcut"></p><section hidden id="steps0"><h3>Gmail on the web</h3>
-<ol>
+<p class="mobileTip" id="mobileTip">These steps are for a computer. For mobile setup, select your app under Phones and tablets.</p><p id="shortcut"></p><section hidden id="steps-gmail"><h3>Gmail on the web</h3>
+<ol role="list">
 <li>In <b>General</b>, find <b>Signature</b> with Ctrl+F or Command+F, then press Esc. If the link opens your inbox, choose <b>Settings → See all settings → General</b>.</li>
 <li>Select an existing signature or click <b>Create new</b>, enter a name and click <b>Create</b>.</li>
 <li>Paste into the editor, replacing any old signature.</li>
-<li>Under <b>Signature defaults</b>, select your signature for new emails.</li>
+<li>Under <b>Signature defaults</b>, choose the correct sending address and select your signature for new emails.</li>
 <li>Scroll to the bottom and click <b>Save Changes</b>.</li>
-</ol></section><section hidden id="steps1"><h3>Outlook on the web · Microsoft 365</h3>
-<ol>
-<li>If the link opens your inbox, open <b>Settings</b> using the gear or <b>File → Settings</b>. Choose <b>Accounts → Signatures</b>.</li>
-<li>Click <b>Add signature</b> and name it, or select an existing signature to edit.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DDesktop">Official setup guide ↗</a></p></section>
+<section hidden id="steps-office"><h3>Outlook on the web · Microsoft 365</h3>
+<ol role="list">
+<li>In Outlook, choose <b>Settings → Accounts → Signatures</b> if the signature editor did not open.</li>
+<li>Click <b>Add signature</b> (or <b>New signature</b>) and name it, or select an existing signature to edit.</li>
 <li>Paste into the editor, replacing any old signature.</li>
-<li>Choose whether to include the signature in new messages, then click <b>Save</b>.</li>
-</ol></section><section hidden id="steps2"><h3>New Outlook for Windows</h3>
-<ol>
-<li>Open <b>File → Settings → Accounts → Signatures</b>. You can also open Settings with the gear.</li>
+<li>Set it as the default for new messages if desired, then click <b>Save</b>.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+<section hidden id="steps-yahoo"><h3>Yahoo Mail on the web</h3>
+<ol role="list">
+<li>Open Yahoo Mail in a desktop browser. Choose <b>More options → Settings</b>.</li>
+<li>Select <b>Writing email</b> and find <b>Signature</b>.</li>
+<li>Turn on the switch for the address you send from.</li>
+<li>Replace the contents of the signature box with your copied signature. If formatting changes, try <b>Text links only</b> in the builder.</li>
+<li>Start a new message from that address to check the result.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://help.yahoo.com/kb/new-mail-for-desktop/add-edit-disable-signature-yahoo-mail-sln36697.html">Official setup guide ↗</a></p></section>
+<section hidden id="steps-icloud"><h3>iCloud Mail on the web</h3>
+<ol role="list">
+<li>Sign in at <b>iCloud.com/mail</b>. Above the mailbox list, choose the <b>Settings</b> icon, then <b>Settings</b>.</li>
+<li>Choose <b>Composing</b> and enable <b>Add a signature</b>.</li>
+<li>Paste your text into the signature field. Close Settings and start a new message on iCloud.com.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/icloud/mm6b1a3290/icloud">Official setup guide ↗</a></p></section>
+<section hidden id="steps-new"><h3>New Outlook for Windows</h3>
+<ol role="list">
+<li>Click the <b>Settings</b> gear, then choose <b>Accounts → Signatures</b>.</li>
 <li>Choose your account. Click <b>Add signature</b> and name it, or edit an existing signature.</li>
 <li>Paste into the editor, replacing any old signature.</li>
 <li>Choose whether to include it in new messages. Click <b>Save</b>.</li>
-</ol></section><section hidden id="steps3"><h3>Classic Outlook for Windows</h3>
-<ol>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+<section hidden id="steps-classic"><h3>Classic Outlook for Windows</h3>
+<ol role="list">
 <li>Open a new email. On the <b>Message</b> tab, choose <b>Signature → Signatures</b>.</li>
 <li>Select an existing signature or click <b>New</b>, enter a name and click <b>OK</b>.</li>
 <li>Paste into <b>Edit signature</b>, replacing any old signature. Click <b>Save</b>.</li>
 <li>Under <b>Choose default signature</b>, select your account and choose your signature for <b>New messages</b>.</li>
 <li>Click <b>OK</b>. Open another new message to check the result.</li>
-</ol></section><section hidden id="steps4"><h3>Outlook for Mac</h3>
-<ol>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook">Official setup guide ↗</a></p></section>
+<section hidden id="steps-mac"><h3>Outlook for Mac</h3>
+<ol role="list">
 <li>From the Mac menu bar, choose <b>Outlook → Settings</b>. Under <b>Mail</b>, select <b>Signatures</b>.</li>
 <li>Click <b>+</b> and name the signature, or select an existing one and click <b>Edit</b>.</li>
 <li>Paste into the editor, replacing any old signature. Click <b>Save</b> if shown, then close the editor.</li>
 <li>Under <b>Set default signature</b>, select your account and choose your signature for new messages.</li>
 <li>Close the Signatures window. Reopen it to check that your changes were saved.</li>
 </ol>
-<p>If your changes disappeared, see <a href="https://support.microsoft.com/en-us/support/known-issues/signature-edits-not-saved-new-settings-pane" target="_blank" rel="noopener">Microsoft’s note on saving signatures in Outlook for Mac</a>.</p></section>
-<a id="launch" hidden target="_blank" rel="noopener noreferrer"></a>
-<p id="formatHelp">If the logo or formatting disappears, use the button below to select the preview, copy with Ctrl+C or Command+C, then paste again using <b>Keep Source Formatting</b> if available.</p>
-<button id="selectPreview">Select formatted preview</button>
-<p><b>Final check</b> &nbsp; Send yourself a test email to check the logo, spacing and links.</p></div></section>
+<p>If your changes disappeared, see <a href="https://support.microsoft.com/en-us/support/known-issues/signature-edits-not-saved-new-settings-pane" target="_blank" rel="noopener">Microsoft’s note on saving signatures in Outlook for Mac</a>.</p><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/create-insert-or-change-a-signature-in-outlook-for-mac">Official setup guide ↗</a></p></section>
+<section hidden id="steps-apple"><h3>Apple Mail for Mac</h3>
+<ol role="list">
+<li>Open Mail and choose <b>Mail → Settings → Signatures</b>.</li>
+<li>Select your email account in the left column. Click <b>+</b> below the middle column and name the signature, or select one to update.</li>
+<li>To preserve the formatting, uncheck <b>Always match my default message font</b> if shown.</li>
+<li>Click the right column. Press <b>Command+A</b>, then <b>Command+V</b> to replace the existing text.</li>
+<li>Under <b>Choose Signature</b>, select the signature for that account. Close Settings and start a new message.</li>
+</ol>
+<p><a href="https://support.apple.com/guide/mail/edit-text-and-email-signatures-mail11943/mac" target="_blank" rel="noopener">Apple Mail signature guide ↗</a></p></section>
+<section hidden id="steps-thunderbird"><h3>Thunderbird for desktop</h3>
+<ol role="list">
+<li>Save the downloaded file in a permanent folder such as <b>Documents</b>.</li>
+<li>In Thunderbird, open <b>☰ → Account Settings</b> and select your sending account.</li>
+<li>Check <b>Attach the signature from a file instead</b>, click <b>Choose</b> and select the saved file.</li>
+<li id="tbTest"></li>
+</ol>
+
+<p><a href="https://support.mozilla.org/en-US/kb/signatures" target="_blank" rel="noopener">Thunderbird signature guide ↗</a></p></section>
+<section hidden id="steps-ios"><h3>Apple Mail on iPhone or iPad</h3>
+<ol role="list">
+<li>On your device, open <b>Settings → Apps → Mail</b>.</li>
+<li>Under <b>Composing</b>, tap <b>Signature</b>.</li>
+<li>If you use multiple accounts, choose <b>Per Account</b> to change only your work signature.</li>
+<li>Replace the text for the correct account, go back and start a new message in Mail.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.apple.com/guide/iphone/iph80dabb18b/ios">Official setup guide ↗</a> · <a target="_blank" rel="noopener" href="https://support.apple.com/guide/ipad/ipad63538f0f/ipados">iPad help ↗</a></p></section>
+<section hidden id="steps-gmapp"><h3>Gmail on iPhone, iPad or Android</h3>
+<ol role="list">
+<li>To use your existing Gmail web signature for new messages, leave the mobile signature unset.</li>
+<li>For a separate mobile signature, open Gmail and tap <b>☰ → Settings</b>. Choose the account if prompted.</li>
+<li>Under <b>Compose and reply</b>, follow the steps for your device.<br><b>Android</b> · Tap <b>Mobile signature</b>, paste the text and tap <b>OK</b>.<br><b>iPhone or iPad</b> · Open <b>Signature settings</b>, enable <b>Mobile Signature</b>, paste the text and tap <b>Back</b>.</li>
+<li>Start a new message from the account you updated.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DAndroid">Android help ↗</a> · <a target="_blank" rel="noopener" href="https://support.google.com/mail/answer/8395?hl=en&amp;co=GENIE.Platform%3DiOS">iPhone and iPad help ↗</a></p></section>
+<section hidden id="steps-omapp"><h3>Outlook on iPhone, iPad or Android</h3>
+<ol role="list">
+<li>Open the Outlook app and tap your account icon, then <b>Settings</b> (the gear).</li>
+<li>Under <b>Mail</b>, tap <b>Signature</b>.</li>
+<li>Enable <b>Per Account Signature</b> if each address needs its own signature.</li>
+<li>Paste the text into the correct field. Confirm with the checkmark if shown, then go back and start a new message.</li>
+</ol><p><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/outlook/can-i-change-my-email-signature">Official setup guide ↗</a></p></section>
+<div id="tbManual" hidden><label for="tbSource">Select and copy this text manually</label><textarea id="tbSource" rows="4" readonly></textarea></div>
+
+
+<div id="finalCheck">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 22 22"><rect width="22" height="22" rx="4" fill="currentColor"/><path d="M5.5 11.2 9.4 15 16.7 7" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Final check</strong><p id="checkMessage">Send yourself a test email to check the logo, spacing and links.</p></div>
+</div></div></section>
+
 </section></article></main>
-<div id="resetScene" hidden aria-hidden="true"><div id="resetVeil" class="sky-veil"></div><div class="sky-rays"></div><div class="sun-portrait">
- <img src="casey-brush.webp" alt="">
-</div>
-<div class="sky-mist"></div><div class="sky-side"><div id="cloudLeft" class="sky-bank"></div></div><div class="sky-side right"><div id="cloudRight" class="sky-bank"></div></div></div>
+<aside hidden id="mobileDock" aria-label="Live signature preview"><div id="compactSig" aria-hidden="true"></div><button id="fullPreview" type="button" aria-label="Return to full preview and controls">↑ View full signature</button></aside>
+<canvas id="resetScene" hidden aria-hidden="true"></canvas>
 <script>
 const $=id=>document.getElementById(id),sample=['Morgan Bell','Communications Manager','Capuchin Franciscan Province of St. Joseph','(313) 555-0146','(313) 555-0183','mbell@example.org','https://www.thecapuchins.org','1820 Mt. Elliott St., Detroit, MI 48207-3427']
 const val=id=>$(id).value.trim()
@@ -291,7 +464,11 @@ function syncExtensions(){
   $('ext'+i).disabled=!checked
  }
 }
+let copyAttempt=0
+let previewRows=[]
+let formattedExport=''
 function render(){
+ formattedExport=''
  syncExtensions()
  const custom=$('preset').value==='Custom'
  $('orgLabel').textContent=custom?'Organization (custom name)':'Organization'
@@ -321,6 +498,8 @@ function render(){
  $('paper').classList.toggle('phone',$('mobile').checked)
  $('paper').classList.toggle('dark',$('dark').checked)
  plain=[stacked?person+'\n'+titleLine:join(person,titleLine),org,department,join(...phoneText),join(email,url||site),address,booking?'Schedule a meeting: '+booking:''].filter(Boolean).join('\n')
+ previewRows=[person||titleLine,org,department,phoneText.length,email||site,address,booking].flatMap((v,i)=>v?[i]:[])
+ if(mode===2&&stacked)previewRows.splice(1,0,0)
  if(mode===2){$('sig').innerHTML='<div style="white-space:pre-wrap">'+esc(plain)+'</div>';return}
  const prefix=(x,fontSize=size)=>x?'<b style="font-family:Arial,sans-serif;color:#733b24;font-size:'+((fontSize-1)*0.75-1)+'pt">'+esc(x)+'</b>&nbsp;':''
  const link=(v,href,k='')=>v?'<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere">'+(mode===1&&!['Dir.','Mob.','Main','Office','Fax','Dept.','Loc.'].includes(k)?'':prefix(k))+(href?'<a style="color:#452719;text-decoration:none" href="'+esc(href)+'">'+esc(v)+'</a>':esc(v))+'</span>':''
@@ -339,13 +518,15 @@ function render(){
  const logo=images?'<td valign="'+align+'" style="vertical-align:'+align+';padding-bottom:'+inset+'px;padding-right:15px;border-right:1px solid #c7b7ae"><img style="display:block" src="'+src+'" width="'+width+'" height="'+Math.round(width*437/679)+'" alt="Midwest Capuchins"></td>':''
  const html='<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%"><tr>'+logo+'<td valign="'+align+'" style="vertical-align:'+align+';'+(images?'padding-left:15px;':'')+'font-family:Arial,sans-serif;font-size:'+size+'px;line-height:'+line+'px;color:#26221f;overflow-wrap:anywhere">'+rows.map((x,i)=>x?'<div '+(i===3&&dualExt?'class="dual-ext" ':'')+'style="'+(i===3&&dualExt?'font-size:'+phoneSize+'px;':'')+'mso-line-height-rule:exactly;line-height:'+line+'px;padding-bottom:'+(i===1?5:0)+'px">'+x+'</div>':'').join('')+'</td></tr></table>'
  $('sig').innerHTML=html.replace('src="'+src+'"','src="logo.png"')
+ formattedExport=html
  return html
 }
 function init(clear){
+ copyAttempt++
  clearReveal()
  $('desktop').checked=true;$('light').checked=true
  $('guide').hidden=true
- for(const b of document.querySelectorAll('[data-setup]'))b.setAttribute('aria-expanded','false')
+ $('mailClient').selectedIndex=0;$('setupAction').hidden=true
  sample.forEach((x,i)=>{if(!clear||![2,6,7].includes(i))$('f'+i).value=clear?'':x})
  extras.forEach(id=>$(id).value='')
  for(const i of [3,4]){$('extOn'+i).checked=false;$('ext'+i).value=''}
@@ -359,42 +540,36 @@ $('clear').onclick=()=>{init(true);persist();$('f0').focus()}
 $('reset').onclick=restoreExample
 // Clouds cover the page before any staff fields or the signature are replaced.
 let restoring=false
-function buildCloudBanks(side){
- // Seeded billows stay consistent on repeat clicks, with distinct left and right silhouettes.
- let seed=side?158:381
- const rand=()=>((seed=seed*16807%2147483647)/2147483647)
- return ['far','middle','near'].map((depth,k)=>{
-  let puffs=''
-  const count=[9,8,7][k]
-  for(let i=0;i<count;i++){
-   const w=29+rand()*16+k*4,h=16+rand()*9+k*2
-   const x=([91,74,52][k])+rand()*12-w,y=(i+rand()*.65)*100/(count-1)-h/2
-   const corners=()=>Array.from({length:4},()=>Math.round(35+rand()*30)+'%').join(' ')
-   puffs+='<i class="sky-puff" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;border-radius:'+corners()+' / '+corners()+';transform:rotate('+(rand()*32-16)+'deg)"></i>'
-  }
-  return '<div class="bank-layer '+depth+'">'+puffs+'</div>'
- }).join('')
+// Ignore synthetic hover changes while the full-screen wipe owns the pointer.
+const resetButton=$('reset')
+function rearmGlow(e){
+ if(restoring)return
+ const r=resetButton.getBoundingClientRect()
+ if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return
+ releaseGlow()
 }
-// The user explicitly requests this theatrical transition by pressing Restore.
-// Render it on the browser's paint frames, independently of CSS animation settings.
+function releaseGlow(){
+ if(restoring)return
+ resetButton.className=''
+ document.removeEventListener('pointermove',rearmGlow)
+}
+resetButton.addEventListener('blur',releaseGlow)
+
+let makeFlight
 function restoreExample(){
  if(restoring)return
  restoring=true
+ resetButton.className='resting'
+ document.addEventListener('pointermove',rearmGlow)
  clearReveal()
  const scene=$('resetScene'),content=$('builder')
- const coverTime=950,partTime=2180
- let frame,deadline,elapsed=0,previous,swapped=false
- const clamp=x=>Math.max(0,Math.min(1,x))
- const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
- const easeOut=x=>1-Math.pow(1-clamp(x),3)
- const interpolate=(a,b,t)=>a+(b-a)*t
- const paint=(veil,x,y,alpha=0,scale=.35,rise=0,rotation=-13,mist=0)=>{
-  scene.style.cssText='--veil-alpha:'+veil+';--cloud-x:'+x+'%;--cloud-y:'+y+'%;--ray-alpha:'+alpha+';--ray-scale:'+scale+';--ray-y:'+rise+'vh;--ray-spin:'+rotation+'deg;--mist-alpha:'+mist
- }
+ const paint=makeFlight(scene)
+ const duration=5760, covered=duration*.64
+ let frame,deadline,previous,elapsed=0,swapped=false
  const swap=()=>{
   if(swapped)return
   // Make the covering state opaque before replacing any data.
-  paint(1,0,0)
+
   init(false)
   $('extra').open=false
   persist()
@@ -409,46 +584,39 @@ function restoreExample(){
   swap()
   scene.hidden=true
   scene.className=''
-  scene.style.cssText=''
+  scene.width=scene.height=1
   content.inert=false
   restoring=false
   $('reset').focus({preventScroll:true})
+  if(resetButton.matches && !resetButton.matches(':hover,:focus-visible'))releaseGlow()
  }
  const skip=e=>{if(e.key==='Escape'){e.preventDefault();finish()}}
  const tick=now=>{
-  // A suspended/slow tab cannot leap over the scene before the user sees it.
-  if(previous!==undefined)elapsed+=Math.min(520,Math.max(0,now-previous))
+  if(previous!==undefined)elapsed+=Math.min(100,now-previous)
   previous=now
-  if(elapsed<coverTime){
-   const p=elapsed/coverTime,c=smooth(p)
-   paint(smooth((p-.35)/.65),interpolate(-115,0,c),interpolate(2,0,c))
-  }else{
+  if(!swapped&&elapsed>=covered){
+   elapsed=covered
+   paint(.64)
    swap()
-   const p=clamp((elapsed-coverTime)/partTime)
-   const cloud=-121*smooth(p**.84)
-   const veil=1-smooth((p-.24)/.54)
-   const alpha=smooth(p/.29)*(1-smooth((p-.48)/.45))
-   const scale=interpolate(.35,1.6,easeOut(p))
-   const mist=p<.27?smooth(p/.27):1-smooth((p-.27)/.73)
-   paint(veil,cloud,-4*smooth(p),alpha,scale,-15*smooth(p),interpolate(-8,9,smooth(p)),mist)
-   if(p===1){finish();return}
-  }
+  }else paint(Math.min(1,elapsed/duration))
+  if(elapsed>=duration){finish();return}
   frame=requestAnimationFrame(tick)
  }
  content.inert=true
- paint(0,-115,2)
  scene.className='cover'
  scene.hidden=false
  document.addEventListener('keydown',skip)
- deadline=setTimeout(finish,coverTime+partTime+1600)
+ deadline=setTimeout(finish,duration+3000)
  frame=requestAnimationFrame(tick)
 }
-
-$('cloudLeft').innerHTML=buildCloudBanks(false)
-$('cloudRight').innerHTML=buildCloudBanks(true)
 function changed(){
+ copyAttempt++
  render()
- if(!$('guide').hidden){$('launch').hidden=true;$('feedback').textContent='Signature changed. Choose your app again to copy the update.'}
+ if(!$('guide').hidden&&$('mailClient').value){
+  prepareSetup($('mailClient').value)
+  $('feedback').textContent=$('mailClient').value==='thunderbird'?'Download the updated file and select it again in Thunderbird.':'Copy the updated signature before pasting.'
+ }
+
 }
 // Compare rendered text runs so unrelated lines stay still, even after reflow.
 function runs(){
@@ -519,6 +687,7 @@ function reveal(before,field){
  })
 }
 document.oninput=ev=>{
+ if(ev.target.id==='mailClient'||ev.target.id==='tbSource')return
  const before=runs()
  const id=ev.target.id
  if(id==='ext3'||id==='ext4')ev.target.value=ev.target.value.replace(/\D/g,'')
@@ -544,48 +713,121 @@ try{
  if(saved){for(const id of keys)if(id in saved){if(id.startsWith('extOn'))$(id).checked=saved[id]===true;else if(id==='kind3'||id==='kind4')$(id).value=names.includes(saved[id])?saved[id]:(id==='kind3'?'Dir.':'Mob.');else $(id).value=saved[id]}
  $('remember').checked=true;render();persist()}
 }catch{}
-const destinations={gmail:'https://mail.google.com/mail/u/0/#settings/general',office:'https://outlook.office.com/mail/options/accounts-category/signatures-subcategory'}
-async function copySignature(platform){
- const html=render(),text=plain,status=$(platform?'feedback':'msg'),url=destinations[platform]
- if(!text){$('launch').hidden=true;status.textContent='Add staff details first.';return}
- $('formatHelp').hidden=$('selectPreview').hidden=$('mode').selectedIndex===2
- const mac=platform==='mac'||(url && /Mac/.test(navigator.platform))
- if(platform){
+const destinations={yahoo:'https://mail.yahoo.com/',icloud:'https://www.icloud.com/mail/',gmail:'https://mail.google.com/mail/u/0/#settings/general',office:'https://outlook.office.com/mail/options/accounts-category/signatures-subcategory'}
+const clients={yahoo:'Yahoo Mail',icloud:'iCloud Mail',ios:'Apple Mail',gmapp:'Gmail',omapp:'Outlook',gmail:'Gmail',office:'Outlook',new:'New Outlook',classic:'Classic Outlook',mac:'Outlook for Mac',apple:'Apple Mail',thunderbird:'Thunderbird'}
+const mobileApps=new Set(['ios','gmapp','omapp'])
+const textSetup=app=>mobileApps.has(app)||app==='icloud'
+const webTarget=app=>clients[app]+(['gmail','office'].includes(app)?' settings':'')
+function prepareSetup(platform){
+ const url=destinations[platform],name=clients[platform],tb=platform==='thunderbird'
+ const simple=textSetup(platform),html=!simple&&$('mode').selectedIndex!==2
+ $('mobileTip').hidden=mobileApps.has(platform)
+ $('checkMessage').textContent=!html?'Send yourself a test email to check the text, spacing and contact details.':$('mode').selectedIndex===1?'Send yourself a test email to check the spacing and links.':'Send yourself a test email to check the logo, spacing and links.'
+ $('copyIcon').setAttribute('hidden','')
+ $('downloadIcon').setAttribute('hidden','')
+ $(tb?'downloadIcon':'copyIcon').removeAttribute('hidden')
+ $('setupLabel').textContent=tb?'Download '+(html?'HTML':'text')+' signature':url?'Copy & open '+webTarget(platform)+' ↗':(html?'Copy signature for ':'Copy text for ')+name
+ $('setupAction').hidden=false
+ $('launch').hidden=true
+ $('tbManual').hidden=true
+ $('tbSource').value=''
  $('guide').hidden=false
- $('launch').hidden=!url
- if(url){
- $('launch').href=url
- $('launch').textContent=platform==='gmail'?'Open Gmail settings ↗':'Open Outlook signatures ↗'
+ const hints={
+  gmail:'Check the Google account in the new tab, then find Signature under General.',
+  office:'Check the Microsoft 365 account in the new tab before editing Signatures.',
+  yahoo:'Choose the correct sending address in Yahoo Mail before pasting.',
+  icloud:'This opens iCloud Mail and copies a plain-text signature.',
+  gmapp:'Copy text only if you want a separate Gmail mobile signature.',
+  omapp:'This copies plain text for the Outlook mobile app.',
+  ios:'This copies plain text for Mail on your iPhone or iPad.',
+  thunderbird:'Download the file and keep it where Thunderbird can find it.'
  }
- const split=['gmail','office','mac'].includes(platform)
- $('shortcut').classList.toggle('split',split)
- const keys=mac?'Command+A, then Command+V.':'Ctrl+A, then Ctrl+V.'
- $('shortcut').textContent='To replace a signature, click inside its editor and press '+(split?keys.replace('then ','then\u00a0'):keys)+(split?'\nFor a blank editor, just\u00a0paste.':' For a blank editor, just paste.')
+ $('feedback').textContent=hints[platform]||'Copy your signature, then follow the steps below in '+name+'.'
+ if(tb)$('tbTest').textContent=html?'Compose an HTML message to check the formatting and leave the file in place.':'Start a new message to check the signature and leave the file in place.'
+ const mac=platform==='mac'||(url&&/Mac/.test(navigator.platform))
+ $('shortcut').hidden=simple||tb||platform==='apple'
+ $('shortcut').classList.toggle('split',true)
+ $('shortcut').textContent='To replace a signature, click inside its editor and press '+(mac?'Command+A, then Command+V.':'Ctrl+A, then Ctrl+V.')+'\nFor a blank editor, just paste.'
+}
+async function copySignature(platform){
+ const attempt=++copyAttempt
+ const rendered=render(),html=textSetup(platform)?null:rendered,text=plain,status=$(platform?'feedback':'msg'),url=destinations[platform]
+ if(platform)prepareSetup(platform)
+ if(!text){status.textContent='Add staff details first.';return}
+ if(platform==='thunderbird'){
+  const link=document.createElement('a')
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body></html>':text
+  try{
+   link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
+   link.download='Capuchin-signature.'+(html?'html':'txt')
+   document.body.appendChild(link)
+   link.click()
+   status.textContent='After downloading, select the saved file in Thunderbird’s Account Settings.'
+  }catch{status.textContent='Please allow downloads and try again.'}
+  finally{link.remove();if(link.href)setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
+  return
  }
-
+ const payload=text
  try{
- if(html)await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])
- else await navigator.clipboard.writeText(text)
+  if(html)await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])
+  else await navigator.clipboard.writeText(payload)
  }catch{
- let ok=false
- function fallback(ev){ev.preventDefault();ev.clipboardData.setData('text/plain',text);if(html)ev.clipboardData.setData('text/html',html);ok=true}
- document.addEventListener('copy',fallback)
- try{document.execCommand('copy')}catch{}finally{document.removeEventListener('copy',fallback)}
- if(!ok){status.textContent='Clipboard blocked. Select the preview, copy it manually, then open settings.';return}
+  if(attempt!==copyAttempt)return
+  let ok=false
+  function fallback(ev){ev.preventDefault();ev.clipboardData.setData('text/plain',payload);if(html)ev.clipboardData.setData('text/html',html);ok=true}
+  document.addEventListener('copy',fallback)
+  try{ok=document.execCommand('copy')&&ok}catch{ok=false}finally{document.removeEventListener('copy',fallback)}
+  if(!ok){
+   if(textSetup(platform)){
+    $('tbManual').hidden=false;$('tbSource').value=payload
+    status.textContent='Copy the text below the steps manually because clipboard access is blocked.'
+   }else status.textContent='Allow clipboard access or copy the signature directly from the preview.'
+   return
+  }
  }
- status.textContent=!html?'Copied plain text.':html.includes('<img')?'Copied with logo.':'Copied text links.'
- if(url)status.textContent+=' Review the steps, then open settings below in a new tab. Check your account before pasting.'
- else if(platform)status.textContent+=' Paste in the Outlook app.'
+ if(attempt!==copyAttempt)return
+ if(url){
+  const name=clients[platform]
+  let tab
+  try{
+   tab=window.open('about:blank','_blank')
+   if(tab){tab.opener=null;tab.location.replace(url)}
+  }catch{if(tab)tab.close();tab=null}
+  if(!tab){
+   status.textContent='Copied, but the tab was blocked, so open '+webTarget(platform)+' below.'
+   $('launch').href=url
+   $('launch').textContent='Open '+webTarget(platform)+' ↗'
+   $('launch').hidden=false
+  }else status.textContent={
+   gmail:'Paste the copied signature in Gmail under General → Signature and click Save Changes.',
+   office:'Paste the copied signature in Outlook under Accounts → Signatures and click Save.',
+   icloud:'Paste the copied text in iCloud Mail settings under Composing.',
+   yahoo:'Paste the copied signature in Yahoo Mail under Writing email → Signature.'
+  }[platform]
+ }else if(platform)status.textContent={
+  new:'Paste the copied signature in New Outlook under Accounts → Signatures and save.',
+  classic:'Paste the copied signature in Classic Outlook under Mail → Signatures and click OK.',
+  mac:'Paste the copied signature in Outlook for Mac under Settings → Signatures and save.',
+  apple:'Paste the copied signature in Mail → Settings → Signatures and select your account.',
+  ios:'Paste the copied text in the Signature field in Mail settings.',
+  gmapp:'Paste the copied text in the mobile signature settings for your Gmail account.',
+  omapp:'Paste the copied text under Settings → Signature in Outlook.'
+ }[platform]
+ else status.textContent=!html?'Copied plain text.':html.includes('<img')?'Copied with logo.':'Copied text links.'
 }
-$('selectPreview').onclick=()=>{
- $('light').checked=true;$('desktop').checked=true;$('paper').classList.remove('dark','phone')
- const mark=$('sig').querySelector('img')
- if(mark)mark.src=src
- const selection=window.getSelection(),range=document.createRange()
- range.selectNodeContents($('sig'));selection.removeAllRanges();selection.addRange(range)
- $('paper').scrollIntoView({block:'center'})
- $('msg').textContent='Selected. Press '+(/Mac/.test(navigator.platform)?'Command+C':'Ctrl+C')+' to copy.'
-}
+
+// Keep preview artwork local. Only export the email URL for a full signature selection.
+document.addEventListener('copy',event=>{
+ if(!formattedExport||!event.clipboardData||event.defaultPrevented)return
+ const selection=window.getSelection()
+ if(!selection||selection.rangeCount!==1)return
+ const range=selection.getRangeAt(0),sig=$('sig')
+ if(range.startContainer!==sig||range.endContainer!==sig||range.startOffset!==0||range.endOffset!==sig.childNodes.length)return
+ event.clipboardData.setData('text/html',formattedExport)
+ event.clipboardData.setData('text/plain',plain)
+ event.preventDefault()
+})
+
 // Decorative characters live outside the copyable email markup.
 function sendAngels(){
  const button=$('copy'),box=button.getBoundingClientRect()
@@ -634,22 +876,31 @@ function sendAngels(){
 }
 
 $('copy').onclick=()=>{
- $('guide').hidden=true
- for(const b of buttons)b.setAttribute('aria-expanded','false')
+ closeGuide()
+ $('mailClient').selectedIndex=0
  copySignature()
  if(plain)sendAngels()
 }
-const buttons=[...document.querySelectorAll('[data-setup]')]
-for(const btn of buttons)btn.onclick=()=>{
- if(btn.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.animate([{opacity:.76},{opacity:1}],{duration:190,easing:'ease-out'})
- buttons.forEach((item,i)=>{item.setAttribute('aria-expanded',String(item===btn));$('steps'+i).hidden=item!==btn})
- copySignature(btn.dataset.setup).then(()=>{
- if(btn.getAttribute('aria-expanded')!=='true'||$('guide').hidden)return
- fadeIn($('guide'))
- $('guide').focus({preventScroll:true})
- $('feedback').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- })
+const appMenu=$('mailClient'),setupAction=$('setupAction')
+function closeGuide(){
+ copyAttempt++
+ $('guide').hidden=true
+ $('feedback').textContent=''
+ $('tbSource').value=''
+ setupAction.hidden=true
 }
+function showSetup(){
+ const platform=appMenu.value
+ if(!platform)return
+ for(const key of Object.keys(clients))$('steps-'+key).hidden=key!==platform
+ setupAction.hidden=false
+ copyAttempt++
+ prepareSetup(platform)
+ fadeIn($('guide'))
+
+}
+appMenu.onchange=showSetup
+setupAction.onclick=()=>copySignature(appMenu.value)
 </script><script>
 // Original pixel sprites. One cell per character, shared ink and highlight palette.
 ;(()=>{
@@ -766,6 +1017,294 @@ xawffwwwffffx
  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2000;background:rgba(246,244,238,.4);pointer-events:none;image-rendering:pixelated'
  const ctx=layer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let icons,wings,frame,timer,start,last,lanes,unit
+ // Twelve pixel poses, drawn once. Robe coordinates run along the flight diagonal.
+ Object.assign(colors,{p:'#ffcd91',m:'#d8844b',v:'#ff5700',l:'#fff0ce',n:'#735347',c:'#e1dcd0',u:'#ad9f96',k:'#872a1b'})
+ function friar(frame){
+  const grid=Array.from({length:50},()=>Array(52).fill('.'))
+  const phase=frame*Math.PI/6
+  function dot(x,y,c){grid[Math.round(y)+2][Math.round(x)]=c}
+  function tile(x,y,rows){
+   rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
+  }
+  // Sandals, straps and toes.
+  for(const [x,y] of [[38,2],[43,8]]){
+   tile(x,y,['...xxxx','..xypmbx','.xbpppbx','xpbbpbbx','xppbbbx','xmpbbx','xbbxx'])
+  }
+  // Far wing and near wing fan out on opposite sides of the shoulders.
+  function plume(x,y,right){
+   for(let i=0;i<16;i++){
+    const bend=Math.round(Math.cos(phase*2)*i*.23)
+    const extent=Math.round(6+Math.sin(i*.21)*3-i*.25)
+    for(let j=0;j<extent;j++){
+     if(i>12+j%3&&j>1)continue
+     const col=j===0||i===15?'s':j===extent-1?'u':j>2&&i%4===0?'c':'f'
+     if(right)dot(x+i+Math.floor(j/2),y+j+bend+Math.floor(i*.22),col)
+     else dot(x-j-bend-Math.floor(i*.23),y-i-Math.floor(j/2),col)
+    }
+   }
+  }
+  plume(25,20,false)
+  for(let y=0;y<37;y++)for(let x=8;x<50;x++){
+   const a=(x-y+6)/2
+   const b=(x+y-44)/2
+   const wave=Math.sin(phase-a*.4)
+   const v=b-wave*Math.max(0,a-9)*.13
+   const width=4.2+Math.max(0,a-10)*.21
+   if(a<0||a>19+1.35*Math.sin(v*1.35+phase)||Math.abs(v)>width)continue
+   const fold=Math.cos(v*1.75+.35*wave)
+   dot(x,y,Math.abs(v)>width-.65?'b':a>17.7+1.35*Math.sin(v*1.35+phase)?'r':a>=8&&a<=9?(a===8?'s':'w'):v>3?'r':fold>.68?'g':fold<-.57?'r':'o')
+  }
+  plume(26,20,true)
+  // Two extended sleeves and a small bound book.
+  for(let i=0;i<15;i++)for(let j=0;j<6;j++){
+   const ink=['b','g','o','o','r','b'][j]
+   dot(19-i,21+Math.floor(i*.65)+j,ink)
+   dot(26-Math.floor(i*.62)+j,24+i,ink)
+  }
+  tile(1,31,['.mppmm','plpppm','ppmmpm','.mmmm'])
+  tile(15,38,['.mpppm','plppmm','pppmm','mmm'])
+  tile(10,38,['..bbbbbbb','.bwwwwwwb','bkkkkkkkb','bkkkykkkb','bkkyyykkb','bkkkykkkb','bkkkykkkb','bkkkkkkkb','bbbbbbbbb'])
+  tile(17,39,['.pp','ppp','mm'])
+  tile(10,16,[
+   '.....nnnnnn','...nnlpppppnn','..nlwllpppppmn','.nllllpppppppmn',
+   '.nlppppppppppmn','.nppnnnpppnnnpn','mnvvvvvvppvvvvvnm',
+   'mpvfwxwvvvvwxwvpm','mmvcwxwvmvwwxcvmm',
+   '.mvvvvvpppvvvvvm','.ncpppmmmmmpppcn','..ncfwwfffwwfcn',
+   '..ucfwfnnnfwfcu','..ucfcwwwwwcfcu','...uccfwfwcccu',
+   '...ucwfcfccuu','....uccwcucu','.....ucuucu','......cuu'])
+  const copy=grid.map(row=>row.slice())
+  copy.forEach((row,y)=>row.forEach((c,x)=>{
+   if(c!=='.')for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])
+    if(grid[y+b]?.[x+a]==='.')grid[y+b][x+a]='x'
+  }))
+  return stamp(grid.map(row=>row.join('')).join('\n'))
+ }
+ // Separate, forward-facing flight cycle for the reset wipe.
+ // Pixel portraits share the same forward-facing features.
+ function pixels(width,height){
+  const grid=Array.from({length:height},()=>Array(width).fill('.'))
+  function dot(x,y,ink){
+   x=Math.round(x);y=Math.round(y)
+   if(grid[y]&&x>=0&&x<width)grid[y][x]=ink
+  }
+  function tile(x,y,pattern){
+   pattern.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')dot(x+i,y+j,c)}))
+  }
+  function face(x,y,wink=false){
+   tile(x,y,[
+   '.....nnnnnn','...nnlpppppnn','..nlwllpppppmn','.nllllpppppppmn',
+   '.nlppppppppppmn','.nppnnnpppnnnpn','mnvvvvvvppvvvvvnm',
+   wink?'mpvfwxwvvvvwwwvpm':'mpvfwxwvvvvwxwvpm',
+   wink?'mmvcwxwvmvxxxxvmm':'mmvcwxwvmvwwxcvmm',
+   '.mvvvvvpppvvvvvm','.ncpppmmmmmpppcn','..ncfwnfffwnfcn',
+   '..ucfwfnnnfwfcu','..ucfcwwwwwcfcu','...uccfwfwcccu',
+   '...ucwfcfccuu','....uccwcucu','.....ucuucu','......cuu'])
+  }
+  function finish(){
+   grid.map(r=>r.slice()).forEach((r,y)=>r.forEach((c,x)=>{
+    if(c!=='.')for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])
+     if(grid[y+b]?.[x+a]==='.')grid[y+b][x+a]='x'
+   }))
+   return stamp(grid.map(r=>r.join('')).join('\n'))
+  }
+  return {dot,tile,face,finish}
+ }
+ function portrait(phase){
+  const {dot,tile,face,finish}=pixels(34,27)
+  for(let y=16;y<26;y++)for(let x=3;x<=27;x++){
+   const d=Math.abs(x-15)
+   if(d<6+(y-16)*1.15)dot(x,y,d>10?'r':d+y<25?'b':d+y<27?'g':'o')
+  }
+  face(7,2)
+  if(phase!=null){
+   const wave=Math.sin(phase*Math.PI/4)
+   for(let j=0;j<8;j++)for(let i=0;i<6;i++)dot(22+i+j*.45,25-j,['b','r','o','g','o','r'][i])
+   const hand=27+Math.round(2*wave)
+   tile(hand-2,10+Math.abs(Math.round(wave)),['..p.p','.plplp','.plplp','pplppp','mplppm','.mpppm','..mmm'])
+   for(let j=0;j<4;j++)for(let i=0;i<4;i++)dot(hand-1+i-wave*j*.5,16+j,'mppm'[i])
+  }
+  return finish()
+ }
+ function captain(n,slope,wink){
+  const {dot,tile,face,finish}=pixels(64,78)
+  const phase=n*Math.PI/8
+  const drift=y=>slope*(y-22)+Math.sin(phase-y*.19)*Math.max(0,y-39)*.075
+  for(const side of [-1,1]){
+
+   for(let i=0;i<22;i++){
+    const base=26+i*(.32+.51*Math.sin(phase*2))+.018*i*i
+    const depth=Math.round(17-i*.7+1.7*Math.cos(i*1.45))
+    for(let j=0;j<depth;j++)dot(32+side*(8+i),base+j,
+      j===0?'w':j>=depth-2?'u':j>depth-5?'c':i%5===0&&j>4?'c':'f')
+   }
+  }
+  // A long trailing leg and a raised knee under the habit.
+  const sway=Math.round(1.5*Math.sin(phase))
+  for(let y=53;y<71;y++)for(let x=0;x<7;x++)
+   dot(22+x+(y-53)*.48+sway,y,'broogrb'[x])
+  tile(30+sway,69,['xppppx','xbppbx','xpbbpx','xpppmx','xbbbbx','xpppmx','.xbbx'])
+  tile(37-sway,54,['xppppx','xbppbx','xpbbpx','xpppmx','xbbbbx','.xbbx'])
+  for(let y=24;y<68;y++){
+   const radius=8+Math.max(0,y-44)*.18+Math.max(0,34-y)*.34
+   for(let i=-14;i<=14;i++){
+    const fold=Math.sin(i*.83+Math.sin(phase-y*.24))
+    const hem=59-i*.44+2*Math.sin(phase+i*.58)
+    if(y>hem||Math.abs(i)>radius)continue
+    const waist=42+Math.round(i*.15)
+    dot(33+drift(y)*.5+i-Math.min(5,(y-24)*.25),y,Math.abs(i)>radius-1?'b':y>hem-2?'r':y===waist?'s':y===waist-1?'w':fold>.48?'g':fold<-.53?'r':'o')
+   }
+  }
+  for(let y=44;y<=57;y++){
+   const r=Math.round(5*Math.sqrt(1-((y-50)/8)**2))
+   for(let i=-r;i<=r;i++)dot(36+i-sway+(y-44)*.22,y,i===-r||y===57?'b':y>54||i>2?'r':i<0?'g':'o')
+  }
+  // Slight elbow bend in the reaching arm. The other forearm turns up.
+  for(let y=7;y<31;y++)for(let i=0;i<7;i++)
+   dot(19+Math.abs(17-y)*.29+i,y,y===8?'b':['b','g','g','o','o','r','b'][i])
+  tile(21,2,['..mmmmm','.plplplm','mplppppp','mppmmmmp','mmpplpmm','.mppppm','.mmmmm'])
+  for(let y=28;y<45;y++)for(let i=0;i<7;i++)
+   dot(39+(y-28)*.19+i,y,'bgoorrb'[i])
+  for(let x=43;x<54;x++)for(let j=0;j<6;j++)
+   dot(x,40+j-(x-43)*.23,'bggorb'[j])
+  tile(51,33,['..mmmmm','.mwwwwwx','bkkkkkkx','bkkkykkx','bkkyyykx','bkkkykkx','bkkkkkkx','bbbbbbbx'])
+  tile(50,37,['.mpppm','mppppm','mmpppm','.mmmm'])
+  face(27,14,wink)
+
+  return finish()
+ }
+
+ let route=-1
+ makeFlight=scene=>{
+  route=(route+1+Math.floor(Math.random()*(route<0?3:2)))%3
+  const slope=(route-1)*.145
+  const w=scene.width=innerWidth,h=scene.height=innerHeight
+  const ctx=scene.getContext('2d')
+  ctx.imageSmoothingEnabled=false
+  const scale=(w<660?1.125:1.5)*1.10
+  const cell=Math.max(3,Math.round(Math.min(w,h)/152))
+  const W=Math.ceil(w/cell),H=Math.ceil(h/cell),pad=Math.ceil(H*.24)
+  const sky=document.createElement('canvas')
+  sky.width=W;sky.height=H+2*pad+6
+  const g=sky.getContext('2d')
+  let seed=72
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  g.fillStyle='#e1e3ee';g.fillRect(0,pad,W,H+6)
+  const pitch=Math.max(10,Math.min(Math.floor(pad*.52),Math.round(W*.13)))
+  const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
+  for(let row=0;row*pitch<=H+pitch;row++){
+   const y=pad+row*pitch
+   const ridge=new Int32Array(W).fill(sky.height)
+   const bottom=new Int32Array(W).fill(-H)
+   const margin=-Math.round(pitch*rand()),end=W+pitch
+   function puff(x,cy,r,q){
+    r=Math.round(r*1.24)
+    for(let dx=-r;dx<=r;dx++){
+     const arc=Math.sqrt(Math.max(0,1-dx*dx/(r*r)))
+     const edge=cy-Math.round(q*arc)
+     if(x+dx>=0&&x+dx<ridge.length){ridge[x+dx]=Math.min(ridge[x+dx],edge);bottom[x+dx]=Math.max(bottom[x+dx],cy+Math.round((q+pitch*.18)*arc)+1)}
+    }
+   }
+   for(let x=margin;x<end;x+=Math.round(pitch*(1.24+.34*rand()))){
+    const r=Math.round(pitch*(.78+.3*rand()))
+    const cy=y+Math.floor(pitch*rand()*.43)
+    const center=x
+    puff(center,cy,r,Math.round(r*.64))
+    puff(center-Math.round(r*.31),cy-Math.round(r*.43),Math.round(r*.59),Math.round(r*(.45+.4*rand())))
+    puff(center+Math.round(r*.63),cy-Math.round(r*.24),Math.round(r*.48),Math.round(r*.52))
+   }
+   const ramp=row%2?['#fffef9','#faf9fa','#f4f3f8','#eeedf5','#e7e7f2','#e2e3ef']:['#fffdf5','#fffaf0','#fbf5ee','#f7eee9','#f1e9e9','#ede5e8']
+   for(let x=0;x<ridge.length;x++){
+    const top=ridge[x]
+    if(top>=sky.height)continue
+    const depth=Math.round(pitch*(1.58+.12*Math.cos(x*.17+row)))
+    for(let j=Math.max(0,-top);j+top<bottom[x]&&j+top<sky.height;j++){
+     const threshold=(bayer[(x%4)+4*((j+top)%4)]+.5)/16
+     const shade=Math.max(0,(j/depth-.19)*7.7)
+     g.fillStyle=ramp[Math.min(5,Math.floor(shade+threshold))]
+     g.fillRect(x,top+j,1,1)
+    }
+   }
+  }
+  // Cache a half-ellipse of warm light. Ordered dithering feathers the lower edge.
+  const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+  const light=document.createElement('canvas')
+  light.width=480;light.height=120
+  const sun=light.getContext('2d'),pixels=sun.createImageData(light.width,light.height)
+  for(let j=0;j<light.height;j++)for(let i=0;i<light.width;i++){
+   const dx=(i+.5)/240-1,dy=j/120
+   const r=Math.hypot(dx,dy)
+   const core=1-smooth(r*2.25)
+   const falloff=(1-smooth(r))*(1-.46*dy)
+   const threshold=(bayer[(i%4)+4*(j%4)]+.5)/16
+   const levels=9+28*(1-smooth(dy*2))
+   const a=Math.floor(falloff*levels+threshold)/levels
+   const k=(j*480+i)*4
+   pixels.data[k]=255
+   pixels.data[k+1]=214+37*core
+   pixels.data[k+2]=110+105*core
+   pixels.data[k+3]=Math.round(247*a)
+  }
+  sun.putImageData(pixels,0,0)
+  const frames=new Map()
+  return p=>{
+   ctx.clearRect(0,0,w,h)
+   const span=sky.height*cell,lead=scale*44
+   // Hold a steady speed across the viewer's gaze. Accelerate the trailing clouds
+   // after Casey exits, then ease the last few scallops off the top edge.
+   const u=(p-.64)/.36
+   const glide=p<=.64 ? .75*p+.02*(Math.max(0,p-.48)/.16)**2
+                      : .5+u*(.36+u*(.54-.4*u))
+   const y=Math.round(h+lead-glide*(h+span+2*lead))
+   const cy=y+pad*cell*.30-17*scale
+   const cx=w*.5+(cy-h*.5)*slope*Math.min(1,w/h)+Math.sin(p*13)*Math.min(w*.025,17)
+   // Let the arc open from the center before the hand reaches the top.
+   const hand=cy-37*scale
+   const depth=Math.min(h*.43,w*.67)
+   const bloom=smooth((depth-hand)/(depth*.93))
+   const crest=y+pad*cell*.6
+   const fade=1-smooth((depth*.32-crest)/(depth*.40))
+   const strength=bloom*fade
+   if(strength>0){
+    const radius=w*(.14+.77*bloom)
+    ctx.save()
+    ctx.globalAlpha=strength
+    ctx.drawImage(light,w/2-radius,0,2*radius,depth*(.54+.46*bloom))
+    ctx.restore()
+   }
+   // The rising cloud bank physically obscures the light.
+   ctx.drawImage(sky,0,y,W*cell,span)
+   if(cy>-40*scale){
+    const n=Math.floor(p*64)%16,wink=p>.255&&p<.332
+    const key=n+(wink?16:0)
+    if(!frames.has(key))frames.set(key,captain(n,slope,wink))
+    ctx.save()
+    ctx.globalAlpha=1-.62*strength*smooth(1-cy/(scale*46))
+    ctx.drawImage(frames.get(key),Math.round(cx-32*scale),Math.round(cy-39*scale),64*scale,78*scale)
+    ctx.restore()
+   }
+  }
+ }
+ const toggle=document.getElementById('intermission')
+ const badge=toggle.querySelector('canvas'),badgeCtx=badge.getContext('2d')
+ const flaps=feathers.map(stamp),idle=portrait(null)
+ const waves=Array.from({length:8},(_,i)=>portrait(i))
+ function badgePose(sprite){
+  badgeCtx.clearRect(0,0,34,27)
+  badgeCtx.drawImage(sprite,0,0)
+ }
+ let flutter
+ function flap(){
+  if(reduce.matches||flutter)return
+  let n=0
+  badgePose(waves[0])
+  flutter=setInterval(()=>badgePose(waves[++n%8]),95)
+ }
+ function rest(){clearInterval(flutter);flutter=null;badgePose(idle)}
+ badgePose(idle)
+ toggle.addEventListener('pointerenter',flap)
+ toggle.addEventListener('pointerleave',rest)
+ toggle.addEventListener('blur',rest)
+ let poses,seed,ending=false,cleanup,ignoreUntil=0,anchor=null
  function layout(){
   const w=layer.width=innerWidth,h=layer.height=innerHeight
   ctx.imageSmoothingEnabled=false
@@ -795,25 +1334,258 @@ xawffwwwffffx
     const id=(i*3+j+Math.floor(i/4))%4
     const sprite=icons[id],wing=wings[[0,1,2,1][Math.floor(t*9+phase)%4]]
     const put=(img,left,top)=>ctx.drawImage(img,Math.round(left),Math.round(top),img.width*unit,img.height*unit)
+    // Stagger Casey across lanes. Each lane gets one pass per seven arrivals.
+    const lead=Math.min(lanes.length-1,Math.floor(layer.width*lanes.length/(layer.width+layer.height)))
+    const group=Math.floor(j/7)
+    let mixed=Math.imul(seed+group,0x45d9f3b)
+    mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b)>>>0
+    const stride=[2,3,4,5][mixed%4]
+    const offset=group===0?0:(mixed>>>10)%7
+    const slot=((i-lead)*stride+offset+7*lanes.length)%7
+    if(j%7===slot){
+     const pose=poses[still?0:Math.floor(t*10+phase)%12]
+     const px=unit===3?2:1.5
+     ctx.drawImage(pose,Math.round(cx-26*px),Math.round(cy-25*px),52*px,50*px)
+     continue
+    }
     put(sprite,cx-sprite.width*unit/2,cy-sprite.height*unit/2)
     if(id!==3)put(wing,cx+unit*3,cy-unit*[8,4,1][wings.indexOf(wing)])
    }
   })
  }
- function launch(){
-  if(document.hidden||layer.isConnected)return
-  icons??=art.map(stamp);wings??=feathers.map(stamp)
+ function launch(click){
+  if(document.hidden||layer.isConnected&&!ending)return
+  clearTimeout(timer);clearTimeout(cleanup);cancelAnimationFrame(frame)
+  ignoreUntil=click?performance.now()+1300:0
+  anchor=click?.detail?[click.clientX,click.clientY]:null
+  ending=false;rest()
+  toggle.setAttribute('aria-checked','true')
+  icons??=art.map(stamp);wings??=flaps
+  poses??=Array.from({length:12},(_,i)=>friar(i))
+  seed=Math.floor(Math.random()*100000)
+  layer.style.transition='none';layer.style.opacity='1'
   layout();document.body.append(layer)
-  start=performance.now()-850;last=-Infinity;draw(start+850)
+  start=performance.now()-1300;last=-Infinity;draw(start+1300)
  }
- function wake(){
+ function finish(){
+  cancelAnimationFrame(frame);layer.remove();layer.width=layer.height=1;ending=false
+ }
+ function wake(e){
+  if(e?.type==='pointermove'&&layer.isConnected&&!ending&&ignoreUntil){
+   if(!anchor||performance.now()<ignoreUntil){
+    anchor=[e.clientX,e.clientY]
+    if(performance.now()<ignoreUntil)return
+   }
+   if(Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])<8)return
+  }
+  if(e&&['pointerdown','touchstart','keydown'].includes(e.type)&&toggle.contains(e.target instanceof Node?e.target:null)&&
+    (e.type==='pointerdown'||e.type==='touchstart'||e.type==='keydown'&&['Enter',' '].includes(e.key)))return
   clearTimeout(timer)
-  if(layer.isConnected){cancelAnimationFrame(frame);layer.remove();layer.width=layer.height=1}
+  if(layer.isConnected&&!ending){
+   toggle.setAttribute('aria-checked','false')
+   ending=true
+   if(reduce.matches||document.hidden)finish()
+   else{
+    layer.style.transition='opacity 550ms cubic-bezier(.22,.61,.36,1)'
+    layer.style.opacity='0'
+    cleanup=setTimeout(finish,560)
+   }
+  }
   if(!document.hidden)timer=setTimeout(launch,60000)
  }
+ toggle.addEventListener('click',event=>layer.isConnected&&!ending?wake():launch(event))
  for(const event of ['pointermove','pointerdown','touchstart','keydown','input','wheel','scroll','pageshow','resize'])
   window.addEventListener(event,wake,{capture:true,passive:true})
  document.addEventListener('visibilitychange',wake)
  wake()
+})()
+</script><script>
+// Keep a compact, non-interactive copy in view only during mobile editing.
+;(()=>{
+ const query=matchMedia('(max-width:900px)'),viewport=window.visualViewport
+ const staff=$('staff'),preview=$('preview'),paper=$('paper'),dock=$('mobileDock'),clip=$('compactSig')
+ const jump=$('jump'),full=$('fullPreview')
+ const rowFor={prefix:0,pronouns:0,f0:0,f1:0,preset:1,f2:1,ministry:2,location:2,f3:3,f4:3,kind3:3,kind4:3,ext3:3,ext4:3,extOn3:3,extOn4:3,f5:4,f6:4,f7:5,booking:6}
+ let layoutKey='',lastGroup='',selected='',queued=0,checkFocus=false
+ function refresh(){
+  if(!query.matches)return
+  const text=$('sig').querySelector('td:last-child')
+  layoutKey=''
+  clip.replaceChildren()
+  if(text){
+   for(const line of text.children){
+    const copy=line.cloneNode(true)
+    for(const link of copy.querySelectorAll('a'))link.replaceWith(...link.childNodes)
+    clip.append(copy)
+   }
+  }else{
+   for(const row of plain.split('\n')){
+    const line=document.createElement('div')
+    line.textContent=row;clip.append(line)
+   }
+  }
+  schedule()
+ }
+ function schedule(focus=false){
+  checkFocus=checkFocus||focus===true
+  if(!queued)queued=requestAnimationFrame(position)
+ }
+ let alignStaff=false
+ function requestAlignment(){
+  if(query.matches){alignStaff=true;schedule(true)}
+ }
+ function position(){
+  queued=0
+  const focus=checkFocus;checkFocus=false
+  if(!query.matches)return
+  const top=viewport?.offsetTop||0,height=viewport?.height||innerHeight
+  const target=document.activeElement
+  const editing=staff.contains(target)&&target.matches('input,select,summary')
+  const box=staff.getBoundingClientRect()
+  const cap=Math.max(106,Math.floor(height*.35))
+  dock.style.top=top+'px'
+
+  const snap=alignStaff&&(!viewport||viewport.scale===1)
+  alignStaff=false
+  const entering=focus&&editing&&box.top>top&&paper.getBoundingClientRect().top<top
+  const visible=(snap||entering||box.top<=top+cap+2)&&
+   (snap||box.bottom>top+cap+12)&&height>=165&&!!plain
+  const wasHidden=dock.hidden
+  dock.hidden=!visible
+  dock.classList.toggle("night",$("dark").checked)
+  let bottom=0
+  if(visible){
+   const key=[clip.clientWidth,cap,selected,editing].join('/')
+   if(key!==layoutKey){
+    layoutKey=key
+    const rows=Array.from(clip.children)
+    const index=rowFor[selected]
+    let active=selected==='f1'?previewRows.lastIndexOf(index):previewRows.indexOf(index)
+    const anchor=active<0?0:active
+    const budget=Math.max(23,cap-full.offsetHeight-39)
+    rows.forEach((row,i)=>{
+     row.hidden=false
+     if(row.dataset.original!==undefined)row.innerHTML=row.dataset.original
+     row.classList.toggle('tracking',editing&&i===active)
+    })
+    const sizes=rows.map(row=>row.offsetHeight)
+    const current=rows[anchor]
+    // For an unusually long entry, show an excerpt around the caret.
+    if(current&&sizes[anchor]>budget){
+     current.dataset.original=current.innerHTML
+     const typing=editing&&active>=0&&target.value&&target.matches('input:not([type=checkbox])')
+     const value=typing?target.value:current.textContent
+     const caret=typing?(target.selectionStart??value.length):0
+     let radius=64
+     do{
+      const start=Math.max(0,caret-radius),end=Math.min(value.length,caret+radius)
+      current.textContent=(start?'…':'')+value.slice(start,end)+(end<value.length?'…':'')
+      radius=Math.floor(radius*.72)
+     }while(current.offsetHeight>budget&&radius>1)
+     sizes[anchor]=current.offsetHeight
+    }
+    let lo=anchor,hi=anchor,total=sizes[anchor]||0
+    while(lo>0||hi+1<rows.length){
+     const before=lo>0&&total+sizes[lo-1]<=budget
+     const after=hi+1<rows.length&&total+sizes[hi+1]<=budget
+     if(!before&&!after)break
+     total+=before&&(!after||anchor-lo<=hi-anchor)?sizes[--lo]:sizes[++hi]
+    }
+    rows.forEach((row,i)=>row.hidden=i<lo||i>hi)
+    clip.style.height=total+'px'
+    const group=lo+'-'+hi
+    if(group!==lastGroup&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     clip.animate([{opacity:.58},{opacity:1}],{duration:230,easing:'ease-out'})
+    lastGroup=group
+   }
+   // Measure the settled card before aligning the staff divider.
+   if(snap||wasHidden||entering)clip.style.transition='none'
+   bottom=dock.offsetHeight
+   if(snap||wasHidden||entering)clip.style.transition=''
+   const delta=box.top-top-bottom+3
+   if(snap||(delta>0&&(entering||(wasHidden&&delta<=5)))){
+    window.scrollBy({top:delta,behavior:'instant'})
+    if(snap&&(!editing||target.id==='preset'))return
+   }else if(delta>5){
+    dock.hidden=true
+    bottom=0
+   }
+  }else layoutKey=''
+  staff.style.setProperty('--clearance',(cap+16)+'px')
+  if(focus&&editing&&height>150&&(!viewport||viewport.scale===1)){
+   const r=target.getBoundingClientRect()
+   const min=top+bottom+28,max=top+height-18-r.height
+   if(r.top<min||r.top>max){
+    const reserve=top+cap+32
+    const ideal=Math.min(max,reserve+Math.max(0,(max-reserve)*.3))
+    window.scrollBy({top:r.top-ideal,behavior:'instant'})
+   }
+  }
+ }
+ function arrange(){
+  dock.hidden=true
+  if(query.matches){
+   paper.after(staff)
+   jump.href='#staff';jump.textContent='Edit staff details ↓'
+   refresh()
+  }else{
+   preview.before(staff)
+   clip.replaceChildren()
+   staff.style.removeProperty('--clearance')
+  }
+ }
+ jump.onclick=e=>{
+  if(!query.matches||!plain)return
+  e.preventDefault()
+  staff.tabIndex=-1
+  staff.focus({preventScroll:true})
+  requestAlignment()
+ }
+ $('preset').addEventListener('change',requestAlignment)
+ staff.addEventListener('focusin',e=>{
+  selected=e.target.id
+  if(selected==='preset')requestAlignment()
+  else schedule(true)
+ })
+ staff.addEventListener('input',e=>{selected=e.target.id;if(selected==='preset')requestAlignment();else schedule(true)})
+ staff.addEventListener('focusout',()=>schedule())
+ staff.addEventListener('keyup',()=>{layoutKey='';schedule()})
+ full.onclick=()=>{
+  full.blur()
+  selected=''
+  preview.tabIndex=-1
+  preview.focus({preventScroll:true})
+  preview.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  schedule()
+ }
+ new MutationObserver(refresh).observe($('sig'),{childList:true})
+ // Wait for the native picker to close and the new guide to lay out.
+ $('mailClient').addEventListener('change',()=>{
+  const client=$('mailClient').value
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const guide=$('guide'),row=$('setupRow')
+   if(guide.hidden||!client||client!==$('mailClient').value)return
+   const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+   if(!query.matches){
+    const page=document.scrollingElement||document.documentElement
+    window.scrollTo({top:Math.max(0,page.scrollHeight-page.clientHeight),behavior})
+    return
+   }
+   const available=(viewport?.height||innerHeight)-32
+   const fits=guide.offsetHeight<=available
+   const withControls=guide.getBoundingClientRect().bottom-row.getBoundingClientRect().top<=available
+   const anchor=withControls?row:guide
+   anchor.scrollIntoView({
+    block:fits&&!withControls?'end':'start',
+    behavior
+   })
+  }))
+ })
+ query.addEventListener('change',arrange)
+ window.addEventListener('scroll',schedule,{passive:true})
+ window.addEventListener('resize',()=>schedule(true))
+ viewport?.addEventListener('resize',()=>schedule(true))
+ viewport?.addEventListener('scroll',schedule)
+ arrange()
 })()
 </script></html>
