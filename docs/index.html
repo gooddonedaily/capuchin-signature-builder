@@ -51,8 +51,10 @@ input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-he
 :is(#extra,#logoHelp) summary::after{content:"";flex:0 0 12px;height:8px;background:var(--chevron) center/12px 8px no-repeat;transition:transform .18s ease-out}
 :is(#extra,#logoHelp)[open] summary::after{transform:rotate(180deg)}
 :is(#extra,#logoHelp) summary:hover,:is(#extra,#logoHelp) summary:focus-visible{background:#e7e1d5}
-#extraFields{display:flow-root;padding:0 14px 14px}
-#extraFields label:first-child{margin-top:4px}
+/* Keep the first line clear of the tinted header in every disclosure. */
+details > summary + div{display:flow-root;padding:8px 14px 0}
+details > summary + div > :first-child{margin-top:0}
+#extraFields{padding-bottom:14px}
 @media(prefers-reduced-motion:reduce){:is(#extra,#logoHelp) summary,:is(#extra,#logoHelp) summary::after{transition:none}}
 #extra label{color:#40291d}
 #paper{container-type:inline-size;grid-template-columns:minmax(0,1fr);transition:background .15s}
@@ -281,7 +283,6 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #paper.blocked #sig img{visibility:hidden}
 #paper.blocked #sig td:first-child:not(:only-child)::before{content:"Midwest Capuchins";position:absolute;left:0;right:10px;top:50%;transform:translateY(-50%);font:13px/1.4 Arial;color:inherit;text-align:center}
 #logoHelp{margin:16px 0;font-size:14px}
-#logoHelpBody{display:flow-root;padding:8px 14px 0}
 #logoHelp p{margin:0 0 12px;line-height:1.55}
 #logoFiles{margin:0 0 12px}
 #logoFiles button{margin:0 8px 4px 0}
@@ -822,7 +823,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v54 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v55 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1897,4 +1898,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v54 --></html>
+</script><!-- Signature Builder v55 --></html>
