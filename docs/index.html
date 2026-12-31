@@ -274,7 +274,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #logoTools{margin-top:12px;border-top:1px solid #d7d0c3;padding-top:10px}
 #logoBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 #logoBar label{margin:0;min-height:28px;font-size:13px}
-#logoState,#logoDimensions{color:#655d55;font-size:12px}
+#logoDimensions{color:#655d55;font-size:12px}
 #logoWarning{color:#853c1a;font-size:13px;margin:6px 0}
 #logoWarning button{margin:6px 5px 0 0}
 #paper.blocked #sig td:first-child:not(:only-child){position:relative}
@@ -319,8 +319,8 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 </div><p id="appearanceNote">Appearance only affects the preview.</p></fieldset>
 </div>
 <div id="logoTools">
-<div id="logoBar"><label class="tick" title="Preview only. The copied signature still includes your logo."><input type="checkbox" id="blocked">Images blocked</label><span id="logoState" role="status" title="Checks the image in this browser only">Checking logo…</span></div>
-<div id="logoWarning" hidden>We couldn’t load the public logo. Use Text links only or insert the PNG in your email app.<br><button id="logoRetry" type="button">Check again</button><button id="backupPng" type="button">Download PNG</button></div>
+<div id="logoBar"><label class="tick" title="Preview only. The copied signature still includes your logo."><input type="checkbox" id="blocked">Preview with images blocked</label></div>
+<div id="logoWarning" role="status" hidden>We couldn’t load the public logo. Use Text links only or insert the PNG in your email app.<br><button id="logoRetry" type="button">Check again</button><button id="backupPng" type="button">Download PNG</button></div>
 <p id="logoResult" role="status"></p></div>
 </div>
 <div id="paper"><div id="sig"></div><div id="lightLayer" aria-hidden="true"></div></div>
@@ -822,7 +822,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v52 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v53 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1011,7 +1011,6 @@ function checkLogo(force=false){
   clearTimeout(timeout)
   logoChecking=false
   logoChecked=Date.now()
-  $('logoState').textContent=ok?'Logo loads here':'Logo unavailable'
   $('logoWarning').hidden=ok
  }
  const timeout=setTimeout(()=>done(false),8000)
@@ -1898,4 +1897,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v52 --></html>
+</script><!-- Signature Builder v53 --></html>
