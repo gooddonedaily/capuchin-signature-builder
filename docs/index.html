@@ -822,7 +822,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v53 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v54 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1535,7 +1535,7 @@ xawffwwwffffx
      continue
     }
     put(sprite,cx-sprite.width*unit/2,cy-sprite.height*unit/2)
-    if(id!==3)put(wing,cx+unit*3,cy-unit*[8,4,1][wings.indexOf(wing)])
+    put(wing,cx+unit*3,cy-unit*[8,4,1][wings.indexOf(wing)])
    }
   })
  }
@@ -1897,4 +1897,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v53 --></html>
+</script><!-- Signature Builder v54 --></html>
