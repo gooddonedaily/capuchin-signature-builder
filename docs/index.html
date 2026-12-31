@@ -41,17 +41,17 @@ input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-he
 #fullPreview .lineIcon{margin-right:5px}
 #launch .lineIcon,#guide a .lineIcon{margin-left:.2em}
 #setupAction:not(.opensWeb) .externalIcon{display:none}
-#controls,#extra{background:#eeeae2;border:1px solid #ded8ce;border-radius:10px}
-#extra{padding:0}
-#extra summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:12px 14px;min-height:46px;border-radius:9px;transition:background .16s}
-#extra summary::-webkit-details-marker{display:none}
-#extra summary::marker{content:""}
-#extra summary::after{content:"";flex:0 0 12px;height:8px;background:var(--chevron) center/12px 8px no-repeat;transition:transform .18s ease-out}
-#extra[open] summary::after{transform:rotate(180deg)}
-#extra summary:hover,#extra summary:focus-visible{background:#e7e1d5}
+#controls,:is(#extra,#logoHelp){background:#eeeae2;border:1px solid #ded8ce;border-radius:10px}
+:is(#extra,#logoHelp){padding:0}
+:is(#extra,#logoHelp) summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:12px 14px;min-height:46px;border-radius:9px;transition:background .16s}
+:is(#extra,#logoHelp) summary::-webkit-details-marker{display:none}
+:is(#extra,#logoHelp) summary::marker{content:""}
+:is(#extra,#logoHelp) summary::after{content:"";flex:0 0 12px;height:8px;background:var(--chevron) center/12px 8px no-repeat;transition:transform .18s ease-out}
+:is(#extra,#logoHelp)[open] summary::after{transform:rotate(180deg)}
+:is(#extra,#logoHelp) summary:hover,:is(#extra,#logoHelp) summary:focus-visible{background:#e7e1d5}
 #extraFields{display:flow-root;padding:0 14px 14px}
 #extraFields label:first-child{margin-top:4px}
-@media(prefers-reduced-motion:reduce){#extra summary,#extra summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(#extra,#logoHelp) summary,:is(#extra,#logoHelp) summary::after{transition:none}}
 #extra label{color:#40291d}
 #paper{container-type:inline-size;grid-template-columns:minmax(0,1fr);transition:background .15s}
 #paper.phone{max-width:375px;margin-inline:auto;padding:14px;min-height:250px}
@@ -278,11 +278,8 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #paper.blocked #sig td:first-child:not(:only-child){position:relative}
 #paper.blocked #sig img{visibility:hidden}
 #paper.blocked #sig td:first-child:not(:only-child)::before{content:"Midwest Capuchins";position:absolute;left:0;right:10px;top:50%;transform:translateY(-50%);font:13px/1.4 Arial;color:inherit;text-align:center}
-#logoHelp{border:1px solid #ded8ce;background:#f6f4ee;border-radius:8px;margin:16px 0;padding:0 14px;font-size:14px}
-#logoHelp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;font-weight:bold}
-#logoHelp summary::-webkit-details-marker{display:none}
-#logoHelp summary::after{content:"";width:12px;height:8px;flex:none;background:var(--chevron) center/12px 8px no-repeat}
-#logoHelp[open] summary::after{transform:rotate(180deg)}
+#logoHelp{margin:16px 0;font-size:14px}
+#logoHelpBody{display:flow-root;padding:0 14px}
 #logoHelp p{margin:0 0 12px;line-height:1.55}
 #logoFiles{margin:0 0 12px}
 #logoFiles button{margin:0 8px 4px 0}
@@ -447,9 +444,9 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 
 
 <details id="logoHelp"><summary id="logoSummary">Logo missing or displaying incorrectly?</summary>
-<p id="logoAdvice"></p>
+<div id="logoHelpBody"><p id="logoAdvice"></p>
 <div id="logoFiles"><button type="button" id="savePng">Download logo · PNG</button><span id="logoDimensions"></span> <a target="_blank" rel="noopener noreferrer" id="logoOriginal">Original logo</a></div>
-<p id="logoVerify">Send a test to another inbox. If the recipient blocks images, your contact details are still readable.</p>
+<p id="logoVerify">Send a test to another inbox. If the recipient blocks images, your contact details are still readable.</p></div>
 </details>
 <div id="finalCheck">
 <svg aria-hidden="true" focusable="false" viewBox="0 0 22 22"><rect width="22" height="22" rx="4" fill="currentColor"/><path d="M5.5 11.2 9.4 15 16.7 7" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -823,7 +820,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v50 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v51 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1852,6 +1849,23 @@ xawffwwwffffx
   schedule()
  }
  new MutationObserver(refresh).observe($('sig'),{childList:true})
+ // Reveal the expanded help once, leaving manual scrolling and collapse alone.
+ $('logoHelp').addEventListener('toggle',event=>{
+  const help=event.currentTarget
+  if(!help.open)return
+  requestAnimationFrame(()=>{
+   if(!help.open||!help.getClientRects().length)return
+   const box=help.getBoundingClientRect()
+   const top=(viewport?.offsetTop||0)+16
+   const available=(viewport?.height||innerHeight)-32
+   const end=$('finalCheck').getBoundingClientRect().bottom
+   const bottom=end-box.top<=available?end:box.bottom
+   const delta=Math.min(box.top-top,Math.max(0,bottom-top-available))
+   if(Math.abs(delta)>1)window.scrollBy({
+    top:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+   })
+  })
+ })
  // Wait for the native picker to close and the new guide to lay out.
  $('mailClient').addEventListener('change',()=>{
   const client=$('mailClient').value
@@ -1882,4 +1896,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v50 --></html>
+</script><!-- Signature Builder v51 --></html>
