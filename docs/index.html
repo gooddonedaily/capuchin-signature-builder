@@ -3,10 +3,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <style>
 :root{--action-brown:#472012;--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E")}
-*{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:var(--action-brown);color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
+*{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}:is(#copy,#savePng,#backupPng){background:var(--action-brown);color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
 button,select{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 button:hover,button:focus-visible{background:#69341f;border-color:#69341f;color:white;box-shadow:0 3px 8px #54281626}
-#copy:hover,#copy:focus-visible{background:#914722;border-color:#914722;box-shadow:0 3px 9px #54281638}
+:is(#copy,#savePng,#backupPng):is(:hover,:focus-visible){background:#914722;border-color:#914722;box-shadow:0 3px 9px #54281638}
 button:active{transform:translateY(1px)}
 select{appearance:none;padding-right:40px;background:white var(--chevron) no-repeat right 14px center/12px 8px}
 select:hover{border-color:#884628}
@@ -35,7 +35,7 @@ input,select,.pair>*{min-width:0}select,input:not([type=checkbox]),button{min-he
 #saveNote,#note,#advice,#msg{font-size:13px;margin:8px 0 0}#advice{color:#833710}
 #advice:empty{display:none}
 #msg{min-height:1.5em;line-height:1.5}
-#copy{font-weight:700}
+:is(#copy,#savePng,#backupPng){font-weight:700}
 #sig,#compactSig,#editLine,#sig *,#compactSig *,#editLine *{text-decoration:none!important;-webkit-text-decoration:none!important}
 :is(#sig,#compactSig,#editLine) a[x-apple-data-detectors]{color:inherit!important;font:inherit!important}
 .examples{font-weight:400}
@@ -181,7 +181,7 @@ button{min-height:44px}
 #setupAction:disabled{color:#73665c;background:#ede9e1;border-color:#dbd5ca;cursor:default;box-shadow:none}
 #setup{container-type:inline-size}
 @container(max-width:450px){#setupRow{flex-direction:column;gap:8px}#mailClient{flex:none;width:100%}}
-button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;line-height:1.35}
+button:where(#clear,#reset,#copy,#setupAction,#savePng,#backupPng):not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;line-height:1.35}
 .actionIcon{display:block;flex:0 0 16px;width:16px;height:16px;pointer-events:none}
 #setupAction{background:var(--action-brown);border-color:var(--action-brown);color:white}
 #setupAction:is(:hover,:focus-visible):enabled{background:#914722;border-color:#914722}
@@ -285,6 +285,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #logoHelp{margin:16px 0;font-size:14px}
 #logoHelp p{margin:0 0 12px;line-height:1.55}
 #logoFiles{margin:0 0 12px}
+#savePng,#backupPng{border-color:var(--action-brown);padding:10px 14px}
 #logoFiles button{margin:0 8px 4px 0}
 #logoOriginal{display:inline-block;margin:0 0 4px 6px;font-size:12px}
 #logoResult:empty{display:none}
@@ -321,7 +322,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 </div>
 <div id="logoTools">
 <div id="logoBar"><label class="tick" title="Preview only. The copied signature still includes your logo."><input type="checkbox" id="blocked">Preview with images blocked</label></div>
-<div id="logoWarning" role="status" hidden>We couldn’t load the public logo. Use Text links only or insert the PNG in your email app.<br><button id="logoRetry" type="button">Check again</button><button id="backupPng" type="button">Download PNG</button></div>
+<div id="logoWarning" role="status" hidden>We couldn’t load the public logo. Use Text links only or insert the PNG in your email app.<br><button id="logoRetry" type="button">Check again</button><button id="backupPng" type="button"><svg focusable="false" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PNG</button></div>
 <p id="logoResult" role="status"></p></div>
 </div>
 <div id="paper"><div id="sig"></div><div id="lightLayer" aria-hidden="true"></div></div>
@@ -448,7 +449,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 
 <details id="logoHelp"><summary id="logoSummary">Logo missing or displaying incorrectly?</summary>
 <div id="logoHelpBody"><p id="logoAdvice"></p>
-<div id="logoFiles"><button type="button" id="savePng">Download logo · PNG</button><span id="logoDimensions"></span> <a target="_blank" rel="noopener noreferrer" id="logoOriginal">Original logo</a></div>
+<div id="logoFiles"><button type="button" id="savePng"><svg focusable="false" class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download logo · PNG</button><span id="logoDimensions"></span> <a target="_blank" rel="noopener noreferrer" id="logoOriginal">Original logo</a></div>
 <p id="logoVerify">Send a test to another inbox. If the recipient blocks images, your contact details are still readable.</p></div>
 </details>
 <div id="finalCheck">
@@ -823,7 +824,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v55 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v56 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1898,4 +1899,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v55 --></html>
+</script><!-- Signature Builder v56 --></html>
