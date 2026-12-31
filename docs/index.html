@@ -1,4 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name="format-detection" content="telephone=no, email=no, address=no, date=no"><meta name=viewport content="width=device-width, initial-scale=1"><title>Signature builder · Midwest Capuchins</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <style>
 :root{--action-brown:#472012;--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23522a18' stroke-width='1.7' fill='none'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}body{background:#f6f4ee;color:#32251f;font:14px/1.5 Arial;margin:0}main{max-width:1170px;margin:auto;padding:5vh 4%}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font:bold 11px Arial;letter-spacing:2px;color:#884628}h1{font:normal clamp(34px,4vw,52px) Georgia;letter-spacing:-1.8px;margin:6px 0 24px}article{display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:1px solid #cec8bc;padding-top:26px}section{min-width:0}h2{font:24px Georgia;margin:0}button,input,select{font:14px Arial;border:1px solid #d6d0c6;border-radius:6px;background:white;padding:10px;color:inherit}button,summary,select{cursor:pointer}button:hover{border-color:#884628}button{font-size:13px}label{display:block;font-size:12px;font-weight:bold;margin-top:14px}input,select{width:100%;margin-top:4px}input:focus{outline:2px solid #995237}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#paper{background:white;border:1px solid #dedad1;border-radius:10px;margin:16px 0;padding:24px;min-height:268px;display:grid;align-items:center;overflow-wrap:anywhere}#sig{width:100%;min-width:0}#sig table{max-width:100%}p,details{color:#655d55;font-size:13px}details{border-top:1px solid #d8d3c9;margin-top:20px;padding-top:15px}summary{font-weight:bold;color:#40291d}#copy{background:var(--action-brown);color:white;padding:13px 20px}a{color:#713d25}#msg{color:#80502e} @media(max-width:900px){article{display:flex;flex-direction:column-reverse;gap:24px}#paper{padding:12px;min-height:210px}main{padding:20px 4%}}
@@ -279,7 +281,7 @@ button:where(#clear,#reset,#copy,#setupAction):not([hidden]){display:inline-flex
 #paper.blocked #sig img{visibility:hidden}
 #paper.blocked #sig td:first-child:not(:only-child)::before{content:"Midwest Capuchins";position:absolute;left:0;right:10px;top:50%;transform:translateY(-50%);font:13px/1.4 Arial;color:inherit;text-align:center}
 #logoHelp{margin:16px 0;font-size:14px}
-#logoHelpBody{display:flow-root;padding:0 14px}
+#logoHelpBody{display:flow-root;padding:8px 14px 0}
 #logoHelp p{margin:0 0 12px;line-height:1.55}
 #logoFiles{margin:0 0 12px}
 #logoFiles button{margin:0 8px 4px 0}
@@ -820,7 +822,7 @@ async function copySignature(platform){
  if(!text){status.textContent='Add staff details first.';return}
  if(platform==='thunderbird'){
   const link=document.createElement('a')
-  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v51 --></html>':text
+  const content=html?'<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>'+html+'</body><!-- Signature Builder v52 --></html>':text
   try{
    link.href=URL.createObjectURL(new Blob([content],{type:(html?'text/html':'text/plain')+';charset=utf-8'}))
    link.download='Capuchin-signature.'+(html?'html':'txt')
@@ -1896,4 +1898,4 @@ xawffwwwffffx
  viewport?.addEventListener('scrollend',schedule)
  arrange()
 })()
-</script><!-- Signature Builder v51 --></html>
+</script><!-- Signature Builder v52 --></html>
